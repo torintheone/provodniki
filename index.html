@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Проводники">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Проводники 0.5</title>
+<meta name="description" content="Справочник коронарных и периферических проводников, микрокатетеров и катетеров для эндоваскулярного хирурга. Поиск и фильтры по нагрузке на кончик, покрытию и диаметру, подвиды серии в одной карточке, схемы кончиков, сравнение, артикулы REF, сканер штрихкодов упаковки и свой каталог наличия. Похож на карманный каталог инструментария для ЧКВ.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#23282d);--soft:light-dark(#eef1f3,#1d2125);--ink:light-dark(#0b0d0f,#eef1f3);--mut:light-dark(#4a535b,#a9b2ba);--line:light-dark(#c3cbd2,#343a40);--red:#e8251a;--redt:light-dark(#c41b11,#ff6a5f);--hl:light-dark(#2f6fd6,#79a8ff);--bar:light-dark(#0b0d0f,#eef1f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em}
+a{color:var(--hl)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.scroll{overflow-x:auto}
+header{background:#0b0d0f;color:#fff}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 22px "Inter Tight",sans-serif}
+.brand i{width:30px;height:30px;border-radius:50%;border:3px solid #fff;position:relative;display:block}
+.brand i:after{content:"";position:absolute;right:-6px;top:10px;width:10px;height:4px;background:var(--red)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:#d5dbe0;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current=page]{background:#2a3036;color:#fff}
+nav b{background:var(--red);color:#fff;border-radius:10px;font-size:12px;padding:0 6px}
+.hero{padding:22px 0 18px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);max-width:900px}
+.hero p{color:#b8c1c9;margin:10px 0 0;max-width:760px}
+.search{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.search input{flex:1 1 320px;height:50px;border-radius:10px;border:0;padding:0 16px;font-size:17px;background:#fff;color:#0b0d0f}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.tab{flex:none}body.sub .hero h1,body.sub .hero>p,body.sub .tabs{display:none}body.sub .hero{padding:12px 0 16px}
+.tab{border:1px solid #4a535b;background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;cursor:pointer}
+.tab.on{background:#fff;color:#0b0d0f;border-color:#fff}
+main{padding:22px 0 40px}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+aside{background:var(--soft);border-radius:12px;padding:14px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+aside h3{font-size:13px;color:var(--mut);margin:14px 0 6px;font-family:Inter;font-weight:600;letter-spacing:0}
+aside h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.range{display:flex;gap:8px;align-items:center}
+.range select{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+.reset{margin-top:14px;width:100%;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.search .filterbtn{display:none}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.head h2{font-size:24px}.head span{color:var(--mut);font-size:14px}
+.sort{margin-left:auto;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:15px}
+.axis{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:12px;font-size:12px;color:var(--mut);padding:0 10px 4px;border-bottom:2px solid var(--ink)}
+.axis .ticks{position:relative;height:16px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.row:hover{background:var(--soft)}
+.row a.name{color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}
+.row small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.tl{position:relative;height:26px;background:linear-gradient(90deg,var(--soft),var(--soft))}
+.tl i{position:absolute;left:0;top:7px;height:12px;background:var(--bar);border-radius:0 3px 3px 0}
+.tl.hot i{background:var(--red)}
+.tl b{background:var(--soft);border-radius:4px;position:absolute;top:2px;font-size:13px;font-variant-numeric:tabular-nums;padding-left:6px;white-space:nowrap}
+.tl em{position:absolute;top:3px;left:6px;font-size:13px;color:var(--mut);font-style:normal}
+.acts{display:flex;gap:4px;justify-content:flex-end}
+.ib{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px;line-height:1}
+.ib[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.star[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;background:var(--panel);color:var(--ink);margin:3px 4px 0 0}
+.tag.warn{background:transparent;border:1px solid var(--redt);color:var(--redt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{background:var(--soft)}
+.card svg{width:72px;height:100px;background:var(--soft);border-radius:8px}
+.card strong{display:block;font-size:16px;line-height:1.25}
+.card small{color:var(--mut);font-size:13px;line-height:1.35;display:block;margin-top:4px}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.detail{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--ink)}
+.detail h2{font-size:clamp(28px,4vw,42px)}
+.maker{color:var(--mut);margin-top:6px}
+.fig{background:var(--soft);border-radius:12px;padding:12px;margin:16px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig p{margin:6px 0 0;font-size:13px;color:var(--mut)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+th{color:var(--mut);font-weight:500;width:42%}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box p{margin:6px 0}
+.big{font:700 52px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.big small{font-size:18px;color:var(--mut);font-weight:600}
+.src{font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+.cmp th{width:auto;position:static}
+.cmp td,.cmp th{min-width:150px}
+.cmp tr:first-child td{font-weight:600;font-size:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--mut)}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:none;gap:10px;align-items:center;z-index:5;box-shadow:0 6px 20px #0004}
+#bar.show{display:flex}
+#bar a{color:var(--bg);font-weight:600}
+#bar button{background:transparent;border:1px solid currentColor;color:var(--bg);border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer}
+@media(max-width:860px){.grid{grid-template-columns:1fr}aside{position:static;max-height:none;display:none}aside.open{display:block}.search .filterbtn{display:inline-flex}.detail{grid-template-columns:1fr}}
+@media(max-width:600px){.hero>p{display:none}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.hero h1{font-size:26px}nav{margin-left:0;width:100%}.top{padding-top:8px}.row,.axis{grid-template-columns:minmax(0,1fr) 92px}.row .tl{grid-column:1/-1;grid-row:2}.axis .ticks{display:none}.axis{grid-template-columns:1fr}.axis span.al{display:none}nav a{padding:8px 9px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.tl i{transition:width .3s}}
+
+@supports not (color:light-dark(white,black)){:root{color-scheme:light;--bg:white;--panel:#d5dbe0;--soft:#eef1f3;--ink:#0b0d0f;--mut:#4a535b;--line:#c3cbd2;--redt:#c41b11;--hl:#2f6fd6;--bar:#0b0d0f}}
+main.wrap{padding-top:18px;padding-bottom:76px}
+body{font-family:system-ui,Arial,sans-serif}
+aside h3{font-family:inherit}
+.hero{padding-top:4px}.hero h1{font-size:32px}
+.fast,.variants{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px}
+.fast .chip{flex:none;border-radius:20px;padding:6px 13px;font-weight:500}
+.chip.clear{color:var(--redt)}
+.variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px}
+.variants a{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 5px;line-height:1.35;color:var(--ink);text-decoration:none;text-align:center;font-size:14px}
+.variants span{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.variants a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.family{margin:18px 0 0}.family h3{margin-bottom:8px;font-size:16px}
+.refs{margin-top:16px}.refs th{width:auto}.refs td,.refs th{padding:9px 4px;font-size:14px}
+.refs td:first-child{font-family:monospace;overflow-wrap:anywhere;font-weight:bold}
+.refs tr.found{background:var(--soft);color:var(--hl)}
+.tag.new{color:var(--hl);font-weight:600}
+.cmp th{position:sticky;left:0;min-width:112px;width:112px;background:var(--soft);z-index:1;overflow-wrap:anywhere}
+.cmp td{min-width:160px}.cmp td,.box td{overflow-wrap:anywhere}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);border-radius:10px;background:var(--ink);color:var(--bg);padding:10px 15px;z-index:10;width:min(90vw,410px);box-shadow:0 6px 20px #0004}
+@media(max-width:600px){
+.wrap{padding-left:12px;padding-right:12px}
+.top{min-height:0;padding:5px 0}.brand{display:none}nav{gap:0;justify-content:space-between;flex-wrap:nowrap;overflow-x:auto}nav a{font-size:clamp(11px,3.35vw,15px);padding:6px 4px;flex:none;gap:3px}
+.hero h1{display:none}.hero,body.sub .hero{padding:0 0 12px}
+.search{margin-top:4px;gap:6px;flex-wrap:nowrap}.search input{padding:0 10px;font-size:15px;flex:1;height:44px}.search #fbtn{font-size:14px;padding:0 10px;flex:none}
+.tabs{margin-top:10px;padding-bottom:0}.tab{font-size:13px;padding:6px 10px;min-height:36px}
+.head{gap:6px}.head h2{font-size:18px}.head span{font-size:12px}.sort{font-size:13px;max-width:45%;padding:0 3px}
+.row{padding:11px 1px}.box{padding:12px}.refs td,.refs th{font-size:13px}
+#bar.show{width:calc(100% - 18px);max-width:410px;font-size:14px;justify-content:space-between;padding:7px 10px;gap:7px}#bartxt{font-size:12px;line-height:1.2}
+.detail h2{font-size:25px}main.wrap{padding-top:12px}
+}
+
+
+:root{--accent:#116b61;--tint:#e4f4ef;--sea:#096557}
+@media(prefers-color-scheme:dark){:root{--accent:#16665c;--tint:#143832;--sea:#82deca}}
+nav{align-items:center}nav a[data-nav=tools],nav a[data-nav=scan]{color:#9eebd9}
+nav a:hover{background:#242d31}
+nav a[aria-current=page]{box-shadow:inset 0 -2px #76d9c0}
+[hidden]{display:none!important}
+.strip4,.actions4,.record,.legend4,.segment,.candidate{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.strip4,.record{justify-content:space-between}
+.strip4{margin:8px 0 12px}.actions4{margin:12px 0}.actions4 a.chip{text-decoration:none;display:inline-flex;align-items:center}
+.segment{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.segment button,.stock{border:none;background:none;cursor:pointer;font-size:14px;min-height:36px;border-radius:8px;font-weight:600;padding:6px 13px}
+.segment button[aria-pressed=true]{color:white;background:var(--accent)}
+.stock{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.stock.has{background:var(--tint);border-color:var(--sea);color:var(--sea)}
+.acts{display:grid;grid-template-columns:repeat(2,44px);gap:4px}
+.acts .stock{grid-column:span 2;font-size:12px;font-weight:600;padding:2px 0;min-height:31px}
+.chart4{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0 16px}
+.chart4 select,.page4 select,.page4 input,.page4 textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;min-height:44px;font:inherit;padding:8px 10px}
+.chart4 select{font-size:14px}.chart4 .strip4{margin:0 0 6px}
+.matrix{min-width:419px;table-layout:auto;font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
+.matrix th,.matrix td{text-align:center;width:auto;padding:0;min-width:42px;height:44px;font-size:12px}
+.matrix th{font-weight:600}.matrix th:first-child{position:sticky;left:0;background:var(--bg);z-index:2;padding:0 5px;text-align:left;white-space:nowrap;box-shadow:1px 0 var(--line)}
+.matrix td{background:var(--soft)}
+.bubble4{border:0;position:relative;background:transparent;cursor:pointer;min-height:42px;width:100%;display:flex;align-items:center;justify-content:center;padding:0}
+.bubble4:before{content:"";width:var(--diam);height:var(--diam);position:absolute;background:var(--pie);border-radius:50%}
+.bubble4 b{z-index:1;display:grid;place-items:center;position:relative;font-size:12px;width:calc(var(--diam) - 9px);height:calc(var(--diam) - 9px);border-radius:50%;background:var(--bg);color:var(--ink)}
+.bubble4[aria-pressed=true]{background:var(--ink);border-radius:9px}
+.dot4{display:inline-block;background:var(--line);width:4px;height:4px;border-radius:50%}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.legend4{font-size:12px;margin:12px 0 4px;gap:5px 13px}.chart4 .note{margin:6px 0 0}
+.diagram4{padding:14px;background:var(--soft);border-radius:13px;margin:14px 0}
+.diagram4 h3,.diagram4 h4{font-size:16px;margin:0 0 8px}
+.diagram4 svg{display:block;width:100%;max-width:510px;margin:auto}
+.diagram4 p{font-size:13px;line-height:1.45;margin:6px 0}
+.diagram4 h4{margin-top:16px;font-size:14px}
+.scale4{display:grid;grid-template-columns:minmax(106px,35%) 1fr 36px;align-items:center;gap:8px;font-size:12px;min-height:24px}
+.scale4>div{height:9px;background:var(--panel);border-radius:3px}
+.scale4 i{display:block;height:100%;min-width:1px;border-radius:3px}
+.scale4 b{text-align:right;font-variant-numeric:tabular-nums}
+.analog4,.ids4{margin-top:14px}.ids4{overflow-wrap:anywhere;font-size:14px}.ids4 summary{font-weight:600;cursor:pointer}
+.candidate{padding:10px 0;border-top:1px solid var(--line);flex-wrap:nowrap;align-items:flex-start}
+.candidate>div{flex:1;overflow-wrap:anywhere}.candidate small{display:block;color:var(--mut)}
+.candidate p{margin:2px 0;font-size:13px;line-height:1.4}.candidate a{font-weight:600}
+.page4{max-width:770px;margin:0 auto;overflow-wrap:anywhere}
+.page4 h2{margin:12px 0}.page4 .box{margin:14px 0}
+.page4 input:not([type=file]),.page4 textarea,.page4 select{display:block;width:100%;font-size:16px;font-weight:400;margin:4px 0 0}
+.page4 label:not(.btn){display:block;font-weight:600;font-size:14px}
+.page4 textarea{resize:vertical}
+.form4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.record{padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.record a:first-child{flex:1}
+.scanFound,.ask{background:var(--tint);color:var(--sea);padding:12px;border-radius:10px;overflow-wrap:anywhere;margin:12px 0}
+#cam4{width:100%;max-height:46vh;border-radius:12px}
+#editorMsg{color:var(--redt);padding-top:8px}
+.detail h2,.name,.ref,.page4 .chip{overflow-wrap:anywhere}
+@media(max-width:720px){
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:100%}.brand{display:none}
+nav a{font-size:clamp(12px,3.55vw,14px);padding:5px 1px;justify-content:center;min-height:36px}
+.top{min-height:0;padding:5px 0}.hero h1,.hero>p{display:none}
+.hero{padding-top:0}.hero .search{margin-top:5px}
+.strip4{gap:4px}.segment button,.strip4 .stock{font-size:13px;padding:4px 9px}
+.chart4{padding:8px}.chart4 .strip4{font-size:14px}
+.diagram4{padding:10px}
+.matrix{min-width:362px}
+.matrix th,.matrix td{min-width:39px;font-size:11px}
+.page4 .actions4 .btn{font-size:14px}
+}
+@media(max-width:355px){.form4{grid-template-columns:1fr}}
+
+.wleg{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:14px}.wleg li{display:flex;gap:9px;align-items:center}.wleg i{flex:none;width:26px;height:12px;display:inline-block}
+header{padding-top:env(safe-area-inset-top)}.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}#bar{bottom:calc(14px + env(safe-area-inset-bottom))}
+</style></head><body>
+<header><div class="wrap">
+<div class="top"><a class="brand" href="#" aria-label="На главную"><i></i></a>
+<nav aria-label="Разделы"><a href="#" data-nav="wires">Проводники</a><a href="#catheters" data-nav="catheters">Катетеры</a><a href="#compare" data-nav="compare">Сравнение <b id="ncmp" hidden></b></a><a href="#favorites" data-nav="favorites">Избранное</a><a href="#scan" data-nav="scan">Сканер</a><a href="#tools" data-nav="tools">Мой каталог</a></nav></div>
+<div class="hero" id="hero"><h1>Проводники и катетеры</h1><p>Нагрузка на кончик в гс · Логарифмическая шкала · Красным выделены значения от 9 гс</p>
+<div class="search"><input id="q" type="search" placeholder="Название, REF, диаметр…"" aria-label="Поиск" autocomplete="off"><button class="btn ghost filterbtn" id="fbtn" style="color:#fff;border-color:#fff" aria-expanded="false" aria-controls="side">Фильтры</button></div>
+<div class="tabs" id="tabs" role="tablist"></div></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap"><p>Проводники 0.5 · Справочные данные. Сверяйте модель и REF с маркировкой и инструкцией производителя. Нагрузка на кончик не определяет поддержку шафта или проникающую способность. Методы измерения у производителей могут отличаться.</p><p>«—» означает отсутствие подтверждённого значения в карточке. Шкала нагрузки в списке логарифмическая. Красным выделены значения от 9 гс. Схемы условные. Для открытия внешних ссылок нужен интернет.</p></footer>
+<div id="toast" role="status" hidden></div>
+<div id="bar" role="status"><span id="bartxt"></span><a href="#compare">Сравнить</a><button id="barclr" type="button">Очистить</button></div>
+<script>
+{
+const S={
+abW:["Abbott · коронарные workhorse-проводники","https://www.cardiovascular.abbott/int/en/hcp/products/percutaneous-coronary-intervention/coronary-guidewires/workhorse.html"],
+abS:["Abbott · специальные коронарные проводники","https://www.cardiovascular.abbott/int/en/hcp/products/percutaneous-coronary-intervention/coronary-guidewires/specialty/clinical-examples.html"],
+abP:["Abbott · периферические проводники","https://www.cardiovascular.abbott/us/en/hcp/products/peripheral-intervention/guide-wires/abbott-peripheral-guidewire-portfolio.html"],
+asO:["Asahi · обзор PTCA-проводников и алгоритм (PDF)","https://www.cto-liveaid.com/wp-content/uploads/2021/03/ASAHI-PTCA-Guidewire-Overview-and-Algorithm__.pdf"],
+asB:["Asahi · каталог PTCA-проводников (PDF)","https://www.epsvascular.com/_products/cardio/download/asahi-ptca-guide-wire_ver.10_amc-k17204-ilovepdf-compressed.pdf"],
+asC:["CI Today · каталог Asahi Intecc","https://citoday.com/device-guide/european/companies/asahi-intecc-co-ltd"],
+asE:["EV Today · каталог Asahi Intecc USA","https://evtoday.com/device-guide/us/companies/asahi-intecc-usa-inc"],
+bsW:["Boston Scientific · Sentai workhorse","https://www.bostonscientific.com/en-EU/products/guidewires/sentai-guidewires/sentai-workhorse-guidewires.html"],
+bsS:["Boston Scientific · Sentai specialty crossing","https://www.bostonscientific.com/en-EU/products/guidewires/sentai-guidewires/sentai-specialty-crossing-guidewires.html"],
+bsC:["Boston Scientific · Choice PT","https://bostonscientific.com/en-US/products/guidewires/choice-pt-extra-support-guide-wire.html"],
+trR:["Terumo · Runthrough NS","https://www.terumo-europe.com/en-emea/products/runthrough™-ns-ptca-guide-wire"],
+evH:["EV Today · гидрофильные проводники","https://evtoday.com/device-guide/us/hydrophilic-guidewires"],
+evS:["EV Today · стальные спиральные проводники","https://evtoday.com/device-guide/europe/coiled-stainless-steel-guidewires-1"],
+ciM:["CI Today · микрокатетеры","https://citoday.com/device-guide/european/microcatheters-3"],
+ciU:["CI Today (США) · микрокатетеры","https://citoday.com/device-guide/us/microcatheters-2"],
+lit:["Обзорные источники; сверьте с IFU производителя",""],
+asG:["Asahi · страница Gaia Next","https://medical.asahi-intecc.com/mea-en/products-coronary/asahi-gaia-next.html"],
+trM:["Terumo · Radifocus Guide Wire M","https://www.terumo-europe.com/en/interventional-systems/products/product-type/guidewires/radifocus-guide-wire-m-standard-halfstiff-stiff-type-guide-wires"],
+bsT:["Boston Scientific · Safari²","https://bostonscientific.com/en-EU/products/guidewires/safari2-guidewire.html"],
+pmE:["Обзор удлинителей, табл. 1 (PMC8514394)","https://pmc.ncbi.nlm.nih.gov/articles/PMC8514394/"]
+};
+const CAT={work:"Коронарные рабочие",poly:"Коронарные полимерные",sup:"Коронарные поддерживающие",cto:"Коронарные для ХТО",p14:"Периферические 0.014–0.018″",p35:"Периферические 0.035–0.038″"};
+const CORE={ss:"нержавеющая сталь",nit:"нитинол",comp:"композитный сердечник",hyb:"нитинол и сталь"};
+const COV={coil:"открытая спираль",poly:"полимерная оболочка",part:"частичная полимерная оболочка",ptfe:"спираль с PTFE"};
+const COAT={hl:"гидрофильное",hb:"гидрофобное",mix:"гидрофильное, кончик гидрофобный",unc:"гидрофильное, кончик без покрытия",ptfe:"PTFE",any:"гидрофильное или гидрофобное (варианты)"};
+const TIP={ctt:"core-to-tip",rib:"формирующая лента",ic:"внутренняя спираль",na:"—"};
+const W=[];
+// id, name, maker, cat, diam, tipload, tipDiam, core, cover, coat, tip, len, use, tags, src, ok, extra
+function w(id,n,m,c,d,tl,td,core,cov,coat,tip,len,use,tags,src,ok=true,x={}){W.push({id,n,m,c,d,tl,td,core,cov,coat,tip,len,use,tags,src,ok,...x})}
+// --- коронарные рабочие
+w("bmw","Hi-Torque Balance Middleweight (BMW)","Abbott","work","0.014",0.6,"","nit","coil","any","rib","190, 300","Классический универсальный проводник для большинства ЧКВ: мягкий атравматичный кончик, хорошая передача вращения нитиноловым сердечником, умеренная поддержка.",["рабочий","бифуркации"],"abW");
+w("bmwu2","Hi-Torque Balance Middleweight Universal II","Abbott","work","0.014",0.6,"","nit","part","hl","rib","190, 300","Вариант BMW с промежуточной полимерной оболочкой: лучше скользит через извитые и умеренно стенозированные сегменты.",["рабочий","извитость"],"abW");
+w("bmwu","Hi-Torque Balance Middleweight Universal","Abbott","work","0.014",0.5,"","nit","part","hl","rib","190, 300","Мягкий рабочий проводник с полимерной вставкой, для извитых сосудов.",["рабочий","извитость"],"abW");
+w("bal","Hi-Torque Balance","Abbott","work","0.014",0.6,"","nit","coil","any","rib","190, 300","Рабочий проводник с нитиноловым сердечником и меньшей поддержкой, чем у BMW.",["рабочий"],"abW");
+w("bhw","Hi-Torque Balance Heavyweight","Abbott","sup","0.014",0.9,"","nit","coil","hl","rib","190, 300","Рабочий проводник с усиленной поддержкой для доставки стентов в кальцинированные и извитые сегменты.",["поддержка","доставка устройств"],"abW");
+w("floppy2","Hi-Torque Floppy II","Abbott","work","0.014",0.6,"","ss","coil","any","rib","190, 300","Стальной проводник с очень мягким кончиком и хорошей тактильной обратной связью.",["рабочий"],"abW");
+w("turntrac","Hi-Torque Turntrac","Abbott","work","0.014",0.8,"","nit","coil","hl","ctt","190, 300","Нитиноловый core-to-tip: точная передача вращения, сохранение формы кончика.",["рабочий","управляемость"],"abW");
+w("turntracf","Hi-Torque Turntrac Flex","Abbott","work","0.014",0.6,"","nit","coil","hl","ctt","190, 300","Более мягкая версия Turntrac для извитых ветвей.",["рабочий","извитость"],"abW");
+w("versaturn","Hi-Torque Versaturn","Abbott","work","0.014",0.8,"","nit","coil","hl","ctt","190, 300","Нитиноловый core-to-tip проводник общего назначения.",["рабочий"],"abW");
+w("powerturn","Hi-Torque Powerturn","Abbott","work","0.014",0.9,"","ss","coil","hl","ctt","190, 300","Стальной (Durasteel) core-to-tip: больше поддержки и отклик на вращение.",["рабочий","поддержка"],"abW");
+w("powerturnf","Hi-Torque Powerturn Flex","Abbott","work","0.014",1.0,"","ss","coil","hl","ctt","190, 300","Вариант Powerturn с более гибкой дистальной частью.",["рабочий"],"abW");
+w("sion","Sion","Asahi Intecc","work","0.014",0.7,"","comp","coil","hl","ctt","190, 300","Рабочий проводник с композитным сердечником: держит форму кончика, хорошо выбирает боковые ветви, часто используется для доступа в коллатерали.",["рабочий","бифуркации","коллатерали"],"asB",true,{rad:3});
+w("sionblue","Sion blue","Asahi Intecc","work","0.014",0.5,"0.014","comp","coil","mix","ctt","190, 300","Сбалансированный проводник первой линии: гидрофобный кончик даёт тактильность, гидрофильная проксимальная часть снижает трение.",["рабочий"],"asO",true,{rad:3});
+w("sionbluees","Sion blue ES","Asahi Intecc","sup","0.014",0.5,"0.014","comp","coil","mix","ctt","190, 300","Sion blue с короткой спиралью и большей поддержкой для доставки устройств после проведения.",["поддержка","доставка устройств"],"asO",true);
+w("prowater","Rinato / Prowater","Asahi Intecc","work","0.014",0.7,"","ss","coil","mix","rib","180, 300","Мягкий стальной проводник с силиконовым покрытием кончика для тактильности.",["рабочий"],"asB",true,{rad:3});
+w("samurai","Samurai","Boston Scientific","work","0.014",0.5,"0.014","ss","coil","hl","ic","190, 300","Рабочий проводник с внутренней спиралью на кончике: легко формируется, дистальный 1 см с ослабленным гидрофильным покрытием.",["рабочий"],"bsW",true,{rad:4});
+w("samurairc","Samurai RC","Boston Scientific","work","0.014",1.2,"0.014","ss","coil","hl","ic","190, 300","Проводник для сложных рабочих случаев, видимых каналов и проведения по коллатералям.",["рабочий","коллатерали","ХТО"],"bsW",true,{rad:4});
+w("marvel","Marvel","Boston Scientific","work","0.014",0.9,"0.014","ss","coil","hl","ctt","190, 300","Core-to-tip рабочий проводник с хорошим вращением и умеренной поддержкой.",["рабочий"],"bsW",true,{rad:3});
+w("runthrough","Runthrough NS (семейство)","Terumo","work","0.014",null,"","hyb","coil","hl","ctt","180, 300","Нитиноловый core-to-tip кончик на стальном шафте, покрытие Mcoat. Варианты: Extra Floppy (синий или белый шафт), Izanai, Hypercoat и др. Нагрузка на кончик в семействе от 0.6 до 3.3 гс; по отдельным вариантам Terumo публикует её только в таблицах для заказа.",["рабочий"],"trR",true,{tlt:"0.6–3.3",rad:3});
+// --- полимерные
+w("whls","Hi-Torque Whisper LS / MS","Abbott","poly","0.014",1.0,"","ss","poly","hl","ctt","190, 300","Полимерный гидрофильный проводник: прохождение извитых сегментов и субокклюзий, проведение в труднодоступные ветви.",["скольжение","извитость","субокклюзия"],"abS");
+w("whes","Hi-Torque Whisper ES","Abbott","poly","0.014",1.3,"","ss","poly","hl","ctt","190, 300","Whisper с дополнительной поддержкой.",["скольжение","поддержка"],"abS");
+w("pilot50","Hi-Torque Pilot 50","Abbott","poly","0.014",1.3,"","ss","poly","hl","ctt","190, 300","Мягкий полимерный проводник для субтотальных стенозов и ХТО с микроканалами.",["скольжение","ХТО","субокклюзия"],"abS");
+w("pilot200","Hi-Torque Pilot 200","Abbott","cto","0.014",3.9,"","ss","poly","hl","ctt","190, 300","Жёсткий полимерный проводник: knuckle-техника, прохождение плотных окклюзий, субинтимальное продвижение.",["ХТО","knuckle","скольжение"],"abS");
+w("fc","Fielder FC","Asahi Intecc","poly","0.014",0.8,"","ss","poly","hl","rib","180, 300","Полимерная оболочка 20 см с гидрофильным покрытием: извитые и выраженно стенозированные сегменты.",["скольжение","извитость"],"asB",true,{rad:3});
+w("prowaterflex","Route / Prowater Flex","Asahi Intecc","poly","0.014",1.0,"","ss","poly","hl","rib","180, 300","Полимерная оболочка 22 см для скольжения и проходимости.",["скольжение"],"asB",true,{rad:3});
+w("sionblack","Sion black","Asahi Intecc","poly","0.014",0.8,"","comp","poly","hl","ctt","190, 300","Композитный сердечник с полимерной оболочкой: высокорезистентные стенозы, извитость, коллатерали.",["скольжение","извитость","коллатерали"],"asB",true,{rad:3});
+// --- поддерживающие
+w("grandslam","Grand Slam","Asahi Intecc","sup","0.014",0.7,"","ss","coil","hb","rib","180, 300","Жёсткий шафт для экстра-поддержки в крайне сложных анатомиях; кончик остаётся мягким.",["поддержка","доставка устройств"],"asB",true,{rad:4});
+w("allstar","Hi-Torque All Star","Abbott","sup","0.014",0.8,"","ss","part","hl","rib","190, 300","По данным производителя в 2 раза больше поддержки, чем у Balance Heavyweight.",["поддержка"],"abS");
+w("ironman","Hi-Torque Ironman","Abbott","sup","0.014",0.7,"","ss","coil","hl","rib","190, 300","Экстра-поддержка: по данным производителя в 3 раза больше, чем у All Star. Выпрямляет извитость, помогает доставить устройства.",["поддержка","доставка устройств"],"abS");
+w("wiggle","Hi-Torque Wiggle","Abbott","sup","0.014",0.5,"","ss","coil","hl","rib","190, 300","Волнообразный изгиб шафта меняет направление кончика стента или баллона при доставке через изгибы и края стентов.",["доставка устройств"],"abS");
+w("choicept","Choice PT Extra Support","Boston Scientific","sup","0.014",null,"","ss","poly","hl","na","182, 300","Полимерный кончик промежуточной жёсткости на цельном стальном сердечнике, экстра-поддержка рельса.",["поддержка","скольжение"],"bsC",true,{tlt:"не указана"});
+w("spartacore","Hi-Torque Spartacore","Abbott","p14","0.014",1.1,"","ss","coil","hb","rib","","Поддерживающий проводник с мягким кончиком: доставка устройств в периферии и коронарных артериях.",["поддержка"],"abP");
+// --- ХТО
+w("xt","Fielder XT","Asahi Intecc","cto","0.014",0.8,"0.009","ss","poly","hl","rib","180, 300","Сужение к кончику 0.009″ с полимерной оболочкой: субокклюзии, длинные диффузные поражения, поиск микроканалов.",["ХТО","скольжение","микроканалы"],"asB",true,{rad:16});
+w("xtr","Fielder XT-R","Asahi Intecc","cto","0.014",0.6,"0.010","comp","poly","hl","ctt","190, 300","Очень мягкий скользящий проводник: узкие каналы, извитые коллатерали, рыхлая ткань.",["ХТО","скольжение","коллатерали","ретроградный"],"asO",true,{rad:16});
+w("xta","Fielder XT-A","Asahi Intecc","cto","0.014",1.0,"0.010","comp","poly","unc","ctt","190, 300","Скольжение с проникновением в коническую проксимальную покрышку ХТО.",["ХТО","скольжение"],"asO",true,{rad:16});
+w("gaia1","Gaia First","Asahi Intecc","cto","0.014",1.7,"0.010","comp","coil","unc","ctt","190","Деформационно-вращательная техника (deflection): управляемость кончика внутри окклюзии.",["ХТО","управляемость"],"asO",true,{rad:15});
+w("gaia2","Gaia Second","Asahi Intecc","cto","0.014",3.5,"0.011","comp","coil","unc","ctt","190","Gaia с большей жёсткостью кончика для более плотной ткани.",["ХТО","управляемость"],"asO",true,{rad:15});
+w("gaia3","Gaia Third","Asahi Intecc","cto","0.014",4.5,"0.012","comp","coil","unc","ctt","190","Самая жёсткая Gaia: кальцинированные окклюзии.",["ХТО","управляемость","кальциноз"],"asO",true,{rad:15});
+w("gaianext1","Gaia Next 1","Asahi Intecc","cto","0.014",2,"0.011","comp","coil","hl","ctt","190","Новое поколение Gaia: преформированный кончик 1 мм, deflection-техника, управляемость внутри окклюзии.",["ХТО","управляемость"],"asG",true,{rad:15,note:"Asahi указывает для серии нагрузки 2 / 4 / 6 гс; соответствие Next 1 / 2 / 3 взято по порядку линейки."});
+w("gaianext2","Gaia Next 2","Asahi Intecc","cto","0.014",4,"0.012","comp","coil","hl","ctt","190","Средняя жёсткость серии Gaia Next для более плотной ткани.",["ХТО","управляемость"],"asG",true,{rad:15,note:"Asahi указывает для серии нагрузки 2 / 4 / 6 гс; соответствие Next 1 / 2 / 3 взято по порядку линейки."});
+w("gaianext3","Gaia Next 3","Asahi Intecc","cto","0.014",6,"0.012","comp","coil","hl","ctt","190","Самая жёсткая в серии Gaia Next: плотные и кальцинированные участки.",["ХТО","управляемость","кальциноз"],"asG",true,{rad:15,note:"Asahi указывает для серии нагрузки 2 / 4 / 6 гс; соответствие Next 1 / 2 / 3 взято по порядку линейки."});
+w("cp9","Conquest Pro (Confianza Pro)","Asahi Intecc","cto","0.014",9,"0.009","ss","coil","unc","ctt","180","Проникающий проводник: прокол плотной покрышки, кальцинированные окклюзии. Требует точного контроля направления.",["ХТО","пенетрация","кальциноз"],"asO",true,{rad:20});
+w("cp12","Conquest Pro 12 (Confianza Pro 12)","Asahi Intecc","cto","0.014",12,"0.009","ss","coil","unc","ctt","180","Более жёсткий вариант Conquest Pro для особо плотных покрышек.",["ХТО","пенетрация","кальциноз"],"asO",true,{rad:20});
+w("cp820","Conquest Pro 8-20","Asahi Intecc","cto","0.014",20,"0.008","ss","coil","hl","ctt","","Крайняя пенетрация, кончик 0.008″. В каталоге отмечен как не имеющий CE.",["ХТО","пенетрация"],"asB",true,{rad:17});
+w("mir3","Miracle 3","Asahi Intecc","cto","0.014",3,"0.014","ss","coil","hb","rib","180, 300","Хорошая тактильность, сверлящая (drilling) техника.",["ХТО","бурение"],"asB",true,{rad:11});
+w("mir45","Miracle 4.5","Asahi Intecc","cto","0.014",4.5,"0.014","ss","coil","hb","rib","180, 300","Промежуточная жёсткость линейки Miracle.",["ХТО","бурение"],"asB",true,{rad:11});
+w("mir6","Miracle 6","Asahi Intecc","cto","0.014",6,"0.014","ss","coil","hb","rib","180, 300","Плотная ткань окклюзии, drilling.",["ХТО","бурение"],"asB",true,{rad:11});
+w("mir12","Miracle 12","Asahi Intecc","cto","0.014",12,"0.014","ss","coil","hb","rib","180, 300","Самый жёсткий Miracle, кальцинированные покрышки.",["ХТО","бурение","кальциноз"],"asB",true,{rad:11});
+w("mirneo3","Miracle Neo 3","Asahi Intecc","cto","0.014",3,"0.014","ss","coil","unc","ctt","190, 300","Новое поколение Miracle 3 на сердечнике ACT ONE, квадратный (square) кончик, гидрофильное покрытие.",["ХТО","бурение","управляемость"],"asC");
+w("ub3","Ultimate Bros 3","Asahi Intecc","cto","0.014",3,"0.014","ss","coil","unc","ctt","180, 300","Контролируемое бурение при неясном ходе окклюзии.",["ХТО","бурение"],"asO",true,{rad:11});
+w("gladiusex","Gladius EX","Asahi Intecc","cto","0.014",3,"","comp","poly","hl","ctt","200, 300","Полимерный проводник для контролируемого скольжения по видимому ходу окклюзии, преформа 1 мм.",["ХТО","скольжение","knuckle"],"asO",true,{rad:11});
+w("suoh03","SUOH 03","Asahi Intecc","cto","0.014",0.3,"","comp","coil","hl","ctt","190, 300","Сверхмягкий проводник для ретроградного прохождения извитых и угловых септальных и эпикардиальных коллатералей.",["ХТО","ретроградный","коллатерали"],"asB",true,{rad:3});
+w("rg3","RG3","Asahi Intecc","cto","0.010",3,"","ss","coil","hl","rib","330","Проводник только для экстернализации при ретроградной реканализации, длина 330 см, шафт 0.010″.",["ХТО","ретроградный","экстернализация"],"asB",true,{rad:3});
+w("fighter","Fighter","Boston Scientific","cto","0.014",1.5,"0.009","ss","poly","hl","ctt","190, 300","Прозрачная полимерная оболочка на спирали: рыхлая ткань, зондирование сложных поражений, knuckle.",["ХТО","скольжение","knuckle"],"bsS",true,{rad:3.5});
+w("judo1","Judo 1","Boston Scientific","cto","0.014",1,"0.008","ss","coil","hl","ctt","190, 300","Мягкий интралюминальный проводник для антеградных микроканалов.",["ХТО","микроканалы"],"bsS",true,{rad:3.5});
+w("judo3","Judo 3","Boston Scientific","cto","0.014",3,"0.008","ss","coil","hl","ctt","190, 300","Интралюминальное прохождение фиброзно-кальцинированных поражений. Сила проникновения 93 гс/мм².",["ХТО","управляемость"],"bsS",true,{rad:3.5,pen:93});
+w("judo6","Judo 6","Boston Scientific","cto","0.014",6,"0.008","ss","coil","hl","ctt","190, 300","Больше проникновения при сохранении управляемости в узких поражениях. 185 гс/мм².",["ХТО","пенетрация"],"bsS",true,{rad:3.5,pen:185});
+w("hornet10","Hornet 10","Boston Scientific","cto","0.014",10,"0.008","ss","coil","hl","ctt","190, 300","Пенетрационный проводник с хорошим контролем. 308 гс/мм².",["ХТО","пенетрация"],"bsS",true,{rad:3.5,pen:308});
+w("hornet14","Hornet 14","Boston Scientific","cto","0.014",14,"0.008","ss","coil","hl","ctt","190, 300","Максимальная пенетрация в линейке. 432 гс/мм².",["ХТО","пенетрация","кальциноз"],"bsS",true,{rad:3.5,pen:432});
+w("infiltrac","Hi-Torque Infiltrac","Abbott","cto","0.014",10.8,"","ss","coil","hl","ctt","190, 300","Высокая проникающая способность для резистентных покрышек ХТО.",["ХТО","пенетрация"],"abS");
+w("infiltracp","Hi-Torque Infiltrac Plus","Abbott","cto","0.014",13.9,"","ss","coil","hl","ctt","190, 300","Более жёсткий вариант Infiltrac.",["ХТО","пенетрация","кальциноз"],"abS");
+// --- периферические 0.014/0.018
+w("command","Hi-Torque Command","Abbott","p14","0.014",2.8,"","hyb","poly","hl","ctt","190, 300","Навигация и доступ к поражению в артериях голени и стопы.",["навигация","ниже колена"],"abP");
+w("commandes","Hi-Torque Command ES","Abbott","p14","0.014",3.5,"","hyb","poly","hl","ctt","190, 300","Command с поддержкой больше на 40%.",["навигация","поддержка","ниже колена"],"abP");
+w("commandst","Hi-Torque Command ST","Abbott","p14","0.014",6,"","hyb","poly","hl","ctt","190, 300","Короткое сужение, более жёсткий кончик.",["пересечение","ниже колена"],"abP");
+w("command18","Hi-Torque Command 18 LT","Abbott","p14","0.018",4,"","hyb","poly","hl","ctt","190, 300","Нитиноловый дистальный сегмент 25 см, бедренно-подколенный сегмент.",["навигация","бедренно-подколенный"],"abP");
+w("connect","Hi-Torque Connect","Abbott","p14","0.018",4.4,"","ss","poly","hl","ctt","","Мягкие и умеренно кальцинированные поражения.",["пересечение"],"abP");
+w("connectflex","Hi-Torque Connect Flex","Abbott","p14","0.018",14.9,"","ss","poly","hl","ctt","","Умеренно кальцинированные поражения.",["пересечение","кальциноз"],"abP");
+w("connect250","Hi-Torque Connect 250T","Abbott","p14","0.018",38.1,"0.0125","ss","coil","hl","ctt","","Сужение до 0.0125″, сложные периферические окклюзии.",["пересечение","пенетрация","кальциноз"],"abP");
+w("steelcore","Hi-Torque Steelcore","Abbott","p14","0.018",4.6,"","ss","coil","hb","rib","","Поддерживающий проводник с коротким сужением для доставки устройств.",["поддержка"],"abP");
+w("winn40","Hi-Torque Winn 40","Abbott","p14","0.014",5.1,"0.012","ss","part","hl","ctt","","Пересечение окклюзий, промежуточная полимерная гильза.",["пересечение"],"abP");
+w("winn80","Hi-Torque Winn 80","Abbott","p14","0.014",11.3,"0.012","ss","part","hl","ctt","","Плотные окклюзии.",["пересечение","пенетрация"],"abP");
+w("winn200","Hi-Torque Winn 200T","Abbott","p14","0.014",14.3,"0.009","ss","part","hl","ctt","","Сужение 0.009″, пенетрация плотных покрышек.",["пересечение","пенетрация"],"abP");
+w("proceed170","Hi-Torque Proceed 170T","Abbott","p14","0.014",11,"0.009","ss","coil","unc","ctt","","Преформированный суженный кончик, непокрытый конец.",["пенетрация"],"abP");
+w("astato20","Astato XS 20","Asahi Intecc","p14","0.014",20,"0.009","ss","coil","unc","ctt","180, 300","Пенетрация кальцинированных окклюзий ниже колена.",["пенетрация","ниже колена","кальциноз"],"asE");
+w("astato40","Astato XS 40","Asahi Intecc","p14","0.014",40,"0.008","ss","coil","unc","ctt","200, 300","Самая высокая нагрузка в справочнике: крайне плотные кальцинированные покрышки.",["пенетрация","кальциноз"],"asE");
+w("astato30","Astato 30","Asahi Intecc","p14","0.018",30,"","ss","coil","unc","ctt","180, 300","Пенетрация в бедренно-подколенном сегменте.",["пенетрация","бедренно-подколенный"],"asE");
+w("treasure12","Treasure 12","Asahi Intecc","p14","0.018",12,"","ss","coil","unc","ctt","180, 300","Проникающий проводник 0.018″.",["пенетрация"],"asE");
+w("treasurefl","Treasure Floppy 18","Asahi Intecc","p14","0.018",4,"","ss","coil","hl","ctt","190, 300","Мягкий вариант Treasure.",["пересечение"],"asE");
+w("halberd","Halberd 0.014 / 0.018","Asahi Intecc","p14","0.014/0.018",12,"","ss","coil","unc","ctt","200, 300","Проникающий проводник, прямой или преформированный.",["пенетрация"],"asE");
+w("gladius14","Gladius 0.014","Asahi Intecc","p14","0.014",3,"","ss","poly","hl","ctt","200, 300","Полимерный проводник для скольжения по окклюзии ниже колена.",["скольжение","ниже колена"],"asE");
+w("gladius18","Gladius 0.018","Asahi Intecc","p14","0.018",4,"","ss","coil","hl","ctt","200, 300","Gladius в калибре 0.018″.",["пересечение"],"asE");
+w("mongo18","Gladius Mongo 18 PV ES","Asahi Intecc","p14","0.018",3,"","ss","poly","hl","ctt","190, 300","Полимерный, экстра-поддержка.",["скольжение","поддержка"],"asE");
+w("regalia","Regalia XS 1.0","Asahi Intecc","p14","0.014",1,"","ss","poly","hl","ctt","180, 300","Мягкий полимерный навигационный проводник.",["навигация","ниже колена"],"asE");
+w("gaiapv","Gaia PV","Asahi Intecc","p14","0.018",7.5,"","ss","coil","unc","ctt","200, 300","Управляемость в стиле Gaia для периферии.",["управляемость","пересечение"],"asE");
+w("v18","V-18 ControlWire","Boston Scientific","p14","0.018",null,"","ss","poly","hl","na","110, 150, 200, 300","Рабочий периферический проводник 0.018″ с полимерной гильзой, формируемый кончик 3 см.",["рабочий","поддержка"],"evH",true,{tlt:"не указана"});
+w("victory","Victory 12 / 18 / 25 / 30","Boston Scientific","p14","0.014/0.018",null,"","ss","poly","hl","na","195, 300","Линейка проникающих проводников; цифра в названии соответствует нагрузке на кончик в граммах.",["пенетрация"],"evH",true,{tlt:"12–30"});
+w("gwadv14","Glidewire Advantage 0.014 / 0.018","Terumo","p14","0.014/0.018",null,"","nit","poly","hl","na","180, 300","Гидрофильный дистальный сегмент 25 см, угол 45°, золотая спираль 2 см на кончике.",["навигация"],"evH",true,{tlt:"не указана"});
+// --- 0.035
+w("glide","Radifocus Guide Wire M (Glidewire)","Terumo","p35","0.018–0.038",null,"","nit","poly","hl","na","до 450","Базовый гидрофильный проводник: цельный нитиноловый сердечник, полиуретановая оболочка с вольфрамом, покрытие Mcoat. Типы Standard, Half Stiff и Stiff; кончик угловой, прямой или J (1.5, 2 и 3 мм); сужение кончика 1, 3, 5 или 8 см. Не протягивать назад через металлическую иглу (риск срезания оболочки).",["навигация","селективная катетеризация"],"trM",true,{tlt:"—"});
+w("gwadv35","Glidewire Advantage 0.035","Terumo","p35","0.035",null,"","nit","poly","hl","na","180, 260","Гидрофильный кончик 25 см с проксимальным PTFE: навигация плюс поддержка для доставки.",["навигация","поддержка"],"evH",true,{tlt:"—"});
+w("zipwire","Zipwire","Boston Scientific","p35","0.018–0.038",null,"","nit","poly","hl","na","80–260","Гидрофильный нитиноловый проводник, прямой, угловой или J.",["навигация","селективная катетеризация"],"evH",true,{tlt:"—"});
+w("roadrunner","Roadrunner PC","Cook Medical","p35","0.035/0.038",null,"","nit","poly","hl","na","80–260","Нитинол с платиновыми витками и полиуретановой оболочкой.",["навигация"],"evH",true,{tlt:"—"});
+w("hydrosteer","HydroSteer","Abbott","p35","0.035/0.038",null,"","nit","poly","hl","na","150, 180, 260","Гидрофильный нитиноловый проводник для навигации.",["навигация"],"abP",true,{tlt:"—"});
+w("amplatzss","Amplatz Super Stiff","Boston Scientific","p35","0.035/0.038",null,"","ss","ptfe","ptfe","na","75–260","Очень жёсткий проводник для доставки интродьюсеров, стент-графтов и устройств. Мягкий кончик J или прямой.",["поддержка","доставка устройств","аорта"],"evS",true,{tlt:"—"});
+w("amplatzes","Amplatz Extra Stiff","Cook Medical","p35","0.025–0.035",null,"","ss","ptfe","ptfe","na","80–300","Экстра-жёсткий с фиксированным сердечником, короткий или длинный мягкий кончик.",["поддержка","доставка устройств"],"evS",true,{tlt:"—"});
+w("amplatzus","Amplatz Ultra Stiff","Cook Medical","p35","0.035",null,"","ss","ptfe","ptfe","na","60–260","Ультражёсткий вариант Amplatz.",["поддержка","доставка устройств"],"evS",true,{tlt:"—"});
+w("lunderquist","Lunderquist","Cook Medical","p35","0.035",null,"","ss","ptfe","ptfe","na","90–300","Сверхжёсткий мандреновый проводник: EVAR/TEVAR, доставка крупных систем. Кончик J 3 или 7 мм, двойной изгиб или прямой.",["поддержка","аорта","доставка устройств"],"evS",true,{tlt:"—"});
+w("rosen","Rosen (Classic)","Cook Medical","p35","0.035",null,"","ss","ptfe","ptfe","na","145, 180, 260","Атравматичный J 1.5 мм, фиксированный сердечник: доставка устройств, почечные и висцеральные артерии.",["поддержка","доступ"],"evS",true,{tlt:"—"});
+w("bentson","Bentson (Classic)","Cook Medical","p35","0.018–0.035",null,"","ss","ptfe","ptfe","na","100–260","Длинный мягкий кончик 6 см: безопасное продвижение через извитость и стенозы.",["доступ","навигация"],"evS",true,{tlt:"—"});
+w("meier","Back-up Meier","Boston Scientific","p35","0.035",null,"","ss","ptfe","ptfe","na","185, 300","Поддерживающий проводник с C- или J-кончиком: доставка устройств, TAVI, EVAR.",["поддержка","доставка устройств","аорта"],"evS",true,{tlt:"—"});
+w("versacore","Hi-Torque Versacore","Abbott","p35","0.035",null,"","ss","ptfe","ptfe","na","","Повышенная поддержка и проходимость; варианты Standard, Floppy, Modified J.",["поддержка"],"abP",true,{tlt:"—"});
+w("supracore","Hi-Torque Supra Core","Abbott","p35","0.035",null,"","ss","coil","hb","rib","","Экстра-поддержка с мягким формируемым кончиком.",["поддержка"],"abP",true,{tlt:"—"});
+w("safari","Safari² (Safari2)","Boston Scientific","p35","0.035",null,"","ss","ptfe","ptfe","na","275","Преформированный спиральный кончик для левого желудочка при TAVI: доставка клапана с опорой на петлю. Петля Large, Small или Extra Small. Наружный диаметр 0.89 мм.",["TAVI","поддержка","аорта"],"bsT",true,{tlt:"—"});
+
+// ---------- Катетеры
+
+Object.assign(S,{
+ abS:["Abbott · характеристики",S.abS[1].replace("/specialty/clinical-examples","/specialty")],
+ abRef:["Abbott · артикулы и длины","https://www.cardiovascular.abbott/int/en/hcp/products/percutaneous-coronary-intervention/coronary-guidewires/ordering.html"],
+ apt:["APT Medical · Anyreach","https://www.aptmed.com/list_42/94.html"],
+ aptRU:["Таргет Медикал · характеристики и REF, включая LanceR","https://target-medical.ru/catalog/koronarnye-provodniki-anyreach/"],
+ tele:["Teleflex · Specialty Guidewires","https://www.teleflex.com/usa/en/product-areas/interventional/coronary-interventions/specialty-guidewires/"],
+ mg:["Asahi Intecc · Gladius MG","https://medical.asahi-intecc.com/en/products-coronary/asahi-gladius-mg.html"],
+ fld:["Asahi Intecc · Fielder","https://medical.asahi-intecc.com/sa-en/products-coronary/fielder.html"]
+});
+{
+const abbRefs={"WHISPER MS":[["1005357H",190,"Прямой"],["1005357HJ",190,"J"],["1005359H",300,"Прямой"],["1005359HJ",300,"J"]],"WHISPER ES":[["1011834H",190,"Прямой"],["1011834HJ",190,"J"],["1011835H",300,"Прямой"],["1011835HJ",300,"J"]],"WHISPER LS":[["1005351H",190,"Прямой"],["1005351HJ",190,"J"],["1005353H",300,"Прямой"],["1005353HJ",300,"J"]],"EXTRA S'PORT":[["22225M",190,"Прямой"],["22225MJ",190,"J"],["22235M",300,"Прямой"],["22235MJ",300,"J"]],"ALL STAR":[["1001740",190,"Прямой"],["1001740J",190,"J"],["1001741",300,"Прямой"],["1001741J",300,"J"]],"IRONMAN":[["1001309",190,"Прямой"],["1001309J",190,"J"],["1001311",300,"Прямой"],["1001311J",300,"J"]],"CROSS-IT 100XT":[["1003309H",190,"Прямой"],["1003309HJ",190,"J"],["1003310H",300,"Прямой"],["1003310HJ",300,"J"]],"CROSS-IT 200XT":[["1003312H",190,"Прямой"],["1003312HJ",190,"J"],["1003313H",300,"Прямой"],["1003313HJ",300,"J"]],"CROSS-IT 300XT":[["1003315H",190,"Прямой"],["1003315HJ",190,"J"],["1003316H",300,"Прямой"],["1003316HJ",300,"J"]],"CROSS-IT 400XT":[["1003318H",190,"Прямой"],["1003318HJ",190,"J"],["1003319H",300,"Прямой"],["1003319HJ",300,"J"]],"WIGGLE":[["22299M-W2",190,"Прямой · РК 2 см"],["22299M-W30",190,"Прямой · РК 30 см"],["22359M-W2",300,"Прямой · РК 2 см"],["22399M-W30",300,"Прямой · РК 30 см"]],"PILOT 50":[["1010480-H",190,"Прямой"],["1010480-HJ",190,"J"],["1010483-H",300,"Прямой"],["1010483-HJ",300,"J"]],"PILOT 150":[["1010481-H",190,"Прямой"],["1010481-HJ",190,"J"],["1010484-H",300,"Прямой"],["1010484-HJ",300,"J"]],"PILOT 200":[["1010482-H",190,"Прямой"],["1010482-HJ",190,"J"],["1010485-H",300,"Прямой"],["1010485-HJ",300,"J"]],"PROGRESS 140T":[["1011840",190,"Прямой"],["1011841",300,"Прямой"]],"PROGRESS 200T":[["1011842",190,"Прямой"],["1011843",300,"Прямой"]],"PROGRESS 40":[["1011836",190,"Прямой"],["1011837",300,"Прямой"]],"PROGRESS 80":[["1011838",190,"Прямой"],["1011839",300,"Прямой"]],"PROGRESS 120":[["1011844",190,"Прямой"],["1011845",300,"Прямой"]],"INFILTRAC":[["1030001J",190,"Micro-J · non-CE"],["1030002J",300,"Micro-J · non-CE"],["1030005J",190,"Micro-J"],["1030006J",300,"Micro-J"]],"INFILTRAC PLUS":[["1030003J",190,"Micro-J · non-CE"],["1030004J",300,"Micro-J · non-CE"],["1030007J",190,"Micro-J"],["1030008J",300,"Micro-J"]]};
+const straight="Прямой";
+function entry(id,n,tl,refs,extra){
+ const old=W.find(y=>y.id===id);
+ const item={id,n,d:"0.014",td:"",coat:"hl",tip:"na",rad:3,core:"ss",cov:"poly",c:"cto",tags:["ХТО"],ok:true,...old,...extra,tl,refs,shape:[...new Set(refs.map(r=>r[2].split(" · ")[0]))].join(", "),len:[...new Set(refs.map(r=>r[1]))].sort().join(", "),fresh:!old};
+ item.n=n;
+ if(old)Object.assign(old,item);else W.push(item);
+}
+function ab(id,name,tl,extra){
+ entry(id,"Hi-Torque "+name,tl,abbRefs[name.toUpperCase()],{m:"Abbott",src:"abS",secondary:"abRef",tip:"ctt",...extra})
+}
+for(const [model,tl,td] of [["40",5,""],["80",11.5,""],["120",17.5,""],["140T",15.5,"0.0105"],["200T",13.5,"0.009"]]){
+ ab("progress"+model.toLowerCase(),"Progress "+model,tl,{family:"Progress",variant:model,alias:"прогресс прогрес",cov:"part",td,use:"Сердечник DURASTEEL с частичной полимерной оболочкой. "+(td?"Кончик сужается до "+td+"″.":"Версия с прямым кончиком без дистального сужения."),profile:td?"Суженный":"Без сужения",note:"Номер модели обозначает вариант исполнения. Для сравнения нагрузки используйте значения в гс."})
+}
+[1.6,4.4,7.1,10.9].forEach((tl,i)=>{
+ let mod=(i+1)+"00XT";
+ ab("cross"+mod.toLowerCase(),"Cross-IT "+mod,tl,{family:"Cross-IT",variant:mod,alias:"кросс ит кроссит",cov:"coil",td:"0.010",use:"Коронарный проводник с открытой спиралью и суженным дистальным отделом. Выпускается с прямым и J-образным кончиком."})
+});
+for(const [num,tl] of [[50,1.3],[150,2.5],[200,3.9]])ab("pilot"+num,"Pilot "+num,tl,{family:"Pilot",variant:num,alias:"пилот пайлот",use:"Сердечник DURASTEEL, полная полимерная оболочка и гидрофильное покрытие. Прямой и J-образный варианты.",tags:["ХТО","скольжение"]});
+for(const [mod,tl] of [["LS",1],["MS",1],["ES",1.3]])ab("wh"+mod.toLowerCase(),"Whisper "+mod,tl,{family:"Whisper",variant:mod,c:"poly",alias:"виспер уиспер",tags:["скольжение"],use:"Полимерный коронарный проводник с сердечником DURASTEEL. У LS и MS одинаковая номинальная нагрузка на кончик, но разные артикулы."});
+ab("sport","Extra S'port",1.1,{alias:"экстра спорт",cov:"coil",coat:"hb",c:"sup",tags:["поддержка"],use:"Проводник дополнительной поддержки с открытой спиралью и гидрофобным дистальным покрытием."});
+ab("allstar","All Star",0.8,{coat:"hb",cov:"part"});
+ab("ironman","Ironman",0.7,{coat:"hb",cov:"coil"});
+ab("wiggle","Wiggle",0.5,{coat:"hb",tip:"rib",rad:"2 или 30",note:"РК обозначает длину рентгеноконтрастного участка. Она зависит от REF."});
+ab("infiltrac","Infiltrac",10.8,{td:"0.009"});
+ab("infiltracp","Infiltrac Plus",13.9,{td:"0.009"});
+const apt={m:"APT Medical",src:"apt",secondary:"aptRU",core:"hyb",tip:"ctt",alias:"энирич анирич эни рич ани рич",family:"Anyreach"};
+const angle="H 3 мм 45°";
+for(const type of ["C","P"]){
+ const coil=type==="C",code=coil?"40":"59",suffix=coil?"06":"0636";
+ for(const tl of [0.3,0.6,1]){
+ const opt=tl===0.3?"A":"S",body=(tl===0.6?"B":"C")+suffix+(tl===0.3?"14":"");
+ const refs=[[code+opt+"019"+body,190,tl===0.3?"A 1 мм 45°":straight],[code+opt+"030"+body,300,tl===0.3?"A 1 мм 45°":straight]];
+ if(tl!==0.3)refs.push([code+"A019"+body+"34",190,"A 3 мм 45°"],[code+"H019"+body+"34",190,angle]);
+ entry("any"+type.toLowerCase()+tl*10,"Anyreach"+type+" "+tl.toFixed(1),tl,refs,{...apt,variant:type+" "+tl.toFixed(1),c:coil?"work":"poly",cov:coil?"coil":"poly",tags:coil?["рабочий"]:["скольжение"],use:(coil?"Металлическая спираль. ":"Полимерная оболочка. ")+"Дистальный нитиноловый сердечник с оплёткой Safe Net. Проксимальная часть из стали с покрытием PTFE.",net:coil?4:3})
+ }}
+for(const [tl,a,b] of [[1.5,"59S019B0836","59H119B083634"],[3,"59S019C0836","59H119C083634"],[6,"59S119C1036","59H119C103634"]]){
+ entry("lancer"+tl*10,"AnyreachP LanceR "+tl.toFixed(1),tl,[[a,190,straight],[b,190,angle]],{...apt,alias:apt.alias+" лансер ланцер",variant:"LanceR "+tl.toFixed(1),coatLen:40,polyLen:28,net:2,use:"Серия AnyreachP для ХТО. На дистальном участке расположены полимерная оболочка и защитная оплётка Safe Net.",note:"Длина, геометрия и артикулы LanceR приведены по российскому каталогу «Таргет Медикал». Сверьте исполнение с маркировкой."})
+}
+for(const [n,ref,tl,td,core,cov,coatLen,coilLen,rad,polyLen,c,use] of [
+ ["R350",7390,3,"","nit","coil",200,5,5,null,"cto","Проводник для экстернализации длиной 350 см с нитиноловым сердечником."],
+ ["Spectre",7386,0.9,"0.014","hyb","coil",42,25,3,null,"work","Гибридный рабочий проводник со стальным и нитиноловым участками сердечника."],
+ ["Bandit",7444,0.8,"0.008","ss","poly",17,16,10,17,"cto","Суженный кончик и полимерная оболочка с гидрофильным покрытием."],
+ ["Raider",7448,4,"0.014","ss","poly",30,25,10,30,"cto","Полимерная оболочка и дистальный участок без сужения."],
+ ["Warrior",7388,14,"0.009","ss","coil",20,20,2.5,null,"cto","Суженный кончик со стальным сердечником и дистальной спиралью."]]){
+ const ext=n==="R350";
+ entry("tf"+ref,n,tl,ext?[[String(ref),350,straight]]:[[String(ref),200,straight],[String(ref+1),300,straight]],{m:"Teleflex",src:"tele",d:ext?"0.013":"0.014",td,core,cov,coatLen,coilLen,rad,polyLen,c,use,tip:["Bandit","Warrior"].includes(n)?"ctt":"na",tags:ext?["экстернализация","ретроградный"]:c==="work"?["рабочий"]:["ХТО"]})
+}
+S.rg3=["Asahi Intecc · RG3","https://medical.asahi-intecc.com/mea-en/products-coronary/asahi-rg3.html"];
+entry("rg3","RG3",3,[["AHW10S302S",330,straight]],{src:"rg3",coilLen:8,coatLen:170});
+entry("gladiusmg","Gladius MG",3,[["AP14R023P",190,"Предзаданный"],["AP14R323P",300,"Предзаданный"]],{src:"mg",m:"Asahi Intecc",core:"na",coilLen:8.5,coatLen:41,alias:"гладиус мг",use:"Полимерный коронарный проводник с предварительно сформированным кончиком."});
+entry("fielderbase","Fielder",1,[["AGP140000",180,straight],["AGP140000J",180,"J"],["AGP140300",300,straight],["AGP140300J",300,"J"]],{src:"fld",m:"Asahi Intecc",c:"poly",core:"na",coilLen:12,coatLen:22,alias:"филдер",tags:["скольжение"],use:"Базовая модель Fielder с полимерной оболочкой. Для FC и XT в каталоге есть отдельные карточки."});
+}
+
+
+
+{
+const FAM={Balance:[["bal","Balance"],["bmw","Middleweight"],["bmwu","MW Universal"],["bmwu2","MW Universal II"],["bhw","Heavyweight"]],
+"Turntrac · Versaturn · Powerturn":[["turntracf","Turntrac Flex"],["turntrac","Turntrac"],["versaturn","Versaturn"],["powerturn","Powerturn"],["powerturnf","Powerturn Flex"]],
+Sion:[["sionblue","blue"],["sion","Sion"],["sionblack","black"],["sionbluees","blue ES"]],
+"Rinato / Prowater":[["prowater","Rinato"],["prowaterflex","Route / Flex"]],
+Samurai:[["samurai","Samurai"],["samurairc","RC"]],
+Fielder:[["xtr","XT-R"],["xt","XT"],["fc","FC"],["fielderbase","Fielder"],["xta","XT-A"]],
+Gaia:[["gaia1","First"],["gaia2","Second"],["gaia3","Third"]],
+"Gaia Next":[["gaianext1","Next 1"],["gaianext2","Next 2"],["gaianext3","Next 3"]],
+"Conquest Pro":[["cp9","Pro 9"],["cp12","Pro 12"],["cp820","Pro 8-20"]],
+Miracle:[["mirneo3","Neo 3"],["mir3","3"],["mir45","4.5"],["mir6","6"],["mir12","12"]],
+Gladius:[["gladiusmg","MG"],["gladiusex","EX"]],
+Judo:[["judo1","1"],["judo3","3"],["judo6","6"]],
+Hornet:[["hornet10","10"],["hornet14","14"]],
+Infiltrac:[["infiltrac","Infiltrac"],["infiltracp","Plus"]],
+Command:[["command","Command"],["commandes","ES"],["command18","18 LT"],["commandst","ST"]],
+Connect:[["connect","Connect"],["connectflex","Flex"],["connect250","250T"]],
+Winn:[["winn40","40"],["winn80","80"],["winn200","200T"]],
+Astato:[["astato20","XS 20"],["astato30","30"],["astato40","XS 40"]],
+Treasure:[["treasurefl","Floppy 18"],["treasure12","12"]],
+"Gladius PV":[["gladius14","0.014"],["mongo18","Mongo 18 ES"],["gladius18","0.018"]],
+"Glidewire Advantage":[["gwadv14","0.014 / 0.018"],["gwadv35","0.035"]],
+Amplatz:[["amplatzss","Super Stiff"],["amplatzes","Extra Stiff"],["amplatzus","Ultra Stiff"]],
+"Teleflex CTO":[["tf7444","Bandit"],["tf7448","Raider"],["tf7388","Warrior"],["tf7390","R350"]]};
+for(const [f,list] of Object.entries(FAM))for(const [id,v] of list){const x=W.find(y=>y.id===id);if(x&&!x.family){x.family=f;x.variant=v}}
+const unv="Нагрузка на кончик не указана на сайте Abbott (там только артикулы и длины). Значение взято из вторичных материалов, сверьте с IFU.";
+for(const x of W)if(/^(progress|cross)/.test(x.id)||x.id==="pilot150"){x.ok=false;x.note=unv}
+}
+const KC={guide:"Проводниковые",diag:"Диагностические",micro:"Микрокатетеры",ext:"Удлинители проводникового"};
+// shape paths in 0 0 100 140
+const SH={
+JL:"M70 138 L70 62 C70 20 26 14 22 40 C20 54 32 60 42 54",
+JR:"M62 138 L62 44 C62 28 52 24 42 30 L28 42",
+EBU:"M72 138 L72 70 C72 22 18 12 16 50 C15 62 24 68 34 62",
+AL:"M72 138 L72 74 C72 34 40 12 22 26 C8 38 16 66 36 74",
+AR:"M66 138 L66 52 C66 30 44 26 38 44 L40 60",
+MP:"M52 138 L52 46 C52 30 46 24 34 22",
+IMA:"M60 138 L60 38 C60 24 50 18 42 28 L36 42",
+HS:"M62 138 L62 48 C62 38 56 32 46 30 L20 30",
+DRC:"M62 138 L62 74 L54 46 C50 34 42 32 34 38 L22 48",
+IKL:"M72 138 L72 72 C72 28 22 16 20 46 C19 60 30 64 40 56",
+IKR:"M66 138 L66 60 L58 46 C54 36 44 34 36 40 L26 48",
+LCB:"M64 138 L64 52 C64 28 36 24 30 40 L28 58",
+RCB:"M62 138 L62 44 C62 30 54 26 44 28 C36 30 34 22 30 16",
+PIG:"M50 138 L50 54 C50 38 66 34 66 48 C66 60 48 62 44 50 C42 42 50 38 56 42",
+TIG:"M70 138 L70 66 C70 28 32 22 28 44 C26 56 36 60 44 54",
+COB:"M70 138 L70 74 C70 44 50 34 36 46 L30 58",
+SIM:"M40 138 L40 42 C40 14 78 14 78 42 L78 84 C78 96 68 100 60 94",
+VER:"M50 138 L50 40 L40 22",
+HH:"M62 138 L62 62 C62 42 48 38 42 32 L28 14",
+BER:"M52 138 L52 38 L34 26",
+RDC:"M70 138 L70 60 C70 42 52 40 42 50 L32 62",
+UF:"M50 138 L50 52 C50 34 74 30 78 46 C82 62 62 70 46 62",
+RIM:"M60 138 L60 42 C60 24 36 18 28 36 L32 60",
+MC:"M50 138 L50 30",
+EX:"M50 138 L50 20"
+};
+const K=[];
+function k(id,n,c,sh,sizes,use,extra={}){K.push({id,n,c,sh,sizes,use,...extra})}
+k("g-jl","Judkins Left (JL 3.5 / 4 / 4.5 / 5)","guide","JL","5–8F","Ствол ЛКА. Размер подбирают по ширине корня аорты: JL4 при обычном корне, 3.5 при узком и радиальном доступе, 4.5–5 при расширенном. Пассивная поддержка умеренная.",{sup:"умеренная",acc:"бедренный, радиальный",tags:["ЛКА"]});
+k("g-jr","Judkins Right (JR 4)","guide","JR","5–8F","Устье ПКА с нормальным отхождением. Поддержка небольшая, при сложных поражениях ПКА часто меняют на AL или Ikari R.",{sup:"низкая",acc:"бедренный, радиальный",tags:["ПКА"]});
+k("g-ebu","Extra Back-Up (EBU / XB / Voda-тип)","guide","EBU","5–8F","ЛКА с упором на противоположную стенку аорты: сложные поражения ПНА и ОА, ХТО, кальциноз. Обычно 3.5 с радиального и 3.75–4 с бедренного доступа.",{sup:"высокая",acc:"бедренный, радиальный",tags:["ЛКА","ХТО","поддержка"]});
+k("g-al","Amplatz Left (AL 0.75–3)","guide","AL","5–8F","Высокая поддержка для ПКА с верхним отхождением и для ЛКА при расширенном корне. Требует аккуратного выведения из-за риска диссекции устья.",{sup:"высокая",acc:"бедренный, радиальный",tags:["ПКА","ЛКА","поддержка"]});
+k("g-ar","Amplatz Right (AR)","guide","AR","5–8F","Альтернатива JR при нижнем или переднем отхождении ПКА.",{sup:"умеренная",acc:"бедренный",tags:["ПКА"]});
+k("g-mp","Multipurpose (MP)","guide","MP","5–8F","ПКА с нижним отхождением, венозные шунты к ПКА, глубокая интубация.",{sup:"умеренная",acc:"бедренный",tags:["ПКА","шунты"]});
+k("g-ima","Internal Mammary (IMA)","guide","IMA","5–7F","Внутренняя грудная артерия, иногда ПКА с острым нижним отхождением.",{sup:"низкая",acc:"бедренный, радиальный",tags:["ВГА","шунты"]});
+k("g-hs","Hockey Stick","guide","HS","6–8F","ПКА с горизонтальным или верхним отхождением, шунты; хорошая коаксиальность.",{sup:"умеренная",acc:"бедренный",tags:["ПКА","шунты"]});
+k("g-3drc","3DRC","guide","DRC","6–8F","ПКА с горизонтальным отхождением; трёхмерная кривизна даёт коаксиальность и активную поддержку.",{sup:"умеренная",acc:"бедренный",tags:["ПКА"]});
+k("g-ikl","Ikari Left (IL 3.5 / 4)","guide","IKL","6–8F","Создана для радиального доступа: упор на противоположную стенку аорты обеспечивает поддержку как у EBU.",{sup:"высокая",acc:"радиальный",tags:["ЛКА","поддержка","радиальный"]});
+k("g-ikr","Ikari Right (IR)","guide","IKR","6–8F","ПКА с радиального доступа с активной поддержкой.",{sup:"умеренная–высокая",acc:"радиальный",tags:["ПКА","радиальный"]});
+k("g-lcb","Left Coronary Bypass (LCB)","guide","LCB","6–8F","Венозные шунты к левой коронарной системе.",{sup:"умеренная",acc:"бедренный",tags:["шунты"]});
+k("g-rcb","Right Coronary Bypass (RCB)","guide","RCB","6–8F","Венозные шунты к ПКА с отхождением вниз.",{sup:"умеренная",acc:"бедренный",tags:["шунты"]});
+k("d-jl4","Judkins Left 4 (JL4)","diag","JL","4–6F","Селективная ангиография ЛКА.",{tags:["ЛКА"]});
+k("d-jr4","Judkins Right 4 (JR4)","diag","JR","4–6F","Селективная ангиография ПКА.",{tags:["ПКА"]});
+k("d-tig","Tiger / универсальный радиальный (TIG)","diag","TIG","4–6F","Одним катетером обе коронарные артерии с правого радиального доступа.",{tags:["ЛКА","ПКА","радиальный"]});
+k("d-al","Amplatz Left (AL1 / AL2)","diag","AL","4–6F","ЛКА или ПКА при нестандартном отхождении и расширенном корне.",{tags:["ЛКА","ПКА"]});
+k("d-mp","Multipurpose (MPA)","diag","MP","4–6F","ПКА, шунты; вентрикулография через боковые отверстия.",{tags:["ПКА","шунты"]});
+k("d-pig","Pigtail (прямой / 145° / 155°)","diag","PIG","4–6F","Вентрикулография и аортография; завиток не даёт кончику травмировать стенку.",{tags:["вентрикулография","аорта"]});
+k("d-ima","Internal Mammary (IMA)","diag","IMA","4–6F","Ангиография внутренней грудной артерии.",{tags:["ВГА","шунты"]});
+k("d-lcb","LCB / RCB","diag","LCB","4–6F","Ангиография венозных шунтов.",{tags:["шунты"]});
+k("d-cob","Cobra (C1 / C2)","diag","COB","4–5F","Висцеральные и почечные артерии, контралатеральный переход через бифуркацию аорты.",{tags:["висцеральные","почечные","периферия"]});
+k("d-sim","Simmons / Sidewinder (SIM 1–3)","diag","SIM","4–5F","Требует формирования петли в аорте. Дуга аорты (брахиоцефальные ветви при сложной дуге), висцеральные ветви.",{tags:["дуга аорты","висцеральные"]});
+k("d-ver","Vertebral (VER)","diag","VER","4–5F","Брахиоцефальные ветви при нормальной дуге, позвоночные артерии.",{tags:["дуга аорты","сонные"]});
+k("d-hh","Headhunter (H1)","diag","HH","4–5F","Брахиоцефальные артерии при умеренно сложной дуге.",{tags:["дуга аорты","сонные"]});
+k("d-ber","Berenstein","diag","BER","4–5F","Селективная катетеризация ветвей, универсальная угловая форма.",{tags:["селективная","периферия"]});
+k("d-rdc","Renal Double Curve (RDC)","diag","RDC","4–6F","Почечные артерии; часто используется и как проводниковый для стентирования почечных.",{tags:["почечные"]});
+k("d-uf","Omni Flush / UF (контралатеральный)","diag","UF","4–5F","Обзорная аортография и переход через бифуркацию аорты на контралатеральную сторону.",{tags:["аорта","периферия"]});
+k("d-rim","Rösch Inferior Mesenteric (RIM)","diag","RIM","4–5F","Нижняя брыжеечная и висцеральные ветви с нисходящим отхождением.",{tags:["висцеральные"]});
+// микрокатетеры: prox/mid/dist F, length, endhole ID, compatible wire
+function m(id,n,maker,f,len,idd,gw,cons,use,tags,extra={}){k(id,n,"micro","MC","",use,{maker,f,len,idd,gw,cons,tags,src:"ciM",ok:true,...extra})}
+m("m-caravel","Caravel","Asahi Intecc","2.6 / 1.9 / 1.4","135, 150","0.016","0.014","стальная оплётка","Низкопрофильный микрокатетер для коллатералей и ретроградного доступа, обмена проводников.",["ХТО","коллатерали","ретроградный"]);
+m("m-corsair","Corsair Pro","Asahi Intecc","2.8 / 2.6 / 1.3","135, 150","0.015","0.014","стальная оплётка","Микрокатетер-проводник для ретроградного прохождения септальных коллатералей и антеградной поддержки при ХТО.",["ХТО","коллатерали","ретроградный","поддержка"]);
+m("m-corsairxs","Corsair Pro XS","Asahi Intecc","2.9 / 2.1 / 1.3","135, 150","0.015","0.014","стальная оплётка","Более тонкая средняя часть для извитых эпикардиальных коллатералей.",["ХТО","коллатерали","ретроградный"]);
+m("m-sasuke","Sasuke","Asahi Intecc","3.2 / 2.5–3.3 / 1.5","145","0.016","0.014","двухпросветный","Двухпросветный: проведение второго проводника в боковую ветвь, параллельная техника при ХТО.",["бифуркации","ХТО","двухпросветный"]);
+m("m-finecross","Finecross MG","Terumo","2.6 / – / 1.8","130, 150","0.018","0.014","стальная оплётка, PTFE-просвет","Универсальный низкопрофильный микрокатетер: обмен и формирование проводников, поддержка.",["поддержка","обмен проводника"]);
+m("m-fineduo","Fineduo","Terumo","3.2 / 2.9 / 2.2","—","0.017","0.014","двухпросветный","Двухпросветный для бифуркаций и параллельной техники.",["бифуркации","двухпросветный"]);
+m("m-turnpike","Turnpike","Teleflex","2.9 / 2.6 / 1.6","135, 150","0.0165","0.014","многослойный, двойная спираль","Универсальный микрокатетер для ХТО с поддержкой и проходимостью.",["ХТО","поддержка"]);
+m("m-turnpikelp","Turnpike LP","Teleflex","2.9 / 2.2 / 1.6","135, 150","0.0165","0.014","многослойный, двойная спираль","Низкопрофильный вариант для коллатералей и тесных поражений.",["ХТО","коллатерали"]);
+m("m-turnpikesp","Turnpike Spiral","Teleflex","2.9 / 2.9 / 1.6","135, 150","0.0165","0.014","наружная нейлоновая спираль","Вращением вкручивается в плотные и извитые поражения.",["ХТО","кальциноз"]);
+m("m-turnpikeg","Turnpike Gold","Teleflex","2.9 / 2.9 / 2.1","135, 150","0.0165","0.014","спираль + резьбовой металлический кончик","Резьбовой кончик для проникновения в кальцинированную покрышку.",["ХТО","кальциноз"]);
+m("m-supercross","SuperCross Flexible Tip","Teleflex","2.5 / – / 1.8","130, 150","0.017","0.014","оплётка","Прямой гибкий микрокатетер; есть версии с угловыми кончиками (45°, 90°, 120°) для селекции ветвей.",["бифуркации","селекция ветвей"]);
+m("m-navitian","Navitian","iVascular","2.5 / 2.5 / 1.8","135, 150","—","0.014","переменная оплётка","Микрокатетер поддержки для ЧКВ.",["поддержка"]);
+m("m-cantata28","Cantata 2.8","Cook Medical","2.8 / 2.8 / 2.8","100–150","0.025","до 0.021","сталь, PTFE, Pebax","Периферическая эмболизация и суперселективная катетеризация.",["эмболизация","периферия"]);
+m("m-swiftninja","SwiftNinja","Merit Medical","2.9 / 2.9 / 2.4","125","0.021","0.018","вольфрамовая оплётка","Управляемый (отклоняемый) кончик для селекции ветвей при эмболизации.",["эмболизация","селекция ветвей"]);
+{const U={src:"ciU"};
+m("m-fcm3","Finecross M3","Terumo","2.5 / 1.8 / 1.7","130, 150","0.018","0.014","стальная оплётка, суженный внутренний шафт","Новое поколение Finecross с более тонкой средней частью.",["поддержка","обмен проводника"],U);
+m("m-mamba","Mamba","Boston Scientific","2.9 / 2.4 / 1.4","135","0.018","0.014","спиральная конструкция","Микрокатетер поддержки для ХТО и сложных поражений с хорошей передачей вращения.",["ХТО","поддержка"],U);
+m("m-mambaflex","Mamba Flex","Boston Scientific","2.9 / 2.1 / 1.4","135, 150","0.018","0.014","спиральная конструкция","Более гибкая средняя часть: извитые сегменты и коллатерали.",["ХТО","коллатерали"],U);
+m("m-teleport","Teleport","OrbusNeich / Abbott","2.6 / – / 2.0","135, 150","0.0157","0.014","стальная оплётка и спираль, нейлон-Pebax","Микрокатетер поддержки и обмена проводников.",["поддержка","обмен проводника"],U);
+m("m-teleportc","Teleport Control","OrbusNeich / Abbott","2.7 / – / 2.1","135, 150","0.0157","0.014","стальная оплётка и спираль, нейлон-Pebax","Вариант Teleport с большей поддержкой и управляемостью.",["поддержка","ХТО"],U);
+m("m-tornus","Tornus","Asahi Intecc","3.3 / 2.1 / 1.8","135","—","0.014","сплетённые стальные нити","Проникающий катетер: продвигается вращением через плотные кальцинированные поражения, когда баллон не проходит. Без гидрофильного покрытия.",["кальциноз","непроходимое поражение"],U);
+m("m-tornus88","Tornus 88 Flex","Asahi Intecc","4.1 / 2.6 / 2.1","135","—","0.014","сплетённые стальные нити","Более крупный Tornus с большей силой продвижения.",["кальциноз","непроходимое поражение"],U);
+m("m-twinpass","Twin-Pass","Teleflex","3.0 / 3.4×2.7 / 2.0","135","0.017","0.014 (RX и OTW)","двухпросветный","Двухпросветный: второй проводник в боковую ветвь, параллельная техника при ХТО.",["бифуркации","двухпросветный","ХТО"],U);
+m("m-twinpasst","Twin-Pass Torque","Teleflex","3.0 / 3.5×3.5 / 2.1","135","0.017","0.014 (RX и OTW)","двухпросветный, усиленная передача вращения","Twin-Pass с лучшей передачей вращения для ориентации выходного порта.",["бифуркации","двухпросветный"],U);
+m("m-supercrossa","SuperCross Angled Tips","Teleflex","3.2 / – / 2.4","130, 150","0.017","0.014","двойная спираль","Угловые кончики 45°, 90° и 120° для селекции ветвей под острым углом.",["бифуркации","селекция ветвей"],U);
+m("m-microrx","Micro Rx","IMDS","3.0 / 2.0 / 1.3","150","0.015","0.014","каркасный шафт","Микрокатетер быстрой смены (RX): поддержка без удлинения проводника.",["поддержка","RX"],U);
+m("m-coraflex","Cora Flex","Reflow Medical","2.2 / 2.2 / 1.4","135, 150","0.016","0.014","полимерный кончик, стальная оплётка","Низкопрофильный микрокатетер поддержки.",["поддержка","ХТО"],U);
+m("m-coraforce","Cora Force","Reflow Medical","2.2 / 2.2 / 1.3","135, 150","0.016","0.014","полимерный кончик, стальная оплётка","Самый низкий кончик в линейке Cora.",["поддержка","ХТО"],U);
+m("m-cantata25","Cantata 2.5","Cook Medical","2.5 / 2.5 / 2.5","100–150","0.021","до 0.018","сталь, PTFE, Pebax","Периферическая эмболизация и суперселективная катетеризация.",["эмболизация","периферия"],U);
+m("m-cantata29","Cantata 2.9","Cook Medical","2.9 / 2.9 / 2.9","100–150","0.027","до 0.025","сталь, PTFE, Pebax","Периферическая эмболизация, больший просвет для спиралей и частиц.",["эмболизация","периферия"],U);
+const MF={"Corsair Pro":[["m-corsair","Pro"],["m-corsairxs","Pro XS"]],Turnpike:[["m-turnpike","Turnpike"],["m-turnpikelp","LP"],["m-turnpikesp","Spiral"],["m-turnpikeg","Gold"]],Finecross:[["m-finecross","MG"],["m-fcm3","M3"]],Mamba:[["m-mamba","Mamba"],["m-mambaflex","Flex"]],Teleport:[["m-teleport","Teleport"],["m-teleportc","Control"]],Tornus:[["m-tornus","Tornus"],["m-tornus88","88 Flex"]],"Twin-Pass":[["m-twinpass","Twin-Pass"],["m-twinpasst","Torque"]],SuperCross:[["m-supercross","Flexible"],["m-supercrossa","Angled"]],Cora:[["m-coraflex","Flex"],["m-coraforce","Force"]],Cantata:[["m-cantata25","2.5"],["m-cantata28","2.8"],["m-cantata29","2.9"]],"Двухпросветные":[["m-sasuke","Sasuke"],["m-fineduo","Fineduo"],["m-twinpass","Twin-Pass"],["m-twinpasst","Twin-Pass Torque"]]};
+for(const [f,l] of Object.entries(MF))for(const [id,v] of l){const x=K.find(y=>y.id===id);if(x&&!x.family){x.family=f;x.variant=v}}}
+// удлинители
+function x(id,n,maker,sizes,idd,od,seg,use){k(id,n,"ext","EX",sizes,use,{maker,idd,od,seg,len:"150",tags:["поддержка","доставка устройств","глубокая интубация"],ok:true,src:"pmE"})}
+x("e-gl","GuideLiner V3","Teleflex","5, 5.5, 6, 7, 8F","0.056″ (1.42 мм) для 6F","0.067″ (1.70 мм)","25 см","Удлинитель проводникового катетера (mother-in-child): глубокая интубация, дополнительная поддержка при доставке стентов через кальциноз и извитость. Маркеры в 4 мм от воротника и 2 мм от кончика.");
+x("e-gz","Guidezilla II","Boston Scientific","6F, 6F Long, 7, 8F","0.057″ (1.45 мм) для 6F","0.067″ (1.70 мм)","25 см (40 см у 6F Long)","Удлинитель с рентгеноконтрастным воротником и дистальным маркером; версия Long для глубокой интубации дистальных сегментов.");
+x("e-tl","TrapLiner","Teleflex","6, 7, 8F","0.056″ (1.42 мм) для 6F","0.067″ (1.70 мм)","13 см","Удлинитель со встроенным баллоном-ловушкой (trapping) для быстрой смены устройств без удлинения проводника.");
+x("e-ts","Telescope","Medtronic","6, 7F","0.056″ (1.42 мм) для 6F","0.067″ (1.70 мм)","25 см","Удлинитель с маркером в форме лопатки 3 мм.");
+
+// ---------- состояние
+const LS="angiokit:";
+function load(n,d){try{const v=localStorage.getItem(LS+n);return v?JSON.parse(v):d}catch(e){return d}}
+function save(n,v){try{localStorage.setItem(LS+n,JSON.stringify(v))}catch(e){}}
+let fav=new Set(load("fav",[])),cmp=load("cmp",[]);
+const st={q:"",cat:new Set(),maker:new Set(),d:new Set(),coat:new Set(),cov:new Set(),core:new Set(),tag:new Set(),min:0,max:99,sort:"tl",ktab:"guide"};
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const main=document.getElementById("main"),q=document.getElementById("q"),tabs=document.getElementById("tabs");
+const lg=v=>Math.max(2,Math.min(100,Math.log(v/0.2)/Math.log(50/0.2)*100));
+const tlTxt=x=>x.tl!=null?String(x.tl).replace(".",","):(x.tlt||"—");
+
+let quick="",cathQuery="";
+const normalize=v=>String(v||"").toLowerCase().replace(/(\d),(\d)/g,"$1.$2").replace(/(\d)т(?=\s|$)/g,"$1t").replace(/[-‐‑–—'’™®″"]/g,"").trim();
+const compact=v=>normalize(v).replace(/\s/g,"");
+const toCM=v=>v?String(v).replace(".",",")+" см":"—";
+const tipLabel=x=>x.td?x.td+"″":x.profile||"—";
+function text(x){
+ const key=[x.n,x.alias,x.m,x.maker,CAT[x.c]||KC[x.c],x.d,x.td,x.profile,x.shape,x.len,x.tl==null?"":x.tl.toFixed(1),x.tl,CORE[x.core],COV[x.cov],COAT[x.coat],x.use,(x.tags||[]).join(" "),x.cons,x.sizes,x.idd,x.f,x.gw,x.c==="cto"?"cto":"",(x.refs||[]).map(r=>r[0]).join(" ")].join(" ");
+ return normalize(key)+" "+compact(x.n)+" "+compact(x.alias);
+}
+for(const [id,{url,...spec}] of Object.entries({"gaianext1":{"url":"https://medical.asahi-intecc.com/en/products-coronary/asahi-gaia-next.html","coilLen":15,"rad":15,"coatLen":40,"refs":[["AH14R019P",190,"Предзаданный"],["AH14R319P",300,"Предзаданный"]]},"gaianext2":{"url":"https://medical.asahi-intecc.com/en/products-coronary/asahi-gaia-next.html","coilLen":15,"rad":15,"coatLen":40,"refs":[["AH14R020P",190,"Предзаданный"],["AH14R320P",300,"Предзаданный"]]},"gaianext3":{"url":"https://medical.asahi-intecc.com/en/products-coronary/asahi-gaia-next.html","coilLen":15,"rad":15,"coatLen":40,"refs":[["AH14R021P",190,"Предзаданный"],["AH14R321P",300,"Предзаданный"]]},"suoh03":{"url":"https://medical.asahi-intecc.com/en/products-coronary/suoh-03.html","coilLen":19,"rad":3,"coatLen":52,"refs":[["AHW14R013P",190,"Предзаданный"],["AHW14R013S",190,"Прямой"],["AHW14R313P",300,"Предзаданный"],["AHW14R313S",300,"Прямой"]]},"gladiusex":{"url":"https://medical.asahi-intecc.com/en/products-coronary/asahi-gladius-ex.html","coilLen":11,"rad":3,"coatLen":50,"refs":[["AP14R025P",200,"Предзаданный"],["AP14R325P",300,"Предзаданный"],["AP14R325S",300,"Прямой"]]},"sionblue":{"url":"https://medical.asahi-intecc.com/en/products-coronary/sion-blue.html","coilLen":20,"rad":3,"coatLen":20,"refs":[["AHW14R004J",180,"J"],["AHW14R104S",190,"Прямой"],["AHW14R104J",190,"J"],["AHW14R104P",190,"Предзаданный"],["AHW14R304S",300,"Прямой"],["AHW14R304J",300,"J"],["AHW14R304P",300,"Предзаданный"]]},"sion":{"url":"https://medical.asahi-intecc.com/mea-en/products-coronary/asahi-sion.html","coilLen":28,"rad":3,"coatLen":28,"refs":[["AHW14R001S",180,"Прямой"],["AHW14R301S",300,"Прямой"],["AHW14R001J",180,"J"],["AHW14R301J",300,"J"]]},"sionblack":{"url":"https://medical.asahi-intecc.com/en/products-coronary/sion-black.html","coilLen":12,"rad":3,"coatLen":40,"refs":[["APW14R010J",190,"J"],["APW14R010P",190,"Предзаданный"],["APW14R010S",190,"Прямой"],["APW14R310J",300,"J"],["APW14R310P",300,"Предзаданный"],["APW14R310S",300,"Прямой"]]},"xt":{"url":"https://medical.asahi-intecc.com/mea-en/products-coronary/fielder-xt.html","coilLen":16,"rad":16,"coatLen":16,"refs":[["AGP140002",190,"Прямой"],["AGP140302",300,"Прямой"]]},"fc":{"url":"https://medical.asahi-intecc.com/mea-en/products-coronary/fielder-fc.html","coilLen":11,"rad":3,"coatLen":20,"refs":[["AGP140001",180,"Прямой"],["AGP140001J",180,"J"],["AGP140301",300,"Прямой"],["AGP140301J",300,"J"]]},"xtr":{"url":"https://medical.asahi-intecc.com/en/products-coronary/fielder-xt-axt-r.html","coilLen":16,"rad":16,"coatLen":17,"refs":[["APW14R005S",190,"Прямой"],["APW14R305S",300,"Прямой"]]},"xta":{"url":"https://medical.asahi-intecc.com/en/products-coronary/fielder-xt-axt-r.html","coilLen":16,"rad":16,"coatLen":17,"refs":[["APW14R009S",190,"Прямой"],["APW14R309S",300,"Прямой"]]},"gaia1":{"url":"https://medical.asahi-intecc.com/mea-en/products-coronary/asahi-gaia.html","coilLen":15,"rad":15,"coatLen":40,"refs":[["AHW14R007P",190,"Предзаданный"],["AHW14R307P",300,"Предзаданный"]]},"gaia2":{"url":"https://medical.asahi-intecc.com/mea-en/products-coronary/asahi-gaia.html","coilLen":15,"rad":15,"coatLen":40,"refs":[["AHW14R008P",190,"Предзаданный"],["AHW14R308P",300,"Предзаданный"]]},"gaia3":{"url":"https://medical.asahi-intecc.com/mea-en/products-coronary/asahi-gaia.html","coilLen":15,"rad":15,"coatLen":40,"refs":[["AHW14R011P",190,"Предзаданный"],["AHW14R311P",300,"Предзаданный"]]}})){
+ const item=W.find(x=>x.id===id);
+ S["as4"+id]=["ASAHI · "+item.n+" · размеры и REF",url];
+ Object.assign(item,spec,{src:"as4"+id,len:[...new Set(spec.refs.map(r=>r[1]))].sort().join(", "),shape:[...new Set(spec.refs.map(r=>r[2]))].join(", ")});
+}
+
+
+const udi={"M20673900":"7390","08717648144134":"1011841","08717648144127":"1011840","08717648144110":"1011839","08717648144103":"1011838","08717648138003":"1011844","08717648137990":"1011843","08717648144097":"1011837","08717648144080":"1011836","08717648138010":"1011845","08717648137983":"1011842","08717648116124":"1011835HJ","08717648116117":"1011835H","08717648073878":"1010481-H","08717648073861":"1010480-HJ","08717648073854":"1010480-H","08717648073960":"1010485-HJ","08717648073885":"1010481-HJ","08717648037801":"1005357H","08717648037757":"1005351HJ","08717648037740":"1005351H","08717648037825":"1005359H","08717648037771":"1005353HJ","08717648037764":"1005353H","08717648037818":"1005357HJ","08717648034800":"1003309H","08717648034817":"1003309HJ","08717648034824":"1003310H","08717648013812":"1001740","08717648013645":"1001309","08717648025945":"1001740J","08717648013829":"1001741","08717648013652":"1001311","08717648025952":"1001741J","08717648073892":"1010482-H","08717648073922":"1010483-HJ","08717648073915":"1010483-H","M20674480":"7448","M20673860":"7386","04547327123693":"AP14R023P","10841156101152":"7388","10841156101275":"7448"}, built=W.slice(), $=id=>document.getElementById(id);
+const byId=id=>W.find(x=>x.id===id);
+const opt=(d,v,empty="")=>(empty?'<option value="">'+e(empty)+'</option>':"")+Object.entries(d).map(([k,a])=>`<option value="${e(k)}" ${String(v)===k?"selected":""}>${e(a)}</option>`).join("");
+const btn=(id,label,style="btn ghost")=>`<button type="button" class="${style}" id="${id}">${e(label)}</button>`;
+const go=(hash)=>{if(current()===hash)view();else location.hash=hash};
+const unique=a=>[...new Set(a)];
+const isStock=x=>db4.stock.includes(x.id);
+const stockBtn=x=>`<button type="button" class="stock ${isStock(x)?"has":""}" data-stock="${x.id}" aria-pressed="${isStock(x)}" aria-label="Наличие · ${e(x.n)}">${isStock(x)?"✓ В наличии":"+ В наличии"}</button>`;
+let stockOnly=false,mapMode=false,mapY="td",cell="",altStock=false,altMaker=false,chosenScan="",scanInfo=null;
+function persist(d){
+ try{localStorage.setItem(LS+"catalog4",JSON.stringify(d));db4=d;return true}
+ catch(err){toast("Запись недоступна. Проверьте свободное место и разрешения хранилища.");return false}
+}
+function normalizeCode(raw){
+ let z=String(raw||"").trim().toUpperCase().replace(/^\](?:C1|D2|Q3|C0|D1)/,'').replace(/^REF[:\s]+/,'');
+ let m=z.match(/^(?:\(01\)|01)(\d{14})(?=$|[\s(\x1D0-9])/)||z.match(/^HTTPS:\/\/[^/]+\/01\/(\d{14})(?:\/|$|\?)/);
+ if(m)z=m[1];
+ if(/^\d{12,14}$/.test(z)){
+  const s=z.padStart(14,"0");
+  if([...s].reduce((a,v,i)=>a+(i%2?1:3)*+v,0)%10)throw Error("Неверная контрольная цифра GTIN. Проверьте код.");
+  return s
+ }
+ if(/^\+[A-Z0-9.-]{7,30}\/.+/.test(z))z=z.split("/")[0];
+ if(!/^[A-Z0-9+.$%/_ -]{3,76}$/.test(z))throw Error("Введите REF, GTIN или короткий код с упаковки.");
+ return z
+}
+const baseRefs=x=>(x.refs||[]).map(r=>r[0].toUpperCase());
+const identifiers=x=>Object.keys(udi).filter(k=>baseRefs(x).includes(udi[k]));
+const linked=x=>db4.links.filter(r=>r[1]===x.id).map(r=>r[0]);
+function findCode(code,items=W,links=db4.links){
+ let ref=udi[code]||code;
+ return items.filter(x=>baseRefs(x).includes(ref)||links.some(([k,id])=>k===code&&x.id===id))
+}
+function requireValue(test,msg){if(!test)throw Error(msg)}
+function cleanWire(z){
+ const str=(v,max=100)=>{requireValue(typeof v==="string"&&v.length<=max,"Проверьте длину и формат полей.");return v.trim()};
+ const id=str(z.id);
+ requireValue(/^u[0-9a-z]{6,32}$/.test(id),"Некорректный ID");
+ const pick=(k,d,f)=>{const a=z[k]||f;requireValue(typeof a==="string"&&Object.hasOwnProperty.call(d,a),"Проверьте поле "+k);return a};
+ const number=(k,max=500)=>{if(z[k]==null||z[k]==="")return null;const t=String(z[k]).trim().replace(",",".");const n=Number(t);requireValue(/^(?:\d+\.?\d*|\.\d+)$/.test(t)&&n>0&&n<=max,"Проверьте число в поле «"+({d:"Диаметр",td:"Кончик",tl:"Нагрузка",len:"Длина",rad:"РК",coatLen:"Покрытие",coilLen:"Спираль",polyLen:"Оболочка"}[k]||k)+"»");return n};
+ let n=str(z.n),m=str(z.m),d=number("d",0.1),td=number("td",0.1),len=number("len",1000),tl=number("tl",200);
+ requireValue(n&&m&&d>=0.001&&len,"Укажите модель, производителя, диаметр и длину.");
+ requireValue(!td||td<=d,"Диаметр кончика больше диаметра шафта.");
+ const fmt=v=>v.toFixed(5).replace(/(\.\d{3})0{1,2}$/,"$1").replace(/(\.\d{4})0$/,"$1");
+ let shape=str(z.shape||""),ref=str(z.ref||"",64).toUpperCase();
+ if(ref)ref=normalizeCode(ref);
+ const x={id,n,m,d:fmt(d),td:td?fmt(td):"",tl,len:String(len),shape,ref,refs:ref?[[ref,len,shape||"—"]]:[],src:"own",ok:false,own:true,tags:["Своя модель"],use:str(z.use||"",600),c:pick("c",CAT),tip:pick("tip",TIP,"na"),core:pick("core",{...CORE,na:"—"},"na"),cov:pick("cov",{...COV,na:"—"},"na"),coat:pick("coat",{...COAT,na:"—"},"na")};
+ for(const k of ["rad","coilLen","coatLen","polyLen"]){x[k]=number(k,1000);requireValue(!x[k]||x[k]<=len,"Дистальный сегмент длиннее проводника.")}
+ return x
+}
+function checked(raw){
+ requireValue(raw&&raw.version===1&&[raw.models,raw.stock,raw.links].every(a=>Array.isArray(a)&&a.length<=3000),"Нужна копия справочника в формате JSON версии 1.");
+ const models=raw.models.map(cleanWire),items=[...built,...models],ids=new Set(items.map(x=>x.id));
+ requireValue(ids.size===items.length,"В файле повторяется ID.");
+ let used=new Set([...built.flatMap(baseRefs),...Object.keys(udi)]);
+ for(const x of models)if(x.ref){requireValue(!used.has(x.ref),"REF уже занят · "+x.ref);used.add(x.ref)}
+ let links=raw.links.map(r=>{requireValue(Array.isArray(r)&&ids.has(r[1])&&typeof r[0]==="string","Неизвестная привязка");const code=normalizeCode(r[0]);requireValue(!used.has(code),"Код уже используется · "+code);used.add(code);return [code,r[1]]});
+ requireValue(raw.stock.every(id=>ids.has(id)),"В наличии есть неизвестная модель.");
+ return {version:1,models,links,stock:unique(raw.stock)}
+}
+S.own=["Моя карточка · параметры введены вручную",""];
+COV.na="—";COAT.na="—";
+let db4={version:1,stock:[],links:[],models:[]};
+try{db4=checked(load("catalog4",db4))}catch(err){console.warn(err);setTimeout(()=>toast("Не удалось прочитать пользовательские записи. Проверьте резервную копию."),50)}
+W.push(...db4.models);
+function updateData(d){
+ const a=checked(d);if(!persist(a))return false;
+ W.splice(built.length,W.length,...a.models);index.clear();
+ for(const x of [...W,...K])index.set(x,text(x));
+ cmp=cmp.filter(byId);fav=new Set([...fav].filter(id=>byId(id)||K.find(x=>x.id===id)));save("fav",[...fav]);save("cmp",cmp);
+ return true
+}
+function drawTools(){
+ main.innerHTML=`<div class="page4"><h2>Мой каталог</h2><p class="note">${W.length} моделей · в наличии ${db4.stock.length} · своих ${db4.models.length}</p>
+ <div class="actions4"><a class="btn" href="#edit">＋ Добавить проводник</a>${btn("openStock","В наличии")}</div>
+ <div class="box"><h3>Мои модели</h3>${db4.models.map(x=>`<div class="record"><a href="#w-${x.id}">${e(x.n)} · ${e(x.m)}</a><a href="#edit-${x.id}">Изменить</a></div>`).join("")||'<p class="note">Добавьте модель по данным с упаковки. Она появится в поиске, сравнении и на карте.</p>'}</div>
+ <div class="box"><h3>Мои штрихкоды</h3><div id="unlinkAsk"></div>${db4.links.map(([c,id])=>`<div class="record"><a href="#w-${id}">${e(c)} · ${e(byId(id).n)}</a><button type="button" class="chip" data-unlink="${e(c)}">Отвязать</button></div>`).join("")||'<p class="note">Незнакомый код можно связать с моделью в разделе «Сканер».</p>'}</div>
+ <div class="box"><h3>Перенос данных</h3><p class="note">В копию входят ваши модели, отметки наличия и привязки кодов. Фотографии и избранное остаются на устройстве. Для переноса скопируйте текст и вставьте его на другом устройстве.</p>
+ <div class="actions4">${btn("backup4","Показать копию") }${btn("copy4","Копировать")}</div>
+ <textarea id="transfer" rows="5" spellcheck="false" aria-label="Копия JSON" placeholder="Вставьте JSON для импорта"></textarea>
+ <div class="actions4">${btn("import4","Проверить и добавить")}${btn("restore4","Восстановить")}</div><p class="note">Добавление объединяет списки и обновляет свои карточки по ID. Восстановление заменяет три пользовательских списка содержимым копии.</p><div id="importStatus" role="status"></div></div></div>`
+}
+function drawEdit(x){
+ const input=(key,label,placeholder="",mode="text",v=x[key])=>`<label>${label}<input name="${key}" value="${e(v)}" placeholder="${placeholder}" inputmode="${mode}" maxlength="100"></label>`;
+ const select=(key,label,dict)=>`<label>${label}<select name="${key}">${opt(dict,x[key]||"na")}</select></label>`;
+ main.innerHTML=`<div class="page4"><a href="#tools">← Мой каталог</a><h2>${x.id?"Редактирование":"Новая модель"}</h2><p class="note">Одна карточка на одно исполнение. Обязательные поля помечены звёздочкой. Неизвестные параметры оставьте пустыми.</p>
+ <form id="wireEditor" data-wire="${x.id||""}"><div class="form4">
+ ${input("n","Модель *") }${input("m","Производитель *") }${select("c","Категория *",CAT)}${input("ref","Артикул REF") }${input("d","Шафт, дюймы *","0,014","decimal") }${input("len","Длина, см *","190","decimal") }${input("tl","Нагрузка, гс","0,6","decimal") }${input("td","Кончик, дюймы","0,010","decimal") }${select("core","Сердечник",{na:"—",...CORE})}${select("tip","Конструкция",TIP)}${select("cov","Оболочка",COV)}${select("coat","Покрытие",COAT)}
+ ${input("shape","Форма кончика") }${input("rad","Рентгеноконтрастность, см","","decimal") }${input("coilLen","Спираль, см","","decimal") }${input("polyLen","Оболочка, см","","decimal") }${input("coatLen","Гидрофильный участок, см","","decimal")}</div>
+ <label>Описание и источник<textarea maxlength="600" rows="3" name="use">${e(x.use)}</textarea></label>
+ <div id="editorMsg" role="alert"></div><div class="actions4"><button class="btn" type="submit">Сохранить</button><a class="btn ghost" href="#tools">Отмена</a>${x.id?btn("delWire","Удалить","chip clear"):""}</div></form></div>`
+}
+document.addEventListener("submit",ev=>{
+ if(ev.target.id!=="wireEditor")return;
+ ev.preventDefault();
+ try{
+ const x=cleanWire({...Object.fromEntries(new FormData(ev.target)),id:ev.target.dataset.wire||"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)});
+ if(updateData({...db4,models:[...db4.models.filter(y=>y.id!==x.id),x]})){resetFilters();go("w-"+x.id)}
+ }catch(err){$("editorMsg").textContent=err.message}
+});
+function merge4(raw,restore){
+ const inc=checked(raw);if(restore)return inc;
+ const a=new Map(db4.models.map(x=>[x.id,x]));
+ for(const x of inc.models)a.set(x.id,x);
+ return checked({...db4,models:[...a.values()],stock:unique([...db4.stock,...inc.stock]),links:[...db4.links,...inc.links.filter(([c,id])=>!db4.links.some(([k,i])=>k===c&&id===i))]})
+}
+function ask4(host,message,yes){
+ let el=$(host);el.innerHTML=`<div class="ask">${e(message)}<div class="actions4">${btn("confirm4","Подтвердить","btn")}${btn("cancel4","Отмена")}</div></div>`;
+ $("confirm4").onclick=()=>{el.innerHTML="";yes()};$("cancel4").onclick=()=>el.innerHTML="";el.scrollIntoView({block:"nearest"})
+}
+
+
+const index=new Map([...W,...K].map(x=>[x,text(x)]));
+function searchMatch(x,query){
+ if(!query)return true;
+ const key=index.get(x);
+ const queryKey=normalize(query).replace(/(?:any\s*reach|(?:эни|ани)\s*рич)\s*([cpср])(?=\s|\d|$)/g,(_,s)=>"anyreach"+("cс".includes(s)?"c":"p"));
+ if(x.family==="Anyreach"&&/(?:^|\s)\d(?:\.\d)?$/.test(queryKey)&&Number(queryKey.split(/\s+/).pop())!==x.tl)return false;
+ return queryKey.split(/\s+/).every(v=>key.includes(v))||compact(x.n).includes(compact(queryKey))||(x.refs||[]).some(a=>compact(a[0])===compact(query));
+}
+function resetFilters(){stockOnly=false;cell="";
+ for(const k of ["cat","maker","d","coat","cov","core","tag"])st[k].clear();
+ st.min=0;st.max=99;quick="";st.q=q.value="";
+}
+function shortcuts(){
+ const active=stockOnly||quick||st.q||["cat","maker","d","coat","cov","core","tag"].some(k=>st[k].size)||st.min>0||st.max<99;
+ return '<div class="fast">'+(active?'<button class="chip clear" id="resetAll">Сбросить ×</button>':'')+["new","Progress","Anyreach","Cross-IT","Pilot","Teleflex"].map(k=>'<button class="chip '+(quick===k?'on':'')+'" data-quick="'+k+'" aria-pressed="'+(quick===k)+'">'+(k==="new"?"Новинки 0.3 · "+W.filter(y=>y.fresh).length:k)+'</button>').join("")+'</div>';
+}
+function series(x){
+ if(!x.family)return "";
+ const family=W.filter(y=>y.family===x.family).sort((a,b)=>(a.tl??999)-(b.tl??999));
+ return '<div class="family"><h3>'+e(x.family)+'</h3><div class="variants">'+family.map(y=>'<a href="#w-'+y.id+'" '+(x===y?'aria-current="true"':'')+'><strong>'+e(y.variant)+'</strong><span>'+(y.tl!=null||/\d/.test(y.tlt||"")?tlTxt(y)+' гс':e(y.d)+'″')+'</span></a>').join("")+'</div></div>';
+}
+function refTable(x){
+ if(!x.refs?.length)return "";
+ const match=compact(st.q);
+ const rows=x.refs.map(([ref,l,form])=>'<tr'+(match.length>=4&&compact(ref).includes(match)?' class="found"':'')+'><td>'+e(ref)+'</td><td>'+l+'</td><td>'+e(form)+'</td></tr>').join("");
+ return '<div class="box refs"><h3>Варианты поставки</h3><table><thead><tr><th>REF</th><th>см</th><th>Кончик</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">Артикулы из указанного каталога. Наличие и маркировка зависят от рынка.</p></div>';
+}
+const extras=[["Форма кончика","shape"],["Длина покрытия","coatLen"],["Спираль","coilLen"],["Полимерная оболочка","polyLen"],["Оплётка Safe Net","net"]];
+const extraValue=(x,k)=>k==="shape"?x[k]||"—":toCM(x[k]);
+function sourceLink(k){const s=S[k];return s[1]?'<a href="'+e(s[1])+'" rel="noopener">'+e(s[0])+'</a>':e(s[0])}
+function srcHtml(k,ok,other){
+ return '<p class="src">'+sourceLink(k)+(other?"<br>"+sourceLink(other):"")+'</p><p class="note">'+(ok?'Сверяйте конкретное исполнение с инструкцией производителя.':'Нет подтверждения из первичного источника. Проверьте по инструкции производителя.')+'</p>';
+}
+let toastTimer;
+function toast(message){
+ const t=document.getElementById("toast");
+ t.hidden=false;t.textContent=message;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},3500)
+}
+
+
+
+const shades={coil:"#127d81",poly:"#4d64c4",part:"#b16117",ptfe:"#855396",na:"#65727d"};
+const shortCover={coil:"Спираль",poly:"Полимер",part:"Частичный",ptfe:"PTFE",na:"Нет данных"};
+const palette=k=>`<i class="swatch" style="background:${shades[k]}"></i>${shortCover[k]}`;
+function switcher(){
+ return `<div class="strip4"><div class="segment"><button type="button" aria-pressed="${!mapMode}" id="list4">Список</button><button type="button" aria-pressed="${mapMode}" id="map4">Карта</button></div><button class="stock ${stockOnly?"has":""}" aria-pressed="${stockOnly}" type="button" id="stockOnly">В наличии · ${db4.stock.length}</button></div>`
+}
+const cut=[0,0.5,1,2,4,8,15,Infinity],bins=["<0,5","0,5–1","1–2","2–4","4–8","8–15","≥15"];
+function gridKey(x){
+ const row=mapY==="td"?x.td||"na":x.cov;
+ return row+"_"+(x.tl==null?7:cut.findIndex(v=>x.tl<v)-1)
+}
+function mapHtml(r){
+ if(!r.length)return '<p class="empty">Нет подходящих моделей. Сбросьте фильтры.</p>';
+ const groups=new Map();
+ for(const x of r){const k=gridKey(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+ if(!groups.has(cell))cell="";
+ const rows=unique(r.map(x=>mapY==="td"?x.td||"na":x.cov)).sort((a,b)=>a==="na"?1:b==="na"?-1:mapY==="td"?+a-+b:a.localeCompare(b));
+ let cols=[0,1,2,3,4,5,6];if(r.some(x=>x.tl==null))cols.push(7);
+ const outline=rows.map(k=>`<tr><th>${mapY==="td"?(k==="na"?"Нет Ø":e(k.replace(".",","))):palette(k)}</th>${cols.map(i=>{
+ let key=k+"_"+i,all=groups.get(key)||[];
+ if(!all.length)return '<td><i class="dot4"></i></td>';
+ let angle=0,stops=[];
+ for(const a of Object.keys(shades)){let n=all.filter(x=>x.cov===a).length;if(!n)continue;let end=angle+360*n/all.length;stops.push(shades[a]+" "+angle+"deg "+end+"deg");angle=end}
+ return `<td><button class="bubble4" data-cell="${key}" aria-label="${e(k)}, ${bins[i]||'без нагрузки'}, моделей ${all.length}" aria-pressed="${cell===key}" style="--diam:${Math.min(38,23+Math.sqrt(all.length)*3)}px;--pie:conic-gradient(${stops.join(",")})"><b>${all.length}</b></button></td>`
+ }).join("")}</tr>`).join("");
+ const selected=cell?groups.get(cell):r;
+ const label=cell?cell.split("_"):[];
+ return `<div class="chart4"><div class="strip4"><strong>Нагрузка на кончик, гс</strong><select id="mapY" aria-label="Строки карты">${opt({td:"Ø кончика, ″",cov:"Оболочка"},mapY)}</select></div>
+ <div class="scroll"><table class="matrix"><thead><tr><th>${mapY==="td"?"Ø, ″":"Оболочка"}</th>${cols.map(i=>`<th>${bins[i]||"Нет гс"}</th>`).join("")}</tr></thead><tbody>${outline}</tbody></table></div>
+ <div class="legend4">${unique(r.map(x=>x.cov)).map(k=>'<span>'+palette(k)+'</span>').join("")}</div>
+ <p class="note">Число в круге — модели в диапазоне. Цвета показывают долю каждого вида оболочки. Нажмите круг, чтобы отобрать модели. Правая граница диапазона входит в следующий столбец. «Нет Ø» и «Нет гс» означают отсутствие точного значения.</p></div>
+ <div class="strip4"><strong>${cell?(mapY==="td"?(label[0]==="na"?"Нет Ø":label[0]+"″"):shortCover[label[0]])+" · "+(bins[label[1]]?bins[label[1]]+" гс":"Нет гс"):"Все на карте"} · ${selected.length}</strong>${cell?btn("allCells","Вся карта","chip"):""}</div>${selected.map(rowHtml).join("")}`
+}
+const dimRows=[["rad","РК-участок","#946421"],["coilLen","Спираль","#16817d"],["polyLen","Оболочка","#5067ca"],["coatLen","Покрытие","#268aca"],["net","Safe Net","#86569a"]];
+function wireSvg(x){
+ const W0=640,H=120,y=48;
+ const radN=parseFloat(x.rad)||0,rad=Math.min(radN||3,30);
+ const coilLen=Math.min(30,parseFloat(x.coilLen)||(x.c==="cto"||x.c==="p14"?Math.max(rad,11):Math.max(rad,3)+12));
+ const px=cm=>40+cm*16;
+ const d=String(x.d),shaftT=d.includes("0.035")||d.includes("0.038")?30:d.includes("0.018")?24:20;
+ const tipT=x.td?Math.max(5,shaftT*parseFloat(x.td)/0.014):shaftT,coreW=Math.max(3,tipT/2.6);
+ const polymer=x.cov==="poly"||x.cov==="part",hyd=["hl","mix","unc","any"].includes(x.coat),ptfe=x.cov==="ptfe";
+ const cEnd=px(coilLen);
+ let s=`<svg viewBox="0 0 ${W0} ${H}" role="img" aria-label="Схема дистального отдела ${e(x.n)}">`;
+ s+=`<path d="M${cEnd} ${y} L${W0-12} ${y}" stroke="currentColor" stroke-width="${shaftT}" stroke-linecap="round"/>`;
+ s+=`<rect x="40" y="${y-shaftT/2}" width="${cEnd-40}" height="${shaftT}" fill="none" stroke="currentColor" stroke-width="2"/>`;
+ for(let i=43;i<cEnd;i+=6)s+=`<line x1="${i}" y1="${y-shaftT/2}" x2="${i+3}" y2="${y+shaftT/2}" stroke="currentColor" stroke-width="2"/>`;
+ s+=`<rect x="40" y="${y-shaftT/2-1}" width="${px(rad)-40}" height="${shaftT+2}" fill="currentColor" opacity=".55"/>`;
+ const coreEnd=x.tip==="ctt"?42:x.tip==="rib"?px(2):x.tip==="ic"?px(1.2):px(1);
+ s+=`<path d="M${cEnd} ${y} L${coreEnd} ${y}" stroke="#e8251a" stroke-width="${coreW}"/>`;
+ if(x.tip==="rib")s+=`<path d="M${px(2)} ${y} L42 ${y}" stroke="#e8251a" stroke-width="2" stroke-dasharray="5 3"/>`;
+ s+=`<path d="M40 ${y} C28 ${y} 20 ${y+14} 16 ${y+34}" stroke="currentColor" stroke-width="${tipT}" fill="none" stroke-linecap="round"/>`;
+ if(x.tip==="ctt")s+=`<path d="M42 ${y} C28 ${y} 20 ${y+14} 16 ${y+34}" stroke="#e8251a" stroke-width="${coreW}" fill="none"/>`;
+ let pl=0;if(polymer){pl=x.cov==="part"?Math.min(coilLen,8):Math.min(parseFloat(x.polyLen)||coilLen+6,35);s+=`<rect x="32" y="${y-shaftT/2-7}" width="${px(pl)-32}" height="${shaftT+14}" rx="${(shaftT+14)/2}" fill="currentColor" opacity=".14"/>`}
+ if(ptfe)s+=`<rect x="32" y="${y-shaftT/2-6}" width="${W0-40}" height="${shaftT+12}" rx="8" fill="none" stroke="currentColor" stroke-dasharray="2 4" opacity=".7"/>`;
+ const hEnd=px(Math.min(parseFloat(x.coatLen)||coilLen+10,35));
+ if(hyd){const st0=x.coat==="unc"||x.coat==="mix"?px(x.coat==="mix"?0.8:0.6):34;s+=`<path d="M${st0} ${y+shaftT/2+14} L${hEnd} ${y+shaftT/2+14}" stroke="#2f6fd6" stroke-width="5" stroke-linecap="round"/>`}
+ const T=(x0,y0,t,a="start")=>`<text x="${x0}" y="${y0}" font-size="22" fill="currentColor" text-anchor="${a}" font-family="Inter,system-ui,sans-serif">${e(t)}</text>`;
+ s+=T(50,H-6,"кончик"+(x.td?" "+x.td+"″":""))+T(W0-12,y-shaftT/2-10<20?y+shaftT/2+36:y-shaftT/2-10,"шафт "+x.d+"″","end");
+ s+="</svg>";
+ const it=(sw,t)=>`<li><i style="${sw}"></i>${e(t)}</li>`;
+ const li=[];
+ li.push(it("background:currentColor;opacity:.55","рентгеноконтрастный участок"+(radN?" "+String(x.rad).replace(".",",")+" см":" (длина не указана)")));
+ if(x.cov!=="ptfe"&&x.cov!=="na")li.push(it("background:repeating-linear-gradient(110deg,currentColor 0 2px,transparent 2px 6px)","спираль"+(x.coilLen?" "+String(x.coilLen).replace(".",",")+" см":"")));
+ if(polymer)li.push(it("background:currentColor;opacity:.18;border-radius:6px",x.cov==="part"?"частичная полимерная оболочка":"полимерная оболочка"+(x.polyLen?" "+x.polyLen+" см":"")));
+ if(ptfe)li.push(it("border:2px dashed currentColor","PTFE по всей длине"));
+ if(hyd)li.push(it("background:#2f6fd6;height:5px;border-radius:3px",x.coat==="unc"?"гидрофильное покрытие, кончик без покрытия":x.coat==="mix"?"гидрофильное покрытие, кончик гидрофобный":"гидрофильное покрытие"+(x.coatLen?" "+x.coatLen+" см":"")));
+ else if(x.coat==="hb")li.push(it("border:2px solid #2f6fd6","гидрофобное покрытие"));
+ li.push(it("background:#e8251a;height:5px",x.tip==="ctt"?"сердечник доходит до кончика (core-to-tip)":x.tip==="rib"?"сердечник + формирующая лента":x.tip==="ic"?"внутренняя спираль на кончике":"конструкция кончика не указана"));
+ return s+`<ul class="wleg">${li.join("")}</ul>`;
+}
+
+function schematic(x){
+ const known=dimRows.filter(([k])=>Number(x[k])>0),max=Math.max(1,...known.map(([k])=>+x[k]));
+ const core=CORE[x.core],cov=COV[x.cov],poly=["poly","part"].includes(x.cov),coil=x.cov==="coil"||x.coilLen,tip=x.tip==="ctt";
+ const shape=`<svg viewBox="0 0 360 94" role="img" aria-label="Условный продольный разрез">
+ <text x="7" y="13" fill="currentColor" font-size="12">Кончик · ${e(tipLabel(x))}</text><text x="351" y="13" text-anchor="end" fill="currentColor" font-size="12">Шафт · ${e(x.d)}″</text>
+ <path d="M349 32H27A15 15 0 0 0 27 62H349" fill="none" stroke="#9ba9b6" stroke-width="2"/>
+ ${poly?`<path d="M349 32H27A15 15 0 0 0 27 62H349" stroke="#596fc8" opacity=".8" fill="none" stroke-width="6" ${x.cov==="part"?'stroke-dasharray="14 5"':""}/>`:""}
+ ${coil?Array.from({length:39},(_,i)=>`<path d="M${24+8*i} 36l-3 22" stroke="#128482" stroke-width="4" opacity=".72" stroke-linecap="round"/>`).join(""):""}
+ ${x.tip==="rib"?'<path d="M20 47H155" stroke="#c38937" stroke-width="3"/>':""}
+ ${core||tip?`<path d="M349 40L${tip?16:116} 46V48L349 54Z" fill="#ca5847"/>`:""}
+ ${x.coat==="hl"?'<path d="M349 25H27A22 22 0 0 0 27 69H349" stroke="#268aca" stroke-width="2.5" fill="none"/>':""}
+ <text x="7" y="88" fill="currentColor" font-size="12">${e(core||"Материал не указан")} · ${e(TIP[x.tip])}</text></svg>`;
+ return `<div class="diagram4"><h3>Дистальный отдел</h3><div class="fig" style="margin:0 0 8px;padding:0">${wireSvg(x)}</div><p class="note">Схема дистальных ~35 см; длины участков по данным производителя, если они известны.</p>
+ 
+ ${known.length?`<h4>Длины участков, см</h4>${known.map(([k,name,color])=>`<div class="scale4"><span>${name}</span><div><i style="background:${color};width:${100*x[k]/max}%"></i></div><b>${String(x[k]).replace(".",",")}</b></div>`).join("")}<p class="note">Единая шкала длин внутри карточки. Положение сегментов вдоль проводника не показано.</p>`:""}
+ ${x.rad&&!Number(x.rad)?`<p>РК-участок · ${e(x.rad)} см</p>`:""}${!known.length?'<p class="note">Нет точных длин для построения шкалы.</p>':""}</div>`
+}
+function matchDetails(x,y){
+ if(x.id===y.id||x.d!==y.d||/[/–]/.test(x.d)||["p14","p35"].includes(x.c)!==["p14","p35"].includes(y.c)||x.tags.includes("экстернализация")!==y.tags.includes("экстернализация"))return null;
+ const ok=[],diff=[],unknown=[];let score=0,fields=0;
+ function add(label,a,b,weight,numeric=false){
+ if(!a||!b||[a,b].some(v=>v==="na"||v==="any")){unknown.push(label);score-=weight*0.15;return}
+ fields++;
+ if(a===b){score+=weight;ok.push(label)}
+ else{diff.push(label);score+=numeric?weight*(1-2*Math.min(1,Math.abs(Math.log2(+a/+b))*(label==="Ø кончика"?3:1))):-weight*0.45}
+ }
+ add("группа",x.c,y.c,2);add("нагрузка",x.tl,y.tl,5,true);add("Ø кончика",x.td,y.td,3,true);add("оболочка",x.cov,y.cov,3);add("покрытие",x.coat,y.coat,2);add("сердечник",x.core,y.core,1);add("кончик",x.tip,y.tip,1);
+ const taper=a=>a.profile==="Без сужения"?false:a.td?+a.td<+a.d:null;
+ if(taper(x)!=null&&taper(y)!=null&&taper(x)!==taper(y)){score-=2;diff.push("сужение")}
+ if(fields<3||score<2||(x.tl&&y.tl&&Math.max(x.tl,y.tl)>Math.min(x.tl,y.tl)*2)||(x.tl&&!y.tl))return null;
+ return {y,ok,diff,unknown,score}
+}
+function analogs(x){
+ const matches=W.filter(y=>(!altStock||isStock(y))&&(!altMaker||y.m!==x.m)).map(y=>matchDetails(x,y)).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,6);
+ return `<div class="box analog4" id="analog4"><h3>Аналоги по параметрам</h3>
+ <div class="chips"><button class="chip ${altStock?"on":""}" id="altStock" aria-pressed="${altStock}">В наличии</button><button class="chip ${altMaker?"on":""}" id="altMaker" aria-pressed="${altMaker}">Другой производитель</button></div>
+ <p class="note">Совпадают диаметр шафта и тип проводника (коронарный или периферический). Выше расположены совпадения по нагрузке, кончику, оболочке и покрытию. Пустые поля пропущены при оценке. Сходство не означает взаимозаменяемость.</p>
+ ${matches.map(({y,ok,diff,unknown})=>`<div class="candidate"><div><a href="#w-${y.id}">${e(y.n)}</a><small>${e(y.m)} · ${y.tl?tlTxt(y)+" гс":"—"} · кончик ${e(tipLabel(y))}${isStock(y)?" · в наличии":""}</small>
+ <p>Совпадают · шафт${ok.length?", "+ok.join(", "):""}</p>${diff.length?"<p>Различия · "+diff.join(", ")+"</p>":""}${unknown.length?"<p class='note'>Нет данных · "+unknown.join(", ")+"</p>":""}</div>
+ <button type="button" class="ib" data-cmp="${y.id}" aria-pressed="${cmp.includes(y.id)}" aria-label="Сравнить ${e(y.n)}">⇄</button></div>`).join("")||'<p class="note">Для такого сочетания параметров недостаточно данных или нет совпадений.</p>'}</div>`
+}
+
+
+
+// Local fallback for Code 128 / GS1-128 and Code 39. Symbol widths from standard code tables.
+const patterns128="212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112".split(" "), map39={"000110100": "0", "100100001": "1", "001100001": "2", "101100000": "3", "000110001": "4", "100110000": "5", "001110000": "6", "000100101": "7", "100100100": "8", "001100100": "9", "100001001": "A", "001001001": "B", "101001000": "C", "000011001": "D", "100011000": "E", "001011000": "F", "000001101": "G", "100001100": "H", "001001100": "I", "000011100": "J", "100000011": "K", "001000011": "L", "101000010": "M", "000010011": "N", "100010010": "O", "001010010": "P", "000000111": "Q", "100000110": "R", "001000110": "S", "000010110": "T", "110000001": "U", "011000001": "V", "111000000": "W", "010010001": "X", "110010000": "Y", "011010000": "Z", "010000101": "-", "110000100": ".", "011000100": " ", "010010100": "*", "010101000": "$", "010100010": "/", "010001010": "+", "000101010": "%"};
+const codes128=new Map(patterns128.map((s,i)=>[s,i]));
+function read128(r,j){
+ let ids=[];
+ for(let i=j;i+6<r.length&&ids.length<150;i+=6){
+ const w=r.slice(i,i+6),unit=w.reduce((a,b)=>a+b)/11;
+ const sig=w.map(v=>Math.round(v/unit)).join("");
+ let id=codes128.get(sig);
+ if(sig==="233111"&&ids.length>=3&&Math.abs(r[i+6]/unit-2)<1){
+ const last=ids.pop(),start=ids.shift();
+ if(last!==(start+ids.reduce((a,b,k)=>a+b*(k+1),0))%103)return "";
+ let mode=start-103,res="";
+ for(let n of ids){
+ if(n===102){if(res)res+="\x1d";continue}
+ if(mode===2&&n<100){res+=String(n).padStart(2,"0");continue}
+ if(n<96){res+=String.fromCharCode(mode===0&&n>=64?n-64:n+32);continue}
+ if(n===99||n===100||n===101){mode=101-n;continue}return ""
+ }
+ return res
+ }
+ if(id==null||(!ids.length&&id<103)||(ids.length&&id>102))return "";
+ ids.push(id)
+ }
+ return ""
+}
+function read39(r,j){
+ let out="";
+ for(let i=j;i+8<r.length&&out.length<80;i+=10){
+ const arr=r.slice(i,i+9),w=arr.slice().sort((a,b)=>a-b);
+ if(w[6]<1.32*w[5])return "";
+ const char=map39[arr.map(a=>a>=w[6]?"1":"0").join("")];
+ if(!char||(!out&&char!=="*"))return "";
+ if(out&&char==="*")return out.slice(1);
+ out+=char
+ }
+ return ""
+}
+function barLine(line,lim){
+ const runs=[];let black=false,n=0;
+ for(const v of line){
+ if((v<lim)!==black){runs.push(n);n=0;black=!black}n++
+ }
+ runs.push(n);
+ for(let j=1;j+27<runs.length;j+=2){
+ if(j>1&&runs[j-1]<3*runs[j])continue;
+ let t=read128(runs,j)||read39(runs,j);if(t)return t
+ }return ""
+}
+function contrastLimit(data){
+ let hist=new Uint32Array(256),total=0;
+ for(let a of data){hist[a]++;total+=a}
+ let cnt=0,sum=0,best=0,threshold=128;
+ for(let i=0;i<255;i++){
+ cnt+=hist[i];sum+=hist[i]*i;if(cnt===0||cnt===data.length)continue;
+ const left=sum/cnt,right=(total-sum)/(data.length-cnt),v=(right-left)**2*cnt*(data.length-cnt);
+ if(v>best){best=v;threshold=(left+right)/2}
+ }return threshold
+}
+// Square ECC200 symbols, one Reed-Solomon block. Reject any nonzero syndrome.
+function dmDecode(bits,n){
+ const lengths={10:3,12:5,14:8,16:12,18:18,20:22,22:30,24:36,26:44,32:62,36:86,40:114,44:144,48:174};
+ const size=n>=32?n/2:n, side=n-2*(n/size),m=[],seen=[],bytes=[];
+ if(!lengths[n])return "";
+ for(let i=0;i<n;i++)if(i%size!==0&&i%size!==size-1)for(let j=0;j<n;j++)if(j%size!==0&&j%size!==size-1)m.push(bits[i*n+j]);
+ function word(points){
+ let b=0;
+ for(let [r,c] of points){
+ if(r<0){r+=side;c+=4-(side+4)%8}
+ if(c<0){c+=side;r+=4-(side+4)%8}
+ let p=r*side+c;seen[p]=1;b=b*2+m[p]
+ }bytes.push(b)
+ }
+ function utah(r,c){word([[-2,-2],[-2,-1],[-1,-2],[-1,-1],[-1,0],[0,-2],[0,-1],[0,0]].map(([i,j])=>[r+i,c+j]))}
+ let r=4,c=0,s=side;
+ do{
+ if(r===s&&c===0)word([[s-1,0],[s-1,1],[s-1,2],[0,s-2],[0,s-1],[1,s-1],[2,s-1],[3,s-1]]);
+ if(r===s-2&&c===0&&s%4!==0)word([[s-3,0],[s-2,0],[s-1,0],[0,s-4],[0,s-3],[0,s-2],[0,s-1],[1,s-1]]);
+ if(r===s-2&&c===0&&s%8===4)word([[s-3,0],[s-2,0],[s-1,0],[0,s-2],[0,s-1],[1,s-1],[2,s-1],[3,s-1]]);
+ if(r===s+4&&c===2&&s%8===0)word([[s-1,0],[s-1,s-1],[0,s-3],[0,s-2],[0,s-1],[1,s-3],[1,s-2],[1,s-1]]);
+ do{if(r<s&&c>=0&&!seen[r*s+c])utah(r,c);r-=2;c+=2}while(r>=0&&c<s);
+ r++;c+=3;
+ do{if(r>=0&&c<s&&!seen[r*s+c])utah(r,c);r+=2;c-=2}while(r<s&&c>=0);
+ r+=3;c++;
+ }while(r<s||c<s);
+ function mult(x,y){let v=0;while(y){if(y&1)v^=x;x=(x<<1)^((x&128)?301:0);y>>=1}return v}
+ if(bytes.length!==Math.floor(s*s/8))return "";
+ for(let i=lengths[n],power=1;i<bytes.length;i++){
+ power=mult(power,2);if(bytes.reduce((a,b)=>mult(a,power)^b,0)!==0)return ""
+ }
+ let res="";for(let a of bytes.slice(0,lengths[n])){
+ if(a===129)break;
+ if(a===232){if(res)res+="\x1d";continue}
+ if(a>0&&a<129)res+=String.fromCharCode(a-1);
+ else if(a>=130&&a<=229)res+=String(a-130).padStart(2,"0");
+ else return /^\x1d?01\d{14}/.test(res)?res.slice(0,16):""
+ }return res
+}
+function squareCode(g,w,h,t){
+ let x0=w,x1=0,y0=h,y1=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(g[y*w+x]<t){x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1)}
+ const a=x1-x0+1,b=y1-y0+1;if(a<20||b<20||a/b<.8||a/b>1.25)return "";
+ for(let n of [10,12,14,16,18,20,22,24,26,32,36,40,44,48]){
+ let bits=Array.from({length:n*n},(_,i)=>+(g[(y0+Math.floor((Math.floor(i/n)+.5)*b/n))*w+x0+Math.floor((i%n+.5)*a/n)]<t));
+ for(let j=0;j<4;j++){
+ let good=true;
+ for(let i=0;i<n;i++)if(!bits[i*n]||!bits[n*n-n+i]||bits[i]!==1-i%2||bits[(i+1)*n-1]!==i%2){good=false;break}
+ if(good){let code=dmDecode(bits,n);if(code)return code}
+ bits=bits.map((_,i)=>bits[(n-1-i%n)*n+Math.floor(i/n)])
+ }
+ }return ""
+}
+function decodeGray(gray,w,h){
+ let res=new Map(),sq=squareCode(gray,w,h,contrastLimit(gray));if(sq)return [sq];
+ for(let vert of [false,true]){
+ let width=vert?h:w,height=vert?w:h;
+ for(let k=1;k<42;k++){
+ let off=Math.floor(height*(.5+(k%2?1:-1)*Math.floor(k/2)/43)),line=new Uint8Array(width);
+ for(let i=0;i<width;i++)line[i]=gray[vert?i*w+off:off*w+i];
+ let level=contrastLimit(line);
+ for(let d of [0,-19,19]){
+ const v=barLine(line,level+d)||barLine(line.reverse(),level+d);
+ if(v){res.set(v,(res.get(v)||0)+1);break}
+ }
+ }
+ }return [...res].filter(([v,n])=>n>=2).map(([v])=>v)
+}
+async function scanFrame(canvas,source){
+ const width=source.videoWidth||source.naturalWidth,height=source.videoHeight||source.naturalHeight,ratio=Math.min(1,2200/Math.max(width,height));
+ if(!width||!height)return [];
+ const w=canvas.width=Math.round(width*ratio),h=canvas.height=Math.round(height*ratio);
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(source,0,0,w,h);
+ if(typeof BarcodeDetector!=="undefined"){
+ try{const values=(await new BarcodeDetector().detect(canvas)).map(x=>x.rawValue).filter(Boolean);if(values.length)return unique(values)}catch(err){}
+ }
+ const rgba=ctx.getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
+ for(let i=0;i<gray.length;i++)gray[i]=(rgba[4*i]+2*rgba[4*i+1]+rgba[4*i+2])>>2;
+ return decodeGray(gray,w,h)
+}
+
+
+
+let feed=null,scanToken=0,pickedCodes=[];
+function stopVideo(){
+ scanToken++;
+ if(feed)feed.getTracks().forEach(t=>t.stop());feed=null;
+ const v=$("cam4");if(v){v.srcObject=null;v.hidden=true}
+ if($("live4"))$("live4").textContent="Камера"
+}
+function scanPage(){
+ main.innerHTML=`<div class="page4"><h2>Сканер упаковки</h2>
+ <div class="box"><p>Сфотографируйте один код крупно и ровно. Для Data Matrix обрежьте снимок до квадрата с белым полем вокруг кода.</p>
+ <div class="actions4"><label class="btn">Открыть фото<input type="file" id="photoScan" accept="image/*" hidden></label>${typeof navigator!=="undefined"&&!/; wv\)/.test(navigator.userAgent)&&navigator.mediaDevices?.getUserMedia?btn("live4","Камера"):""}</div><video id="cam4" autoplay muted playsinline hidden></video>
+ <p class="note">Распознавание на устройстве. Встроенный декодер читает Code 128, GS1-128, Code 39 и чёткие квадратные Data Matrix ECC200 до 48 × 48 модулей с поддерживаемой кодировкой. Другие форматы зависят от браузера. Для APK можно заранее сделать фото штатной камерой.</p></div>
+ <div class="box"><label>Код с упаковки или ввод со сканера<input id="code4" placeholder="REF, GTIN или (01)…" autocomplete="off" maxlength="512"></label>
+ <div class="actions4">${btn("lookup4","Найти","btn")}${btn("demo4","Пример Progress")}</div>
+ <div id="scanStatus" role="status"></div></div>
+ <p class="note">Идентификаторы · ${Object.keys(udi).length} записей из <a href="https://accessgudid.nlm.nih.gov/">AccessGUDID</a> · ${Object.keys(udi).length}. Поиск также работает по точным REF и вашим привязкам. Сверяйте совпадение с упаковкой. Для GS1 используется только GTIN из поля (01).</p></div>`
+}
+function receiveScan(codes){
+ stopVideo();let out=$("scanStatus");if(!out)return;
+ if(!codes.length){out.textContent="Не удалось прочитать. Обрежьте снимок вокруг одного кода или введите REF вручную.";return}
+ pickedCodes=unique(codes.map(v=>{try{return normalizeCode(v)}catch{return v}}));
+ if(pickedCodes.length>1){out.innerHTML='<p>Выберите код изделия</p>'+pickedCodes.map((v,i)=>`<button class="chip" data-pick="${i}">${e(v.slice(0,55))}</button>`).join("");return}
+ try{
+ const code=normalizeCode(pickedCodes[0]);$("code4").value=code;const a=findCode(code);
+ if(a.length===1){const x=a[0]; resetFilters();scanInfo={id:x.id,code,ref:udi[code]||code};st.q=scanInfo.ref;go("w-"+x.id);return}
+ if(a.length>1){out.textContent="Найдено несколько совпадений. Уточните REF на упаковке.";return}
+ chosenScan=code;
+ out.innerHTML=`<p>Код <b>${e(code)}</b> отсутствует в базе.</p><label>Привязать к проверенной модели<select id="bind4">${opt(Object.fromEntries(W.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(x=>[x.id,x.n+" · "+x.m])),null,"Выбрать модель")}</select></label>
+ <div class="actions4">${btn("link4","Привязать код")}<a href="#edit">Добавить модель</a></div><div id="bindAsk"></div>`
+ }catch(err){out.textContent=err.message}
+}
+function scanned(x){
+ if(scanInfo?.id!==x.id)return "";
+ const r=(x.refs||[]).find(y=>y[0].toUpperCase()===scanInfo.ref);
+ return `<div class="scanFound"><b>Код · ${e(scanInfo.code)}</b><br>${r?"REF "+e(r[0])+" · "+r[1]+" см · "+e(r[2]):"Ваша привязка к модели"}<br>Сверьте с маркировкой упаковки.</div>`
+}
+async function scanPhoto(file){
+ stopVideo();const token=scanToken,url=URL.createObjectURL(file),im=new Image();
+ $("scanStatus").textContent="Распознавание…";
+ try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});if(token!==scanToken)return;
+ const codes=await scanFrame(document.createElement("canvas"),im);
+ if(token===scanToken)receiveScan(codes)
+ }catch(err){if(token===scanToken)$("scanStatus").textContent="Фото не открылось. Попробуйте JPEG или PNG."}finally{URL.revokeObjectURL(url)}
+}
+async function liveScan(){
+ if(feed){stopVideo();return}
+ const token=++scanToken,v=$("cam4"),canvas=document.createElement("canvas");
+ try{
+ const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1600}},audio:false});
+ if(token!==scanToken){stream.getTracks().forEach(t=>t.stop());return}
+ feed=stream;v.hidden=false;v.srcObject=stream;$("live4").textContent="Остановить";await v.play();
+ while(token===scanToken&&feed){
+ const codes=await scanFrame(canvas,v);if(token!==scanToken)return;
+ if(codes.length){receiveScan(codes);return}
+ await new Promise(resolve=>setTimeout(resolve,300))
+ }
+ }catch(err){if(token===scanToken){stopVideo();$("scanStatus").textContent="Нет доступа к камере в этой версии. Сделайте снимок камерой телефона и нажмите «Открыть фото»."}}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopVideo()});
+document.addEventListener("keydown",ev=>{if(ev.target.id==="code4"&&ev.key==="Enter"){ev.preventDefault();receiveScan([ev.target.value])}});
+function codeSection(x){
+ const list=identifiers(x),local=linked(x);
+ if(!list.length&&!local.length)return "";
+ return `<details class="box ids4"><summary>Коды упаковок · ${list.length+local.length}</summary>${list.map(k=>`<p><a href="https://accessgudid.nlm.nih.gov/devices/${k}">${k}</a> · ${udi[k]}</p>`).join("")}${local.map(k=>`<p>${e(k)} · своя привязка</p>`).join("")}</details>`
+}
+function actions4(t){
+ const id=t.id,ds=t.dataset;
+ if(ds.stock){
+ const a=ds.stock;
+ if(persist({...db4,stock:db4.stock.includes(a)?db4.stock.filter(k=>k!==a):[...db4.stock,a]}))refresh4();
+ return true
+ }
+ if(id==="stockOnly"){stockOnly=!stockOnly;cell="";redraw();return true}
+ if(id==="openStock"){resetFilters();stockOnly=true;go("");return true}
+ if(id==="map4"||id==="list4"){mapMode=id==="map4";cell="";redraw();return true}
+ if(ds.cell||id==="allCells"){
+ const pos=main.querySelector(".chart4 .scroll")?.scrollLeft||0;
+ cell=ds.cell===cell?"":ds.cell||"";redraw();let el=main.querySelector(".chart4 .scroll");if(el)el.scrollLeft=pos;return true
+ }
+ if(id==="altStock"||id==="altMaker"){
+ if(id==="altStock")altStock=!altStock;else altMaker=!altMaker;
+ $("analog4").outerHTML=analogs(byId(current().slice(2)));return true
+ }
+ if(id==="link4"){
+ const a=byId($("bind4").value);if(!a){toast("Сначала выберите модель");return true}
+ const c=chosenScan;if($("code4").value!==c){receiveScan([$("code4").value]);return true}ask4("bindAsk",c+" → "+a.n+" · "+a.m,()=>{try{if(updateData({...db4,links:[...db4.links,[c,a.id]]}))receiveScan([c])}catch(err){toast(err.message)}});return true
+ }
+ if(ds.unlink){ask4("unlinkAsk","Отвязать "+ds.unlink+"?",()=>{if(persist({...db4,links:db4.links.filter(r=>r[0]!==ds.unlink)}))view()});return true}
+ if(ds.pick!==undefined){receiveScan([pickedCodes[+ds.pick]]);return true}
+ if(id==="lookup4"||id==="demo4"){receiveScan([id==="demo4"?"(01)08717648144127":$("code4").value]);return true}
+ if(id==="live4"){liveScan();return true}
+ if(id==="backup4"||id==="copy4"){
+ const el=$("transfer");el.value=JSON.stringify(db4);el.focus();el.select();
+ if(id==="copy4"){let ok=false;try{ok=document.execCommand("copy")}catch(err){}toast(ok?"Копия в буфере обмена":"Текст выделен. Выберите «Копировать».")}
+ return true
+ }
+ if(id==="import4"||id==="restore4"){
+ try{
+ const value=$("transfer").value;requireValue(value.length<=3000000,"Копия слишком большая.");
+ const d=merge4(JSON.parse(value),id==="restore4");
+ ask4("importStatus",(id==="restore4"?"Заменить пользовательские данные? ":"Объединить данные? ")+"Итог · "+d.models.length+" своих моделей, "+d.stock.length+" в наличии, "+d.links.length+" привязок.",()=>{if(updateData(d)){resetFilters();view();toast("Каталог обновлён")}})
+ }catch(err){$("importStatus").textContent=err instanceof SyntaxError?"Повреждённый или неполный JSON. Данные не изменены.":err.message}return true
+ }
+ if(id==="delWire"){
+ const a=$("wireEditor").dataset.wire;
+ ask4("editorMsg","Удалить свою модель и её привязки?",()=>{if(updateData({...db4,models:db4.models.filter(x=>x.id!==a),stock:db4.stock.filter(k=>k!==a),links:db4.links.filter(([c,k])=>k!==a)})){putImg(a,null).catch(()=>{});resetFilters();go("tools")}});return true
+ }
+ return false
+}
+function refresh4(){
+ if(current().startsWith("w-")){
+ const y=typeof scrollY==="number"?scrollY:0;drawWire(byId(current().slice(2)));bar();scrollTo(0,y)
+ }else view()
+}
+
+
+function filtered(){
+ 
+ let r=W.filter(x=>{
+  if(stockOnly&&!isStock(x))return false;
+  if(quick && !(quick==="new"?x.fresh:quick===x.m||quick===x.family))return false;
+  if(st.cat.size&&!st.cat.has(x.c))return false;
+  if(st.maker.size&&!st.maker.has(x.m))return false;
+  if(st.d.size&&![...st.d].some(v=>x.d.includes(v)))return false;
+  if(st.coat.size&&!(x.coat==="any"&&st.coat.has("hb"))&&!st.coat.has(x.coat==="mix"||x.coat==="unc"||x.coat==="any"?"hl":x.coat))return false;
+  if(st.cov.size&&!st.cov.has(x.cov==="part"?"poly":x.cov))return false;
+  if(st.core.size&&!st.core.has(x.core))return false;
+  if(st.tag.size&&![...st.tag].every(t=>x.tags.includes(t)))return false;
+  if((st.min>0||st.max<99)&&(x.tl==null||x.tl<st.min||x.tl>st.max))return false;
+  return searchMatch(x,st.q)||(st.q.length>=4&&[...linked(x),...identifiers(x)].some(c=>c===st.q.toUpperCase()));
+ });
+ const by={tl:(a,b)=>(a.tl??999)-(b.tl??999),name:(a,b)=>a.n.localeCompare(b.n),maker:(a,b)=>a.m.localeCompare(b.m)||(a.tl??999)-(b.tl??999)};
+ return r.sort(by[st.sort]);
+}
+const opts=(k,list,lab)=>list.map(v=>`<button type="button" class="chip${st[k].has(v)?" on":""}" data-f="${k}" data-v="${e(v)}" aria-pressed="${st[k].has(v)}">${e(lab?lab[v]:v)}</button>`).join("");
+const TAGS=["рабочий","поддержка","скольжение","извитость","бифуркации","коллатерали","ретроградный","микроканалы","управляемость","бурение","пенетрация","кальциноз","knuckle","ниже колена","доставка устройств","аорта","экстернализация"];
+const LOADS=[0,0.3,0.5,0.6,1,1.5,2,3,5,6,9,12,15,20,30,99];
+function side(){
+ const makers=[...new Set(W.map(x=>x.m))].sort();
+ const sel=(id,val)=>`<select id="${id}" aria-label="${id==="tmin"?"Нагрузка от":"Нагрузка до"}">${LOADS.filter(v=>id==="tmin"?v<99:v>0).map(v=>`<option value="${v}"${v===val?" selected":""}>${v===99?"любая":v===0?"любая":String(v).replace(".",",")+" гс"}</option>`).join("")}</select>`;
+ return `<aside id="side"><h3>Категория</h3><div class="chips">${opts("cat",Object.keys(CAT),CAT)}</div>
+ <h3>Нагрузка на кончик</h3><div class="range">от ${sel("tmin",st.min)} до ${sel("tmax",st.max)}</div>
+ <h3>Диаметр шафта, ″</h3><div class="chips">${opts("d",unique([...["0.010","0.013","0.014","0.018","0.025","0.035","0.038"],...db4.models.map(x=>x.d)]).sort())}</div>
+ <h3>Покрытие</h3><div class="chips">${opts("coat",["hl","hb","ptfe"],{hl:"гидрофильное",hb:"гидрофобное",ptfe:"PTFE"})}</div>
+ <h3>Оболочка</h3><div class="chips">${opts("cov",["coil","poly","ptfe"],{coil:"спираль",poly:"полимерная",ptfe:"спираль с PTFE"})}</div>
+ <h3>Сердечник</h3><div class="chips">${opts("core",Object.keys(CORE),CORE)}</div>
+ <h3>Задача</h3><div class="chips">${opts("tag",TAGS)}</div>
+ <h3>Производитель</h3><div class="chips">${opts("maker",makers)}</div>
+ <button type="button" class="reset" id="reset">Сбросить фильтры</button></aside>`;
+}
+function rowHtml(x){
+ const hot=x.tl!=null&&x.tl>=9,inC=cmp.includes(x.id),isF=fav.has(x.id);
+ const bar=x.tl!=null?`<div class="tl${hot?" hot":""}" title="Нагрузка ${tlTxt(x)} гс"><i style="width:${lg(x.tl)}%"></i><b style="left:min(${lg(x.tl)}%,calc(100% - 58px))">${tlTxt(x)} гс</b></div>`:`<div class="tl"><em>${e(x.tlt||"—")}${x.tlt&&/\d/.test(x.tlt)?" гс":""}</em></div>`;
+ return `<div class="row"><div><a class="name" href="#w-${x.id}">${e(x.n)}</a><small>${e(x.m)} · ${e(x.d)}″${x.td?" · кончик "+e(x.td)+"″":""} · ${e(COAT[x.coat])} · ${e(COV[x.cov])}</small><div>${x.tags.slice(0,4).map(t=>`<span class="tag">${e(t)}</span>`).join("")}${x.fresh?'<span class="tag new">Новое</span>':""}${x.ok?"":`<span class="tag warn">не сверено</span>`}${gaps(x).filter(g=>g!=="рентгеноконтрастная часть").length?`<span class="tag warn" title="${e(gaps(x).join(", "))}">неполные данные</span>`:""}</div></div>${bar}
+ <div class="acts"><button type="button" class="ib" data-cmp="${x.id}" aria-pressed="${inC}" aria-label="Сравнить ${e(x.n)}" title="Сравнить">⇄</button><button type="button" class="ib star" data-fav="${x.id}" aria-pressed="${isF}" aria-label="В избранное ${e(x.n)}" title="Избранное">★</button>${stockBtn(x)}</div></div>`;
+}
+const ticks=[0.5,1,3,10,30];
+function axis(){return `<div class="axis"><span class="al">Проводник</span><div class="ticks">${ticks.map(t=>`<span style="left:${lg(t)}%">${String(t).replace(".",",")}</span>`).join("")}</div><span class="al" style="text-align:right">гс, лог. шкала</span></div>`}
+function drawWires(keepFocus){
+ const r=filtered();
+ const sideOpen=document.getElementById("side")?.classList.contains("open");
+ main.innerHTML=`<div class="grid">${side()}<section><div class="head"><h2>Проводники</h2><span>${r.length} из ${W.length}</span><select class="sort" id="sort" aria-label="Сортировка"><option value="tl"${st.sort==="tl"?" selected":""}>по нагрузке на кончик</option><option value="name"${st.sort==="name"?" selected":""}>по названию</option><option value="maker"${st.sort==="maker"?" selected":""}>по производителю</option></select></div>${switcher()}${shortcuts()}${mapMode?mapHtml(r):axis()+ (r.map(rowHtml).join("")||'<div class="empty">Ничего не найдено. <button class="chip" id="emptyReset">Сбросить поиск и фильтры</button></div>')}</section></div>`;
+ if(sideOpen)document.getElementById("side").classList.add("open");document.getElementById("fbtn").setAttribute("aria-expanded",String(!!sideOpen));
+ if(keepFocus){const b=main.querySelector(`[data-f="${keepFocus[0]}"][data-v="${CSS.escape(keepFocus[1])}"]`);b&&b.focus()}
+}
+function shapeSvg(sh,big){
+ const p=SH[sh]||SH.MC;
+ return `<svg viewBox="0 0 100 140" role="img" aria-label="Схема формы кончика"${big?' style="width:100%;max-width:260px;height:auto"':""}><path d="${p}" fill="none" stroke="currentColor" stroke-width="${big?4:6}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${p.match(/(-?[\d.]+) (-?[\d.]+)$/)[1]}" cy="${p.match(/(-?[\d.]+)$/)[1]}" r="${big?3.5:4.5}" fill="#e8251a"/></svg>`;
+}
+function drawCaths(){
+ 
+ const r=K.filter(x=>x.c===st.ktab&&searchMatch(x,cathQuery));
+ const kt=Object.keys(KC).map(c=>`<button type="button" class="chip${st.ktab===c?" on":""}" data-ktab="${c}" aria-pressed="${st.ktab===c}">${KC[c]} <small>${K.filter(x=>x.c===c).length}</small></button>`).join("");
+ let body;
+ if(st.ktab==="micro"){
+  body=`<div class="scroll"><table class="cmp"><thead><tr><th>Микрокатетер</th><th>Профиль, F (прокс. / сред. / дист.)</th><th>Длина, см</th><th>Просвет кончика, ″</th><th>Проводник, ″</th><th>Конструкция</th><th>Задачи</th></tr></thead><tbody>${r.map(x=>`<tr><td><a href="#c-${x.id}">${e(x.n)}</a><br><small class="note">${e(x.maker)}</small></td><td>${e(x.f)}</td><td>${e(x.len)}</td><td>${e(x.idd)}</td><td>${e(x.gw)}</td><td>${e(x.cons)}</td><td>${x.tags.map(t=>`<span class="tag">${e(t)}</span>`).join("")}</td></tr>`).join("")}</tbody></table></div><p class="note">Источник: <a href="${S.ciM[1]}">${e(S.ciM[0])}</a>. Дистальный профиль в F; меньше число, лучше проходимость.</p>`;
+ }else body=`<div class="cards">${r.map(x=>`<a class="card" href="#c-${x.id}">${shapeSvg(x.sh)}<div><strong>${e(x.n)}</strong><small>${e(x.sizes)}${x.sup?" · поддержка "+e(x.sup):""}${x.maker?" · "+e(x.maker):""}</small><small>${e(x.use.split(". ")[0].replace(/\.$/,""))}.</small></div></a>`).join("")||'<div class="empty">Ничего не найдено.</div>'}</div><p class="note" style="margin-top:12px">Формы показаны схематично. Кривизна и длина сегментов у разных производителей отличаются.</p>`;
+ main.innerHTML=`<div class="head"><h2>Катетеры</h2><span>${r.length}</span></div><div class="chips" style="margin-bottom:16px">${kt}</div>${body}`;
+}
+// схема кончика проводника
+const imgQ=x=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent((x.m||x.maker||"")+" "+x.n.replace(/\(.*?\)/g,"")+(W.includes(x)?" guide wire":" catheter"));
+const mem={};let dbp=null;
+function db(){if(!dbp)dbp=new Promise((ok,no)=>{try{const r=indexedDB.open("angiokit",1);r.onupgradeneeded=()=>r.result.createObjectStore("img");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(err){no(err)}});return dbp}
+async function getImg(id){if(id in mem)return mem[id];try{const d=await db();return await new Promise(ok=>{const q=d.transaction("img").objectStore("img").get(id);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(err){return null}}
+async function putImg(id,v){mem[id]=v;try{const d=await db();await new Promise(ok=>{const t=d.transaction("img","readwrite");v?t.objectStore("img").put(v,id):t.objectStore("img").delete(id);t.oncomplete=ok;t.onerror=ok})}catch(err){}}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.85))};im.onerror=no;im.src=u})}
+function photoBox(x){return `<div class="box photo" style="margin-top:12px"><h3>Фото</h3><div id="ph"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn ghost" href="${e(imgQ(x))}" rel="noopener">Поиск фото в интернете</a><label class="btn ghost" style="cursor:pointer">Добавить своё фото<input type="file" accept="image/*" data-up="${x.id}" hidden></label></div><p class="note">Своё фото (снимок упаковки, каталога, IFU) хранится локально.</p></div>`}
+async function showPhoto(id){const el=document.getElementById("ph"),v=await getImg(id);if(!el||el!==document.getElementById("ph")||!current().endsWith("-"+id))return;el.innerHTML=v?`<img src="${v}" alt="Фото" style="width:100%;border-radius:8px;display:block"><button type="button" class="btn ghost" data-rmimg="${id}" style="margin-top:8px">Удалить фото</button>`:""}
+function gaps(x){const g=[];if(x.tl==null&&x.c!=="p35")g.push("нагрузка на кончик");if(!x.td&&!x.profile&&["cto","p14"].includes(x.c)&&!x.tags.includes("экстернализация"))g.push("диаметр кончика");if(!x.rad&&x.c!=="p35")g.push("рентгеноконтрастная часть");if(x.core==="na")g.push("материал сердечника");if(!x.len)g.push("длины");return g}
+function drawWire(x){
+ const isF=fav.has(x.id),inC=cmp.includes(x.id);
+ main.innerHTML=`<a class="back" href="#">← Все проводники</a><div class="detail"><div><h2>${e(x.n)}</h2><p class="maker">${e(x.m)} · ${e(CAT[x.c])}</p>
+ ${scanned(x)}<div class="actions4">${stockBtn(x)} <a href="#analog4" class="chip" data-scroll="analog4">Аналоги ↓</a>${x.own?`<a href="#edit-${x.id}">Изменить</a>`:""}</div>
+ ${schematic(x)}${series(x)}
+  <p>${e(x.use)}</p><div>${x.tags.map(t=>`<span class="tag">${e(t)}</span>`).join("")}</div>
+ <div class="act" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button type="button" class="btn${inC?"":" ghost"}" data-cmp="${x.id}" aria-pressed="${inC}">${inC?"В сравнении":"Добавить к сравнению"}</button><button type="button" class="btn${isF?"":" ghost"}" data-fav="${x.id}" aria-pressed="${isF}">${isF?"В избранном":"В избранное"}</button></div>${refTable(x)}${codeSection(x)}</div>
+ <div><div class="box"><div class="big">${tlTxt(x)}${x.tl!=null||/\d/.test(x.tlt||"")?" <small>гс</small>":""}</div><p class="note">нагрузка на кончик</p>
+ <table><tbody>${[["Диаметр",x.d+"″"],["Диаметр кончика",tipLabel(x)],["Сердечник",CORE[x.core]||"—"],["Оболочка",COV[x.cov]],["Покрытие",COAT[x.coat]],["Конструкция кончика",TIP[x.tip]],["Рентгеноконтрастность",x.rad?String(x.rad).replace(".",",")+" см":"—"],["Сила проникновения",x.pen?x.pen+" гс/мм²":"—"],["Длина",x.len?x.len+" см":"—"],...extras.filter(([,k])=>x[k]).map(([a,k])=>[a,extraValue(x,k)])].map(([a,b])=>`<tr><th>${a}</th><td>${e(b)}</td></tr>`).join("")}</tbody></table>
+ ${srcHtml(x.src,x.ok,x.secondary)}</div>
+ ${x.note?`<p class="note" style="margin-top:12px">${e(x.note)}</p>`:""}${gaps(x).length?`<div class="box" style="margin-top:12px"><h3>Не хватает данных</h3><p class="note">${e(gaps(x).join(", "))}. Уточните по маркировке или инструкции изделия.</p></div>`:""}${analogs(x)}${photoBox(x)}</div></div>`;showPhoto(x.id);
+}
+function microSvg(x){
+ const p=String(x.f).split("/").map(t=>parseFloat(t)),pr=p[0]||2.6,mid=isNaN(p[1])?+(((pr+(p[2]||pr))/2).toFixed(1)):p[1],di=p[2]||mid,sc=v=>v*13,y=64;
+ const pts=[[600,pr],[330,pr],[230,mid],[110,mid],[60,di],[30,di]];
+ const top=pts.map(([X,f])=>X+" "+(y-sc(f)/2)).join(" L"),bot=pts.slice().reverse().map(([X,f])=>X+" "+(y+sc(f)/2)).join(" L");
+ const L=(X,Y,t,a="middle")=>`<text x="${X}" y="${Y}" font-size="22" fill="currentColor" text-anchor="${a}" font-family="Inter,sans-serif">${e(t)}</text>`;
+ return `<svg viewBox="0 0 620 150" role="img" aria-label="Профиль микрокатетера"><path d="M${top} L${bot} Z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="1.5"/><path d="M30 ${y} L600 ${y}" stroke="#2f6fd6" stroke-width="2" stroke-dasharray="4 3"/><rect x="26" y="${y-sc(di)/2-1}" width="10" height="${sc(di)+2}" fill="#e8251a"/>${L(30,y+sc(di)/2+30,"кончик "+di+"F","start")}${L(170,y-sc(mid)/2-10,"середина "+mid+"F")}${L(465,y-sc(pr)/2-10,"проксимально "+pr+"F")}</svg>`;
+}
+function cseries(x){
+ if(!x.family)return "";
+ const fam=K.filter(y=>y.family===x.family);
+ return '<div class="family"><h3>'+e(x.family)+'</h3><div class="variants">'+fam.map(y=>'<a href="#c-'+y.id+'" '+(x===y?'aria-current="true"':'')+'><strong>'+e(y.variant)+'</strong><span>'+e(String(y.f||"").split("/").pop().trim())+'F</span></a>').join("")+'</div></div>';
+}
+
+function drawCath(x){
+ const rows=x.c==="ext"?[["Производитель",x.maker],["Размеры",x.sizes],["Внутренний диаметр",x.idd],["Наружный диаметр",x.od],["Удлиняющий сегмент",x.seg],["Общая длина",x.len+" см"]]:x.c==="micro"?[["Производитель",x.maker],["Профиль, F (прокс. / сред. / дист.)",x.f],["Длина",x.len+" см"],["Просвет кончика",(x.idd==="—"?"не указан":x.idd+"″")],["Совместимый проводник",x.gw+"″"],["Конструкция",x.cons]]:[["Размеры",x.sizes],["Поддержка",x.sup||"—"],["Доступ",x.acc||"—"],["Производитель",x.maker||"разные производители"]];
+ main.innerHTML=`<a class="back" href="#catheters">← Все катетеры</a><div class="detail"><div><h2>${e(x.n)}</h2><p class="maker">${e(KC[x.c])}</p><p>${e(x.use)}</p><div>${x.tags.map(t=>`<span class="tag">${e(t)}</span>`).join("")}</div>
+ <div class="box" style="margin-top:16px"><table><tbody>${rows.map(([a,b])=>`<tr><th>${a}</th><td>${e(b)}</td></tr>`).join("")}</tbody></table>${x.src?srcHtml(x.src,x.ok,x.secondary):'<p class="note">Общие сведения о форме. Кривизна и размерный ряд у производителей различаются, сверяйтесь с каталогом.</p>'}</div></div>
+ <div>${x.c==="micro"?`<div class="fig">${microSvg(x)}<p>Просвет кончика ${x.idd==="—"?"не указан":e(x.idd)+"″"}, проводник ${e(x.gw)}″. Профиль по наружному диаметру в F, длины участков условные.</p></div>${cseries(x)}`:`<div class="fig" style="text-align:center">${shapeSvg(x.sh,true)}<p>Схема формы, не в масштабе.</p></div>`}${photoBox(x)}</div></div>`;showPhoto(x.id);
+}
+function drawCompare(){
+ const r=cmp.map(id=>W.find(x=>x.id===id)).filter(Boolean);
+ if(!r.length){main.innerHTML=`<div class="head"><h2>Сравнение</h2></div><p class="empty">Нажмите ⇄ у проводников в списке, чтобы сравнить до четырёх.</p><p style="text-align:center"><a class="btn" href="#">К проводникам</a></p>`;return}
+ const max=Math.max(...r.map(x=>x.tl||0),1);
+ const line=(lab,f)=>`<tr><th>${lab}</th>${r.map(x=>`<td>${f(x)}</td>`).join("")}</tr>`;
+ main.innerHTML=`<div class="head"><h2>Сравнение</h2><span>${r.length} из 4</span><button type="button" class="btn ghost sort" id="clr">Очистить</button></div>
+ <div class="scroll"><table class="cmp"><tbody>
+ <tr><th></th>${r.map(x=>`<td><a href="#w-${x.id}">${e(x.n)}</a><br><button type="button" class="ib" data-cmp="${x.id}" aria-pressed="true" aria-label="Убрать" title="Убрать">×</button></td>`).join("")}</tr>
+ ${line("Нагрузка на кончик",x=>`<div class="big" style="font-size:34px">${tlTxt(x)}${x.tl!=null?" <small>гс</small>":""}</div>${x.tl!=null?`<div class="tl${x.tl>=9?" hot":""}" style="margin-top:6px"><i style="width:${lg(x.tl)}%"></i></div>`:""}`)}
+ ${line("Производитель",x=>e(x.m))}${line("Категория",x=>e(CAT[x.c]))}${line("Диаметр",x=>e(x.d)+"″")}${line("Кончик",x=>e(tipLabel(x)))}${line("Сердечник",x=>e(CORE[x.core]||"—"))}${line("Оболочка",x=>e(COV[x.cov]))}${line("Покрытие",x=>e(COAT[x.coat]))}${line("Конструкция кончика",x=>e(TIP[x.tip]))}${line("Рентгеноконтрастность",x=>x.rad?String(x.rad).replace(".",",")+" см":"—")}${line("Длина, см",x=>e(x.len||"—"))}
+ ${extras.filter(([,k])=>r.some(x=>x[k])).map(([a,k])=>line(a,x=>e(extraValue(x,k)))).join("")}
+ ${r.some(x=>x.refs)?line("REF и длина",x=>x.refs?x.refs.map(([a,l])=>e(a)+" · "+l+" см").join("<br>"):"—"):""}
+ ${line("Описание",x=>`<span class="note">${e(x.use)}</span>`)}${line("Источник",x=>sourceLink(x.src)+(x.secondary?"<br>"+sourceLink(x.secondary):""))}
+ </tbody></table></div>`;
+}
+function drawFav(){
+ const r=W.filter(x=>fav.has(x.id)),c=K.filter(x=>fav.has(x.id));
+ main.innerHTML=`<div class="head"><h2>Избранное</h2><span>${r.length}</span></div>${r.length?axis()+r.map(rowHtml).join(""):'<p class="empty">Нажмите ★ у проводника, чтобы сохранить его здесь. Избранное хранится локально.</p>'}`;
+}
+function setTabs(view){
+ const items=view==="catheters"?[]:[["","Все"],...Object.entries(CAT)];
+ tabs.innerHTML=items.map(([k,l])=>`<button type="button" class="tab${(k===""?st.cat.size===0:st.cat.size===1&&st.cat.has(k))?" on":""}" data-tab="${k}">${e(l)}</button>`).join("");
+ document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.nav===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.getElementById("fbtn").style.display=view==="wires"?"":"none";
+}
+function bar(){
+ const n=cmp.length,b=document.getElementById("bar"),h=location.hash.slice(1);
+ document.getElementById("ncmp").hidden=!n;document.getElementById("ncmp").textContent=n;
+ document.getElementById("bartxt").textContent="Выбрано для сравнения · "+n;
+ b.classList.toggle("show",n>0&&!["compare","tools","scan"].includes(h)&&!h.startsWith("edit"));
+}
+function view(){
+ const h=location.hash.slice(1);
+ stopVideo();
+ if(scanInfo&&h!=="w-"+scanInfo.id)scanInfo=null;
+ const special=h==="tools"||h==="scan"||h==="edit"||h.startsWith("edit-");
+ $("hero").hidden=special;
+ if(special){
+ document.body.classList.add("sub");setTabs(h==="scan"?"scan":"tools");bar();
+ if(h==="scan")scanPage();else if(h==="tools")drawTools();else if(h==="edit")drawEdit({});else{const x=byId(h.slice(5));if(x?.own)drawEdit(x);else drawTools()}
+ scrollTo(0,0);return
+ }
+ q.value=h==="catheters"?cathQuery:st.q;
+ q.placeholder=h==="catheters"?"Поиск в разделе катетеров":"Название, REF, диаметр…";
+ if(h.startsWith("w-")){const x=W.find(y=>y.id===h.slice(2));if(x){document.body.classList.add("sub");setTabs("");drawWire(x);bar();scrollTo(0,0);return}}
+ if(h.startsWith("c-")){const x=K.find(y=>y.id===h.slice(2));if(x){document.body.classList.add("sub");setTabs("catheters");drawCath(x);bar();scrollTo(0,0);return}}
+ if(h==="catheters"){setTabs("catheters");drawCaths()}
+ else if(h==="compare"){setTabs("compare");drawCompare()}
+ else if(h==="favorites"){setTabs("favorites");drawFav()}
+ else{setTabs("wires");drawWires()}
+ document.body.classList.toggle("sub",!(h===""||h==="wires"));
+ bar();
+}
+function current(){return location.hash.slice(1)}
+function redraw(focus){const h=current();if(h===""||h==="wires"){setTabs("wires");drawWires(focus)}else view()}
+document.addEventListener("click",ev=>{
+ if(ev.target.dataset?.scroll){ev.preventDefault();$(ev.target.dataset.scroll)?.scrollIntoView({block:"start"});return}
+ const t=ev.target.closest("button");if(!t)return;
+ if(actions4(t))return;
+ if(t.dataset.quick){const v=t.dataset.quick;quick=quick===v?"":v;st.q=q.value="";redraw();main.querySelector('[data-quick="'+v+'"]')?.scrollIntoView({block:"nearest",inline:"nearest"});return}
+ if(t.id==="resetAll"||t.id==="emptyReset"){resetFilters();redraw();return}
+ if(t.dataset.f){const s=st[t.dataset.f],v=t.dataset.v;s.has(v)?s.delete(v):s.add(v);redraw([t.dataset.f,v]);return}
+ if(t.dataset.tab!==undefined){st.cat.clear();if(t.dataset.tab)st.cat.add(t.dataset.tab);if(current()!==""){location.hash=""}else redraw();return}
+ if(t.dataset.ktab){st.ktab=t.dataset.ktab;drawCaths();return}
+ if(t.dataset.fav){const id=t.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);save("fav",[...fav]);refresh4();return}
+ if(t.dataset.cmp){const id=t.dataset.cmp,i=cmp.indexOf(id);if(i>=0)cmp.splice(i,1);else{if(cmp.length>=4){toast("Уже выбрано четыре проводника. Уберите один из сравнения.");return}cmp.push(id)}save("cmp",cmp);refresh4();return}
+ if(t.dataset.rmimg){putImg(t.dataset.rmimg,null).then(()=>showPhoto(t.dataset.rmimg));return}
+ if(t.id==="reset"){["cat","maker","d","coat","cov","core","tag"].forEach(k=>st[k].clear());st.min=0;st.max=99;stockOnly=false;cell="";quick="";redraw();return}
+ if(t.id==="clr"||t.id==="barclr"){cmp=[];save("cmp",cmp);refresh4();return}
+ if(t.id==="fbtn"){const s=document.getElementById("side");if(s){const o=s.classList.toggle("open");t.setAttribute("aria-expanded",o)}return}
+});
+document.addEventListener("change",async ev=>{
+ const t=ev.target;
+ if(t.id==="mapY"){mapY=t.value;cell="";redraw();return}
+ if(t.id==="photoScan"&&t.files?.length){scanPhoto(t.files[0]);t.value="";return}
+ if(t.dataset.up&&t.files[0]){try{await putImg(t.dataset.up,await shrink(t.files[0]));showPhoto(t.dataset.up)}catch(err){document.getElementById("ph").textContent="Не удалось открыть файл как изображение."}return}
+ if(t.id==="sort"){st.sort=t.value;redraw()}
+ if(t.id==="tmin"){st.min=+t.value;if(st.min>st.max)st.max=99;redraw()}
+ if(t.id==="tmax"){st.max=+t.value||99;if(st.max<st.min)st.min=0;redraw()}
+});
+q.addEventListener("input",()=>{
+ const h=current();
+ if(h==="catheters"){cathQuery=q.value.trim();drawCaths();return}
+ st.q=q.value.trim();quick="";
+ if(!h||h==="wires")drawWires();else location.hash="";
+});
+addEventListener("hashchange",view);
+view();
+}
+</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
