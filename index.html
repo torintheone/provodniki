@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<title>Проводники 0.5</title>
+<title>Проводники 0.6</title>
 <meta name="description" content="Справочник коронарных и периферических проводников, микрокатетеров и катетеров для эндоваскулярного хирурга. Поиск и фильтры по нагрузке на кончик, покрытию и диаметру, подвиды серии в одной карточке, схемы кончиков, сравнение, артикулы REF, сканер штрихкодов упаковки и свой каталог наличия. Похож на карманный каталог инструментария для ЧКВ.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#23282d);--soft:light-dark(#eef1f3,#1d2125);--ink:light-dark(#0b0d0f,#eef1f3);--mut:light-dark(#4a535b,#a9b2ba);--line:light-dark(#c3cbd2,#343a40);--red:#e8251a;--redt:light-dark(#c41b11,#ff6a5f);--hl:light-dark(#2f6fd6,#79a8ff);--bar:light-dark(#0b0d0f,#eef1f3)}
@@ -211,6 +211,7 @@ nav a{font-size:clamp(12px,3.55vw,14px);padding:5px 1px;justify-content:center;m
 @media(max-width:355px){.form4{grid-template-columns:1fr}}
 
 .wleg{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:14px}.wleg li{display:flex;gap:9px;align-items:center}.wleg i{flex:none;width:26px;height:12px;display:inline-block}
+.purpose{margin:12px 0;border-color:var(--ink);border-width:2px}.purpose h3{font-size:18px;margin-bottom:6px}.purpose ul{margin:8px 0 0;padding-left:20px;line-height:1.45}.purpose li{margin:4px 0}.row small.for{color:var(--ink);opacity:.85}
 header{padding-top:env(safe-area-inset-top)}.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}#bar{bottom:calc(14px + env(safe-area-inset-bottom))}
 </style></head><body>
 <header><div class="wrap">
@@ -221,7 +222,7 @@ header{padding-top:env(safe-area-inset-top)}.wrap{padding-left:max(18px,env(safe
 <div class="tabs" id="tabs" role="tablist"></div></div>
 </div></header>
 <main class="wrap" id="main"></main>
-<footer class="wrap"><p>Проводники 0.5 · Справочные данные. Сверяйте модель и REF с маркировкой и инструкцией производителя. Нагрузка на кончик не определяет поддержку шафта или проникающую способность. Методы измерения у производителей могут отличаться.</p><p>«—» означает отсутствие подтверждённого значения в карточке. Шкала нагрузки в списке логарифмическая. Красным выделены значения от 9 гс. Схемы условные. Для открытия внешних ссылок нужен интернет.</p></footer>
+<footer class="wrap"><p>Проводники 0.6 · Справочные данные. Сверяйте модель и REF с маркировкой и инструкцией производителя. Нагрузка на кончик не определяет поддержку шафта или проникающую способность. Методы измерения у производителей могут отличаться.</p><p>«—» означает отсутствие подтверждённого значения в карточке. Шкала нагрузки в списке логарифмическая. Красным выделены значения от 9 гс. Схемы условные. Для открытия внешних ссылок нужен интернет.</p></footer>
 <div id="toast" role="status" hidden></div>
 <div id="bar" role="status"><span id="bartxt"></span><a href="#compare">Сравнить</a><button id="barclr" type="button">Очистить</button></div>
 <script>
@@ -1151,10 +1152,15 @@ function side(){
  <h3>Производитель</h3><div class="chips">${opts("maker",makers)}</div>
  <button type="button" class="reset" id="reset">Сбросить фильтры</button></aside>`;
 }
+const CATP={work:"первый (рабочий) проводник для большинства плановых и экстренных ЧКВ",poly:"прохождение извитых, выраженно стенозированных и субтотальных сегментов",sup:"доставка стентов и баллонов, когда не хватает поддержки рабочего проводника",cto:"реканализация хронических тотальных окклюзий (ХТО)",p14:"вмешательства на артериях нижних конечностей и других периферических бассейнах",p35:"периферический доступ, селективная катетеризация и доставка устройств"};
+const PURP={"рабочий":"рутинное проведение через стеноз и в дистальное русло","бифуркации":"заведение в боковую ветвь и её защита при бифуркационном стентировании","извитость":"прохождение извитых сегментов и острых углов отхождения","поддержка":"дополнительная опора для доставки стентов и баллонов через кальциноз и изгибы","доставка устройств":"рельс для доставки громоздких систем","скольжение":"скользящая техника: поиск пути по микроканалам и рыхлой ткани","субокклюзия":"прохождение субтотальных стенозов","микроканалы":"антеградный поиск микроканалов в окклюзии","управляемость":"контролируемое продвижение внутри окклюзии с ротацией и отклонением кончика (deflection)","бурение":"сверлящая техника (drilling) при неясном ходе окклюзии","пенетрация":"прокол плотной проксимальной или дистальной покрышки ХТО","кальциноз":"кальцинированные поражения и покрышки","knuckle":"knuckle-техника и субинтимальное продвижение петлёй","коллатерали":"проведение по септальным и эпикардиальным коллатералям","ретроградный":"ретроградный доступ к окклюзии через коллатерали","экстернализация":"экстернализация при ретроградной реканализации","навигация":"навигация в извитом периферическом русле","ниже колена":"артерии голени и стопы","бедренно-подколенный":"бедренно-подколенный сегмент","пересечение":"пересечение периферических стенозов и окклюзий","селективная катетеризация":"селективная катетеризация ветвей","аорта":"EVAR/TEVAR и доставка крупных систем в аорте","TAVI":"позиционирование в левом желудочке при TAVI","доступ":"первичный доступ и смена катетеров"};
+function purpose(x){const p=[CATP[x.c]].filter(Boolean);for(const t of x.tags||[]){const v=PURP[t];if(v&&!p.includes(v))p.push(v)}return p}
+function purposeBox(x){const p=purpose(x);return `<div class="box purpose"><h3>Для чего используется</h3>${x.use?`<p>${e(x.use)}</p>`:""}<ul>${p.map(t=>`<li>${e(t)}</li>`).join("")}</ul></div>`}
+
 function rowHtml(x){
  const hot=x.tl!=null&&x.tl>=9,inC=cmp.includes(x.id),isF=fav.has(x.id);
  const bar=x.tl!=null?`<div class="tl${hot?" hot":""}" title="Нагрузка ${tlTxt(x)} гс"><i style="width:${lg(x.tl)}%"></i><b style="left:min(${lg(x.tl)}%,calc(100% - 58px))">${tlTxt(x)} гс</b></div>`:`<div class="tl"><em>${e(x.tlt||"—")}${x.tlt&&/\d/.test(x.tlt)?" гс":""}</em></div>`;
- return `<div class="row"><div><a class="name" href="#w-${x.id}">${e(x.n)}</a><small>${e(x.m)} · ${e(x.d)}″${x.td?" · кончик "+e(x.td)+"″":""} · ${e(COAT[x.coat])} · ${e(COV[x.cov])}</small><div>${x.tags.slice(0,4).map(t=>`<span class="tag">${e(t)}</span>`).join("")}${x.fresh?'<span class="tag new">Новое</span>':""}${x.ok?"":`<span class="tag warn">не сверено</span>`}${gaps(x).filter(g=>g!=="рентгеноконтрастная часть").length?`<span class="tag warn" title="${e(gaps(x).join(", "))}">неполные данные</span>`:""}</div></div>${bar}
+ return `<div class="row"><div><a class="name" href="#w-${x.id}">${e(x.n)}</a><small>${e(x.m)} · ${e(x.d)}″${x.td?" · кончик "+e(x.td)+"″":""} · ${e(COAT[x.coat])} · ${e(COV[x.cov])}</small><small class="for">Для: ${e(purpose(x)[purpose(x).length>1?1:0])}</small><div>${x.tags.slice(0,4).map(t=>`<span class="tag">${e(t)}</span>`).join("")}${x.fresh?'<span class="tag new">Новое</span>':""}${x.ok?"":`<span class="tag warn">не сверено</span>`}${gaps(x).filter(g=>g!=="рентгеноконтрастная часть").length?`<span class="tag warn" title="${e(gaps(x).join(", "))}">неполные данные</span>`:""}</div></div>${bar}
  <div class="acts"><button type="button" class="ib" data-cmp="${x.id}" aria-pressed="${inC}" aria-label="Сравнить ${e(x.n)}" title="Сравнить">⇄</button><button type="button" class="ib star" data-fav="${x.id}" aria-pressed="${isF}" aria-label="В избранное ${e(x.n)}" title="Избранное">★</button>${stockBtn(x)}</div></div>`;
 }
 const ticks=[0.5,1,3,10,30];
@@ -1194,8 +1200,8 @@ function drawWire(x){
  const isF=fav.has(x.id),inC=cmp.includes(x.id);
  main.innerHTML=`<a class="back" href="#">← Все проводники</a><div class="detail"><div><h2>${e(x.n)}</h2><p class="maker">${e(x.m)} · ${e(CAT[x.c])}</p>
  ${scanned(x)}<div class="actions4">${stockBtn(x)} <a href="#analog4" class="chip" data-scroll="analog4">Аналоги ↓</a>${x.own?`<a href="#edit-${x.id}">Изменить</a>`:""}</div>
- ${schematic(x)}${series(x)}
-  <p>${e(x.use)}</p><div>${x.tags.map(t=>`<span class="tag">${e(t)}</span>`).join("")}</div>
+ ${purposeBox(x)}${series(x)}${schematic(x)}
+  <div>${x.tags.map(t=>`<span class="tag">${e(t)}</span>`).join("")}</div>
  <div class="act" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button type="button" class="btn${inC?"":" ghost"}" data-cmp="${x.id}" aria-pressed="${inC}">${inC?"В сравнении":"Добавить к сравнению"}</button><button type="button" class="btn${isF?"":" ghost"}" data-fav="${x.id}" aria-pressed="${isF}">${isF?"В избранном":"В избранное"}</button></div>${refTable(x)}${codeSection(x)}</div>
  <div><div class="box"><div class="big">${tlTxt(x)}${x.tl!=null||/\d/.test(x.tlt||"")?" <small>гс</small>":""}</div><p class="note">нагрузка на кончик</p>
  <table><tbody>${[["Диаметр",x.d+"″"],["Диаметр кончика",tipLabel(x)],["Сердечник",CORE[x.core]||"—"],["Оболочка",COV[x.cov]],["Покрытие",COAT[x.coat]],["Конструкция кончика",TIP[x.tip]],["Рентгеноконтрастность",x.rad?String(x.rad).replace(".",",")+" см":"—"],["Сила проникновения",x.pen?x.pen+" гс/мм²":"—"],["Длина",x.len?x.len+" см":"—"],...extras.filter(([,k])=>x[k]).map(([a,k])=>[a,extraValue(x,k)])].map(([a,b])=>`<tr><th>${a}</th><td>${e(b)}</td></tr>`).join("")}</tbody></table>
