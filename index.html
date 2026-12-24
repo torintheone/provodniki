@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<title>deeg 1.4</title>
+<title>deeg 1.5</title>
 <meta name="claude:search" content="Справочник коронарных и периферических проводников, микрокатетеров и катетеров для эндоваскулярного хирурга. Поиск и фильтры по нагрузке на кончик, покрытию и диаметру, подвиды серии в одной карточке, схемы кончиков, сравнение, артикулы REF, сканер штрихкодов упаковки и свой каталог наличия. Похож на карманный каталог инструментария для ЧКВ.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#23282d);--soft:light-dark(#eef1f3,#1d2125);--ink:light-dark(#0b0d0f,#eef1f3);--mut:light-dark(#4a535b,#a9b2ba);--line:light-dark(#c3cbd2,#343a40);--red:#e8251a;--redt:light-dark(#c41b11,#ff6a5f);--hl:light-dark(#2f6fd6,#79a8ff);--bar:light-dark(#0b0d0f,#eef1f3)}
@@ -256,7 +256,7 @@ header{background:#102d41}.top{padding:9px 0 7px;gap:8px}.brand{display:block;co
 <div class="tabs" id="tabs" role="tablist"></div></div>
 </div></header>
 <main class="wrap" id="main"></main>
-<footer class="wrap"><p>deeg 1.4 · Справочные данные. NP — номинальное давление. RBP — расчётное давление разрыва. ID и OD — внутренний и наружный диаметры. Данные международных каталогов могут отличаться от российских исполнений. Сверяйте модель и REF с маркировкой и инструкцией производителя. Нагрузка на кончик не определяет поддержку шафта или проникающую способность. Методы измерения у производителей могут отличаться.</p><p>«—» означает отсутствие подтверждённого значения в карточке. Шкала нагрузки в списке логарифмическая. Красным выделены значения от 9 гс. Схемы условные. Для открытия внешних ссылок нужен интернет.</p></footer>
+<footer class="wrap"><p>deeg 1.5 · Справочные данные. NP — номинальное давление. RBP — расчётное давление разрыва. ID и OD — внутренний и наружный диаметры. Данные международных каталогов могут отличаться от российских исполнений. Сверяйте модель и REF с маркировкой и инструкцией производителя. Нагрузка на кончик не определяет поддержку шафта или проникающую способность. Методы измерения у производителей могут отличаться.</p><p>«—» означает отсутствие подтверждённого значения в карточке. Шкала нагрузки в списке логарифмическая. Красным выделены значения от 9 гс. Схемы условные. Для открытия внешних ссылок нужен интернет.</p></footer>
 <div id="toast" role="status" hidden></div>
 <div id="bar" role="status"><span id="bartxt"></span><a href="#compare">Сравнить</a><button id="barclr" type="button">Очистить</button></div>
 <script>
@@ -469,8 +469,48 @@ entry("fielderbase","Fielder",1,[["AGP140000",180,straight],["AGP140000J",180,"J
 
 
 {
+// --- deeg 1.5 · добавленные проводники (CI Today / EV Today Europe, страницы производителей)
+Object.assign(S,{ciW:["CI Today · рабочие коронарные проводники (Европа)","https://citoday.com/device-guide/european/interventional-workhorse-wires-1"],ciSp:["CI Today · поддерживающие проводники (Европа)","https://citoday.com/device-guide/european/interventional-support-wires-1"],ciCt:["CI Today · проводники для ХТО и особых задач (Европа)","https://citoday.com/device-guide/european/interventional-ctospecialty-wires-1"],evE:["EV Today · гидрофильные проводники (Европа)","https://evtoday.com/device-guide/european/hydrophilic-guidewires-1"],evC:["EV Today · стальные спиральные проводники (Европа)","https://evtoday.com/device-guide/european/coiled-stainless-steel-guidewires-1"],abW:["Abbott · рабочие коронарные проводники","https://www.cardiovascular.abbott/int/en/hcp/products/percutaneous-coronary-intervention/coronary-guidewires/workhorse.html"],bsV:["Boston Scientific · V-14 ControlWire","https://www.bostonscientific.com/en-EU/products/guidewires/v14-controlwire-guidewire.html"],mtC:["Medtronic · Cougar","https://www.medtronic.com/us-en/healthcare-professionals/products/cardiovascular/guidewires-accessories/cougar-guidewire.html"],mtP:["Medtronic · ProVia","https://medtronic.com/us-en/healthcare-professionals/products/cardiovascular/guidewires-accessories/provia-guidewire.html"]});
+Object.assign(CORE,{sci:"Scitanium (сплав титана)"});Object.assign(COV,{na:"не указана"});Object.assign(COAT,{na:"не указано"});
+const NL={tlt:"не указана"},bs2="Boston Scientific",cd="Cordis",md="Medtronic",ro="Rontis";
+// Abbott
+w("floppy2es","Hi-Torque Floppy II ES","Abbott","work","0.014",0.6,"","ss","coil","any","rib","190, 300","Floppy II с усиленной поддержкой шафта (Extra Support).",["рабочий","поддержка"],"abW");
+w("powerturnuf","Hi-Torque Powerturn Ultra Flex","Abbott","work","0.014",1.0,"","ss","coil","hl","ctt","190, 300","Самый гибкий дистальный сегмент в линейке Powerturn: сердечник DURASTEEL, параболическая шлифовка RESPONSEASE.",["рабочий","извитость"],"abW");
+// Boston Scientific
+w("choicefl","ChoICE Floppy",bs2,"work","0.014",null,"","ss","coil","unc","na","182, 300","Рабочий проводник лёгкой поддержки, цельный стальной сердечник; дистальные 3 см спирали без покрытия.",["рабочий"],"ciW",true,NL);
+w("luge","Luge",bs2,"work","0.014",null,"","ss","coil","unc","na","182, 300","Рабочий проводник умеренной поддержки; дистальные 3 см спирали без гидрофильного покрытия.",["рабочий","поддержка"],"ciW",true,NL);
+w("forte","Forté Floppy",bs2,"work","0.014",null,"","ss","coil","hb","na","185, 300","Гидрофобный (силикон) проводник лёгкой поддержки. Есть версия Marker с рентгеноконтрастными метками.",["рабочий"],"ciW",true,NL);
+w("fortems","Forté Moderate Support",bs2,"work","0.014",null,"","ss","coil","hb","na","185, 300","Гидрофобный проводник умеренной поддержки. Есть версия Marker.",["рабочий","поддержка"],"ciW",true,NL);
+w("fortees","Forté Extra Support",bs2,"sup","0.014",null,"","ss","coil","hb","na","185, 300","Гидрофобный (силикон) поддерживающий проводник.",["поддержка"],"ciSp",true,NL);
+w("mailman","Mailman",bs2,"sup","0.014",null,"","ss","coil","unc","na","182, 300","Поддерживающий проводник для доставки устройств; дистальные 3 см без покрытия.",["поддержка","доставка"],"ciSp",true,NL);
+w("platplus","Platinum Plus",bs2,"sup","0.014/0.018",null,"","ss","coil","any","na","180, 300","Проводник «доставочной» поддержки, кончик промежуточной жёсткости; покрытие силиконовое (Mediglide) или гидрофильное (Glidex).",["поддержка","доставка"],"ciSp",true,NL);
+w("ptgi","PT Graphix Intermediate",bs2,"poly","0.014",null,"","ss","poly","hl","na","182, 300","Полимерный кончик промежуточной жёсткости, умеренная поддержка.",["полимер","сложные поражения"],"ciCt",true,NL);
+w("pt2ms","PT2 Moderate Support",bs2,"poly","0.014",null,"","nit","poly","hl","na","185, 300","Полимерный кончик на нитиноловом сердечнике, умеренная поддержка.",["полимер","извитость"],"ciCt",true,NL);
+w("v14","V-14 ControlWire",bs2,"p14","0.014",null,"","sci","poly","hl","na","182, 300","Периферический проводник для прохождения стенозов и окклюзий: полимерная гильза с покрытием ICE, рентгеноконтрастный кончик 2 см. Короткий конус 6 г, длинный 3 г; кончик прямой или изогнутый.",["пересечение","поддержка"],"bsV",true,{tlt:"3 / 6",rad:2});
+w("thruway","Thruway",bs2,"p14","0.014/0.018",null,"","ss","coil","hb","na","130, 190, 300","Периферический навигационный проводник на стальной спирали; кончик J или прямой, конус короткий, длинный или экстра-длинный. Силиконовое покрытие, PTFE проксимально.",["навигация"],"evC",true,NL);
+// Cordis
+w("atw","ATW All Track Wire",cd,"work","0.014",null,"","ss","coil","hb","ctt","195, 300","Рабочий проводник средней поддержки, мягкий кончик core-to-tip.",["рабочий"],"ciW",true,NL);
+w("atwm","ATW Marker Wire",cd,"work","0.014",null,"","ss","coil","hb","ctt","195, 300","Как ATW, плюс 4 рентгеноконтрастные метки через 10 мм для измерения длины поражения.",["рабочий","измерение"],"ciW",true,NL);
+w("stabbp","Stabilizer Balanced Performance",cd,"work","0.014",null,"","ss","coil","hb","ctt","180, 300","Рабочий проводник средней поддержки, очень мягкий кончик core-to-tip.",["рабочий"],"ciW",true,NL);
+w("stabm","Stabilizer Marker Wire",cd,"work","0.014",null,"","ss","coil","hb","ctt","180, 300","Шесть меток по 1,5 мм через 15 мм для измерения длины поражения.",["рабочий","измерение"],"ciW",true,NL);
+w("stabplus","Stabilizer Plus",cd,"sup","0.014",null,"","ss","coil","hb","ctt","180, 300","Поддерживающий проводник с очень мягким кончиком.",["поддержка"],"ciSp",true,NL);
+w("stabxs","Stabilizer XS",cd,"sup","0.014",null,"","ss","coil","hb","ctt","180, 300","Проводник экстра-поддержки с очень мягким кончиком.",["поддержка"],"ciSp",true,NL);
+// Medtronic
+w("cougarls","Cougar LS",md,"work","0.014",null,"","nit","na","any","na","190, 300","Нитиноловый рабочий проводник лёгкой поддержки для извитых и многососудистых вмешательств. Покрытие Hydro-Track (гидрофильное) или Pro/Pel (гидрофобное); кончик прямой или J.",["рабочий","извитость"],"mtC",true,NL);
+w("cougarxt","Cougar XT",md,"work","0.014",null,"","nit","na","any","na","190, 300","Нитиноловый рабочий проводник средней поддержки. Покрытие Hydro-Track или Pro/Pel; кончик прямой или J.",["рабочий","извитость"],"mtC",true,NL);
+for(const [id,n,len,u] of [["zingl","Zinger Light","180, 300","лёгкая поддержка"],["zingm","Zinger Medium","180, 300","средняя поддержка"],["zings","Zinger Support","190, 300","усиленная поддержка"],["zingmk","Zinger Marker","180, 300","версия с метками"]])
+ w(id,n,md,id==="zings"?"sup":"work","0.014",null,"","ss","na","na","na",len,"Стальной проводник, "+u+"; кончик прямой или J. Покрытие и нагрузку сверяйте с IFU.",[id==="zings"?"поддержка":"рабочий"],"evE",true,NL);
+w("intuition","Intuition",md,"work","0.014",null,"","ss","na","na","na","180, 300","Стальной рабочий проводник с прямым кончиком.",["рабочий"],"evE",true,NL);
+for(const g of [3,6,9,12])w("provia"+g,"ProVia "+g,md,"cto","0.014",g,g>=9?"0.009":"","ss","na","any","na","180, 300","Проводник для ХТО, прямой кончик"+(g>=9?" с конусом до 0.009″":"")+". Medtronic указывает «Size (g)» = "+g+" без расшифровки; считаем это нагрузкой на кончик, сверьте с IFU. Покрытие Hydro-Track или Pro/Pel.",["ХТО","пенетрация"],"mtP",false);
+// Terumo
+w("crossnt","Crosswire NT","Terumo","cto","0.014",5.5,"","nit","poly","hl","na","180","Нитиноловый сердечник, полиуретановый дистальный сегмент; умеренная поддержка для сложных поражений и ХТО. Существует Crosswire 80 с нагрузкой 66,2 гс.",["ХТО","скольжение"],"ciCt");
+// Rontis
+w("lotus2","Lotus II",ro,"work","0.014",null,"","ss","coil","hl","ctt","195, 300","Core-to-tip, прямой формируемый или J-кончик; нормальная или экстра-поддержка; коронарное и периферическое применение.",["рабочий"],"ciW",true,NL);
+w("lotusxp","Lotus XP",ro,"cto","0.014",null,"0.005","ss","coil","hl","ctt","195, 300","Проводник для ХТО с клиновидным кончиком 0.005″, нагрузка в серии от 3 до 12 гс.",["ХТО","пенетрация"],"ciCt",true,{tlt:"3–12"});
+{const v18=W.find(x=>x.id==="v18");if(v18)v18.core="sci"}
+
 const FAM={Balance:[["bal","Balance"],["bmw","Middleweight"],["bmwu","MW Universal"],["bmwu2","MW Universal II"],["bhw","Heavyweight"]],
-"Turntrac · Versaturn · Powerturn":[["turntracf","Turntrac Flex"],["turntrac","Turntrac"],["versaturn","Versaturn"],["powerturn","Powerturn"],["powerturnf","Powerturn Flex"]],
+"Turntrac · Versaturn · Powerturn":[["turntracf","Turntrac Flex"],["turntrac","Turntrac"],["versaturn","Versaturn"],["powerturn","Powerturn"],["powerturnf","Powerturn Flex"],["powerturnuf","Powerturn Ultra Flex"]],
 Sion:[["sionblue","blue"],["sion","Sion"],["sionblack","black"],["sionbluees","blue ES"]],
 "Rinato / Prowater":[["prowater","Rinato"],["prowaterflex","Route / Flex"]],
 Samurai:[["samurai","Samurai"],["samurairc","RC"]],
@@ -491,6 +531,16 @@ Treasure:[["treasurefl","Floppy 18"],["treasure12","12"]],
 "Gladius PV":[["gladius14","0.014"],["mongo18","Mongo 18 ES"],["gladius18","0.018"]],
 "Glidewire Advantage":[["gwadv14","0.014 / 0.018"],["gwadv35","0.035"]],
 Amplatz:[["amplatzss","Super Stiff"],["amplatzes","Extra Stiff"],["amplatzus","Ultra Stiff"]],
+"Forté":[["forte","Floppy"],["fortems","Moderate"],["fortees","Extra Support"]],
+ATW:[["atw","ATW"],["atwm","Marker"]],
+Stabilizer:[["stabbp","Balanced"],["stabm","Marker"],["stabplus","Plus"],["stabxs","XS"]],
+Cougar:[["cougarls","LS"],["cougarxt","XT"]],
+Zinger:[["zingl","Light"],["zingm","Medium"],["zings","Support"],["zingmk","Marker"]],
+ProVia:[["provia3","3"],["provia6","6"],["provia9","9"],["provia12","12"]],
+"V ControlWire":[["v14","V-14"],["v18","V-18"]],
+"PT Graphix · PT2":[["ptgi","PT Graphix Int."],["pt2ms","PT2 MS"]],
+Lotus:[["lotus2","II"],["lotusxp","XP"]],
+"Floppy II":[["floppy2","Floppy II"],["floppy2es","ES"]],
 "Teleflex CTO":[["tf7444","Bandit"],["tf7448","Raider"],["tf7388","Warrior"],["tf7390","R350"]]};
 for(const [f,list] of Object.entries(FAM))for(const [id,v] of list){const x=W.find(y=>y.id===id);if(x&&!x.family){x.family=f;x.variant=v}}
 const unv="Нагрузка на кончик не указана на сайте Abbott (там только артикулы и длины). Значение взято из вторичных материалов, сверьте с IFU.";
