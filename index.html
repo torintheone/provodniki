@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<title>deeg 1.5</title>
+<title>deeg 1.6</title>
 <meta name="claude:search" content="Справочник коронарных и периферических проводников, микрокатетеров и катетеров для эндоваскулярного хирурга. Поиск и фильтры по нагрузке на кончик, покрытию и диаметру, подвиды серии в одной карточке, схемы кончиков, сравнение, артикулы REF, сканер штрихкодов упаковки и свой каталог наличия. Похож на карманный каталог инструментария для ЧКВ.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#23282d);--soft:light-dark(#eef1f3,#1d2125);--ink:light-dark(#0b0d0f,#eef1f3);--mut:light-dark(#4a535b,#a9b2ba);--line:light-dark(#c3cbd2,#343a40);--red:#e8251a;--redt:light-dark(#c41b11,#ff6a5f);--hl:light-dark(#2f6fd6,#79a8ff);--bar:light-dark(#0b0d0f,#eef1f3)}
@@ -249,16 +249,49 @@ header{background:#102d41}.top{padding:9px 0 7px;gap:8px}.brand{display:block;co
 .grid13 .here{background:var(--soft);color:var(--sea);font-weight:700;box-shadow:inset 3px 0 var(--sea)}
 .grid13 .here td:first-child{padding-left:6px}
 .r14{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(60px,1fr) auto;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.r14 a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.r14 a b{display:block;font-size:14px;line-height:1.25}.r14 small{display:block;color:var(--mut);font-size:12px;line-height:1.3}.r14 i{display:block;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.r14 u{display:block;height:100%;background:var(--sea);border-radius:5px}.r14 span{font-variant-numeric:tabular-nums;color:var(--sea);font-weight:650;font-size:13px;text-align:right}.h14{margin:4px 0 6px;font-size:20px}.ul14{padding-left:20px;margin:6px 0}.ul14 li{margin:5px 0}
+/* 1.6 */
+:root[data-theme=dark]{--accent:#16665c;--tint:#143832;--sea:#82deca}
+.k16-work{--k:light-dark(#0f6e69,#64dcce)}.k16-poly{--k:light-dark(#2563a8,#8fb8ff)}.k16-sup{--k:light-dark(#6b4bb0,#b9a2f0)}.k16-cto{--k:light-dark(#b4531b,#f2a06b)}.k16-p14,.k16-p35{--k:light-dark(#55666f,#a9b8c0)}
+.b16{display:inline-flex;align-items:baseline;justify-content:center;gap:2px;min-width:50px;padding:6px 6px;border-radius:10px;background:var(--k);color:var(--bg);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;box-sizing:border-box;line-height:1.1}.b16 small{font-size:10px;font-weight:600;opacity:.85}.b16.nb16{background:transparent;color:var(--k);border:1.5px dashed var(--k);font-size:12px}
+.leg16 .b16{min-width:0;padding:2px 6px;font-size:12px;margin:0 2px 0 8px}.leg16 .b16:first-child{margin-left:0}.leg16{font-size:12px;color:var(--mut);line-height:2}
+.q16{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}.q16 a{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:11px;text-decoration:none;color:var(--ink);display:grid;gap:3px;align-content:start}.q16 b{font-size:14px;line-height:1.2}.q16 span{font-size:12px;color:var(--mut);line-height:1.25}.q16 .sc16{background:var(--sea);border-color:var(--sea)}.q16 .sc16 b,.q16 .sc16 span{color:var(--bg)}
+.ch16{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.ch16 .chip{flex:none;white-space:nowrap}.ch16 .chip span{opacity:.7;font-weight:500}
+.l16{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.r16{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}.r16:last-child{border-bottom:0}.r16 a{text-decoration:none;color:var(--ink);min-width:0}.r16 a b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.r16 a small{display:block;font-size:12px;color:var(--mut);line-height:1.3;margin-top:2px}.r16 .ib{min-width:38px;min-height:38px}
+.more16{width:100%;margin:8px 0 4px}
+.t16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}.t16 div{background:var(--soft);border-radius:11px;padding:8px 9px;min-width:0}.t16 small{display:block;font-size:11px;color:var(--mut);font-weight:600}.t16 b{display:block;font-size:15px;color:var(--sea);margin-top:2px;overflow-wrap:anywhere;line-height:1.25}
+.s16{display:none}
+.sc16w{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:4px 10px 8px}
+.ax16,.sr16{display:grid;grid-template-columns:minmax(100px,38%) minmax(0,1fr) 40px;gap:8px;align-items:center}.ax16{position:sticky;top:0;background:var(--white);z-index:1;padding:8px 0 4px;border-bottom:1px solid var(--line)}.ax16 div{position:relative;height:16px}.ax16 i{position:absolute;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;color:var(--mut)}
+.g16{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--sea);margin:14px 0 2px}
+.sr16{min-height:40px;border-bottom:1px solid var(--soft)}.sr16 a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;line-height:1.2}.sr16 .ib{min-width:36px;min-height:34px}.sr16.in16{background:var(--soft)}
+.tr16{position:relative;height:24px;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}.dot16{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-sizing:border-box;border:3px solid var(--k);background:var(--white)}.dot16.f16{background:var(--k)}.tr16 em{position:absolute;top:3px;margin-left:10px;font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}.tr16 em.lf16{margin-left:0;transform:translateX(calc(-100% - 10px))}.tr16 em.na16{left:0;margin:0;font-weight:500;font-size:11px;background:var(--white);padding-right:4px}
+tr.d16 th{box-shadow:inset 3px 0 var(--sea)}tr.d16 td{background:light-dark(#fff6dc,#2e2a1a)}
+.tk16{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tk16 a{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;min-height:76px;box-sizing:border-box;display:grid;align-content:space-between;gap:6px;text-decoration:none;color:var(--ink)}.tk16 b{font-size:16px;line-height:1.2}.tk16 span{font-size:12px;color:var(--mut)}
+.scan16{display:flex;justify-content:center;align-items:center;min-height:58px;margin:12px 0;font-size:17px;border-radius:16px}
+.st16{margin:12px 0}.sh16{display:flex;gap:10px;align-items:center;margin:0 0 8px}.sh16 i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sea);color:var(--bg);font-style:normal;font-weight:700;display:grid;place-items:center}.sh16 b{display:block;font-size:16px}.sh16 small{display:block;font-size:12px;color:var(--mut)}
+.th16{display:inline-grid;place-items:center;background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:9px;min-width:36px;min-height:32px;font-size:16px;cursor:pointer;margin-left:auto}
+.tb16{display:none}
+@media(max-width:740px){
+ .top{display:flex!important;align-items:center}.top nav{display:none!important}.brand{margin:0!important}
+ .tb16{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--white);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+ .tb16 a{display:grid;justify-items:center;gap:1px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;padding:4px 0;position:relative}.tb16 a svg{width:22px;height:22px}.tb16 a[aria-current]{color:var(--sea);background:none!important;box-shadow:none!important;border:0!important}.tb16 b{position:absolute;top:0;left:56%;background:var(--sea);color:var(--bg);font-size:10px;border-radius:8px;padding:0 5px}
+ body{padding-bottom:70px}#bar{bottom:72px!important}
+ body.w16 #bar{display:none!important}
+ body.w16 .s16{display:flex;gap:8px;position:sticky;bottom:68px;z-index:4;background:var(--bg);padding:8px 0;margin-top:8px;border-top:1px solid var(--line)}.s16 .btn{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center}.s16 [data-fav]{flex:0 0 52px;font-size:20px}
+ .detail .act{display:none!important}
+ .q16{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style></head><body>
 <header><div class="wrap">
-<div class="top"><a class="brand" href="#home" aria-label="На главную">deeg</a><nav aria-label="Разделы"><a href="#home" data-nav="home">Каталог</a><a href="#wires" data-nav="wires">Проводники</a><a href="#catheters" data-nav="catheters">Катетеры</a><a href="#stents" data-nav="stents">Стенты</a><a href="#devices" data-nav="devices">Ещё</a><a href="#fit" data-nav="fit">Гайд</a><a href="#compare" data-nav="compare">Сравнить<b id="ncmp" hidden></b></a><a href="#favorites" data-nav="favorites">Избранное</a><a href="#scan" data-nav="scan">Сканер</a><a href="#tools" data-nav="tools">Мои данные</a></nav></div><div class="hero" id="hero"><h1>Проводники и катетеры</h1><p>Нагрузка на кончик в гс · Логарифмическая шкала · Красным выделены значения от 9 гс</p>
+<div class="top"><a class="brand" href="#home" aria-label="На главную">deeg</a><button type="button" class="th16" id="th16">◐</button><nav aria-label="Разделы"><a href="#home" data-nav="home">Каталог</a><a href="#wires" data-nav="wires">Проводники</a><a href="#catheters" data-nav="catheters">Катетеры</a><a href="#stents" data-nav="stents">Стенты</a><a href="#devices" data-nav="devices">Ещё</a><a href="#fit" data-nav="fit">Гайд</a><a href="#compare" data-nav="compare">Сравнить<b id="ncmp" hidden></b></a><a href="#favorites" data-nav="favorites">Избранное</a><a href="#scan" data-nav="scan">Сканер</a><a href="#tools" data-nav="tools">Мои данные</a></nav></div><div class="hero" id="hero"><h1>Проводники и катетеры</h1><p>Нагрузка на кончик в гс · Логарифмическая шкала · Красным выделены значения от 9 гс</p>
 <div class="search"><input id="q" type="search" placeholder="Поиск по всем разделам" aria-label="Поиск" autocomplete="off"><button class="btn ghost filterbtn" id="fbtn" style="color:#fff;border-color:#fff" aria-expanded="false" aria-controls="side">Фильтры</button></div>
 <div class="tabs" id="tabs" role="tablist"></div></div>
 </div></header>
 <main class="wrap" id="main"></main>
-<footer class="wrap"><p>deeg 1.5 · Справочные данные. NP — номинальное давление. RBP — расчётное давление разрыва. ID и OD — внутренний и наружный диаметры. Данные международных каталогов могут отличаться от российских исполнений. Сверяйте модель и REF с маркировкой и инструкцией производителя. Нагрузка на кончик не определяет поддержку шафта или проникающую способность. Методы измерения у производителей могут отличаться.</p><p>«—» означает отсутствие подтверждённого значения в карточке. Шкала нагрузки в списке логарифмическая. Красным выделены значения от 9 гс. Схемы условные. Для открытия внешних ссылок нужен интернет.</p></footer>
+<footer class="wrap"><p>deeg 1.6 · Справочные данные. NP — номинальное давление. RBP — расчётное давление разрыва. ID и OD — внутренний и наружный диаметры. Данные международных каталогов могут отличаться от российских исполнений. Сверяйте модель и REF с маркировкой и инструкцией производителя. Нагрузка на кончик не определяет поддержку шафта или проникающую способность. Методы измерения у производителей могут отличаться.</p><p>«—» означает отсутствие подтверждённого значения в карточке. Шкала нагрузки в списке логарифмическая. Красным выделены значения от 9 гс. Схемы условные. Для открытия внешних ссылок нужен интернет.</p></footer>
 <div id="toast" role="status" hidden></div>
-<div id="bar" role="status"><span id="bartxt"></span><a href="#compare">Сравнить</a><button id="barclr" type="button">Очистить</button></div>
+<nav class="tb16" aria-label="Основные разделы"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Главная</a><a href="#wires" data-t="wires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c6 0 6-12 13-12h3a3.5 3.5 0 1 1-3 5"/></svg>Проводники</a><a href="#tasks" data-t="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Задачи</a><a href="#scale" data-t="scale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18v-3M9 18v-5M13 18v-3M17 18v-7"/><circle cx="9" cy="8" r="2.5"/></svg>Шкала</a><a href="#compare" data-t="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>Сравнить<b id="n16" hidden></b></a></nav><div id="bar" role="status"><span id="bartxt"></span><a href="#compare">Сравнить</a><button id="barclr" type="button">Очистить</button></div>
 <script>
 {
 const S={
@@ -1686,7 +1719,7 @@ async function showPhoto(id){const el=document.getElementById("ph"),v=await getI
 function gaps(x){const g=[];if(x.tl==null&&x.c!=="p35")g.push("нагрузка на кончик");if(!x.td&&!x.profile&&["cto","p14"].includes(x.c)&&!x.tags.includes("экстернализация"))g.push("диаметр кончика");if(!x.rad&&x.c!=="p35")g.push("рентгеноконтрастная часть");if(x.core==="na")g.push("материал сердечника");if(!x.len)g.push("длины");return g}
 function drawWire(x){
  const isF=fav.has(x.id),inC=cmp.includes(x.id);
- main.innerHTML=`<a class="back" href="#">← Все проводники</a><div class="detail"><div><h2>${e(x.n)}</h2><p class="maker">${e(x.m)} · ${e(CAT[x.c])}</p>
+ main.innerHTML=`<a class="back" href="#">← Все проводники</a><div class="detail"><div><h2>${e(x.n)}</h2><p class="maker">${e(x.m)} · ${e(CAT[x.c])}</p>${tiles16(x)}
  ${scanned(x)}<div class="actions4">${stockBtn(x)} <a href="#analog4" class="chip" data-scroll="analog4">Аналоги ↓</a>${x.own?`<a href="#edit-${x.id}">Изменить</a>`:""}</div>
  ${purposeBox(x)}${series(x)}${schematic(x)}
   <div>${x.tags.map(t=>`<span class="tag">${e(t)}</span>`).join("")}</div>
@@ -1694,7 +1727,7 @@ function drawWire(x){
  <div><div class="box"><div class="big">${tlTxt(x)}${x.tl!=null||/\d/.test(x.tlt||"")?" <small>гс</small>":""}</div><p class="note">нагрузка на кончик</p>
  <table><tbody>${[["Диаметр",x.d+"″"],["Диаметр кончика",tipLabel(x)],["Сердечник",CORE[x.core]||"—"],["Оболочка",COV[x.cov]],["Покрытие",COAT[x.coat]],["Конструкция кончика",TIP[x.tip]],["Рентгеноконтрастность",x.rad?String(x.rad).replace(".",",")+" см":"—"],["Сила проникновения",x.pen?x.pen+" гс/мм²":"—"],["Длина",x.len?x.len+" см":"—"],...extras.filter(([,k])=>x[k]).map(([a,k])=>[a,extraValue(x,k)])].map(([a,b])=>`<tr><th>${a}</th><td>${e(b)}</td></tr>`).join("")}</tbody></table>
  ${srcHtml(x.src,x.ok,x.secondary)}</div>
- ${x.note?`<p class="note" style="margin-top:12px">${e(x.note)}</p>`:""}${gaps(x).length?`<div class="box" style="margin-top:12px"><h3>Не хватает данных</h3><p class="note">${e(gaps(x).join(", "))}. Уточните по маркировке или инструкции изделия.</p></div>`:""}${analogs(x)}${photoBox(x)}</div></div>`;showPhoto(x.id);
+ ${x.note?`<p class="note" style="margin-top:12px">${e(x.note)}</p>`:""}${gaps(x).length?`<div class="box" style="margin-top:12px"><h3>Не хватает данных</h3><p class="note">${e(gaps(x).join(", "))}. Уточните по маркировке или инструкции изделия.</p></div>`:""}${analogs(x)}${photoBox(x)}</div></div>${stick16(x)}`;showPhoto(x.id);
 }
 function drawCompare(){
  const r=cmp.map(id=>W.find(x=>x.id===id)).filter(Boolean);
@@ -1766,7 +1799,7 @@ function cardD(x,j){
  return `<article class="dgcard" data-dg="${x.id}" data-vslot="${v?j:-1}"><a href="#c-${x.id}" ${v?'data-choice="'+x.id+'" data-j="'+j+'"':""}><i>${iconD(x)}</i><div><small>${e(x.m)}${anyStock(x)?" · ✓ Есть":""}</small><b>${e(x.n)}</b><span>${e(v?v.title+(v.ref?" · "+v.ref:""):descD(x))}</span></div></a>${acts(x)}</article>`
 }
 const cardsD=items=>`<div class="dgcards">${items.map(x=>cardD(x)).join("")||'<p class="empty">Нет подходящих изделий.</p>'}</div>`;
-function homeD(){
+function homeD0(){
  return `<div class="dghead"><div><small>КАТАЛОГ ИНСТРУМЕНТОВ</small><h2>Быстрый доступ</h2></div><a href="#stock">В наличии · ${db4.stock.length}</a></div>
  <div class="quickD compactD"><a href="#limits">Пределы Ø</a><a href="#stentcmp">Свойства стентов</a><a href="#atlas">Схемы</a><a href="#fit">Гайд и ID</a><a href="#c-z-nc">NC</a></div><div class="hgrid"><a href="#wires">${iconD("wires")}<b>Проводники</b><span>${W.length}</span></a>${["des","micro","ext","ball","covered","img","calcium","cas","ep","periph","embol","guide","diag"].map(c=>`<a href="#${groupD(c)}" data-cat="${c}">${iconD(c)}<b>${KC[c]}</b><span>${K.filter(x=>x.c===c).length}</span></a>`).join("")}</div>
  
@@ -2034,7 +2067,108 @@ document.addEventListener("change",ev=>{
 document.addEventListener("input",ev=>{if(ev.target.id==="guideid"){chosenID=ev.target.value;$("resultD").innerHTML=resultD()}});
 
 
-function view(){
+// ---- 1.6: три варианта интерфейса (A — главная и карточка, B — шкала и сравнение, C — задачи и тема)
+const COVS16={coil:"спираль",poly:"полимер",part:"частично полимер",ptfe:"спираль + PTFE",na:"—"};
+const CORES16={ss:"сталь",nit:"нитинол",comp:"композит",hyb:"нитинол + сталь",sci:"Scitanium",na:"—"};
+const isPoly16=x=>x.cov==="poly"||x.cov==="part";
+const num16=v=>String(v).replace(".",",");
+const sortTl16=(a,b)=>(a.tl??999)-(b.tl??999)||a.n.localeCompare(b.n);
+const HCH16=[["","Все",()=>true],["work","Рабочие",x=>x.c==="work"],["poly","Полимерные",x=>x.c==="poly"],["sup","Поддержка",x=>x.c==="sup"],["cto","ХТО",x=>x.c==="cto"],["per","Периферия",x=>x.c==="p14"||x.c==="p35"]];
+let home16=load("home16",""),homeAll16=false,scaleCov16="",scaleCat16="",only16=false;
+let recent16=load("recent16",[]);
+function badge16(x){const has=x.tl!=null;return `<span class="b16 k16-${x.c}${has?"":" nb16"}" title="Нагрузка на кончик">${has?num16(x.tl):e(x.tlt&&x.tlt.length<7?x.tlt:"—")}<small>гс</small></span>`}
+function row16(x){const inC=cmp.includes(x.id);return `<div class="r16">${badge16(x)}<a href="#w-${x.id}"><b>${e(x.n)}</b><small>${e(x.m)} · ${e(COVS16[x.cov]||"")}${x.td?" · кончик "+e(x.td)+"″":""}</small></a><button type="button" class="ib" data-cmp="${x.id}" aria-pressed="${inC}" aria-label="Сравнить ${e(x.n)}" title="Сравнить">⇄</button></div>`}
+function homeD(){
+ const f=(HCH16.find(c=>c[0]===home16)||HCH16[0])[2],r=W.filter(f).sort(sortTl16),n=homeAll16?r.length:Math.min(r.length,12);
+ return `<div class="q16"><a href="#tasks"><b>Что нужно?</b><span>подбор по задаче</span></a><a href="#scale"><b>Шкала нагрузки</b><span>все проводники на одной оси</span></a><a href="#scan" class="sc16"><b>Сканер</b><span>штрихкод упаковки</span></a></div>
+ <div class="dghead"><div><small>ПРОВОДНИКИ</small><h2>По нагрузке на кончик</h2></div><a href="#stock">В наличии · ${db4.stock.length}</a></div>
+ <div class="ch16" role="group" aria-label="Группа проводников">${HCH16.map(([k,t,g])=>`<button type="button" class="chip${k===home16?" on":""}" data-h16="${k}" aria-pressed="${k===home16}">${t} <span>${W.filter(g).length}</span></button>`).join("")}</div>
+ <div class="l16">${r.slice(0,n).map(row16).join("")}</div>
+ ${n<r.length?`<button type="button" class="btn ghost more16" data-h16all="1">Показать все · ${r.length}</button>`:""}
+ <p class="leg16"><span class="b16 k16-work">0,5</span> рабочие <span class="b16 k16-poly">0,8</span> полимерные <span class="b16 k16-sup">1</span> поддержка <span class="b16 k16-cto">12</span> ХТО <span class="b16 k16-p14">3</span> периферия</p>
+ <div class="dghead"><div><small>КАТАЛОГ</small><h2>Разделы</h2></div></div>
+ <div class="quickD compactD"><a href="#limits">Пределы Ø</a><a href="#stentcmp">Свойства стентов</a><a href="#atlas">Схемы</a><a href="#fit">Гайд и ID</a><a href="#c-z-nc">NC</a></div><div class="hgrid">${["des","micro","ext","ball","covered","img","calcium","cas","ep","periph","embol","guide","diag"].map(c=>`<a href="#${groupD(c)}" data-cat="${c}">${iconD(c)}<b>${KC[c]}</b><span>${K.filter(x=>x.c===c).length}</span></a>`).join("")}</div>
+ <div class="quickD compactD m16"><a href="#favorites">Избранное</a><a href="#stock">В наличии</a><a href="#tools">Мои данные</a><a href="#catheters">Катетеры</a><a href="#stents">Стенты</a><a href="#devices">Ещё</a></div>
+ <p class="note">Справочник работает офлайн. Для открытия оригинальных инструкций нужен интернет. Проверяйте регион, редакцию инструкции и REF на упаковке.</p>`
+}
+// карточка проводника: плитки и липкая панель
+function tiles16(x){const t=[["Нагрузка",tlTxt(x)+(x.tl!=null||/\d/.test(x.tlt||"")?" гс":"")],["Кончик",x.td?x.td+"″":x.d+"″"],["Оболочка",COVS16[x.cov]||"—"],["Сердечник",CORES16[x.core]||"—"]];
+ return `<div class="t16">${t.map(([a,b])=>`<div><small>${a}</small><b>${e(b)}</b></div>`).join("")}</div>`}
+function stick16(x){const inC=cmp.includes(x.id),isF=fav.has(x.id);return `<div class="s16"><button type="button" class="btn${inC?"":" ghost"}" data-cmp="${x.id}" aria-pressed="${inC}">${inC?"✓ В сравнении":"⇄ Сравнить"}${cmp.length?" · "+cmp.length:""}</button><button type="button" class="btn ghost" data-fav="${x.id}" aria-pressed="${isF}" aria-label="Избранное">${isF?"★":"☆"}</button>${cmp.length>1?`<a class="btn" href="#compare">Открыть</a>`:""}</div>`}
+// B: шкала
+function scaleD(){
+ const covF=scaleCov16==="poly"?isPoly16:scaleCov16==="coil"?x=>!isPoly16(x):()=>true;
+ const cats=Object.keys(CAT).filter(c=>!scaleCat16||c===scaleCat16);
+ const tk=[0.5,1,3,10,30];
+ const ax=`<div class="ax16"><span></span><div>${tk.map(t=>`<i style="left:${lg(t)}%">${num16(t)}</i>`).join("")}</div></div>`;
+ const line=x=>{const has=x.tl!=null,inC=cmp.includes(x.id);return `<div class="sr16${inC?" in16":""}"><a href="#w-${x.id}">${e(x.n)}</a><div class="tr16">${has?`<span class="dot16 k16-${x.c}${isPoly16(x)?" f16":""}" style="left:${lg(x.tl)}%"></span><em style="left:${lg(x.tl)}%"${lg(x.tl)>72?' class="lf16"':""}>${num16(x.tl)}</em>`:`<em class="na16">${e(x.tlt||"нет данных")}</em>`}</div><button type="button" class="ib" data-cmp="${x.id}" aria-pressed="${inC}" aria-label="Сравнить ${e(x.n)}">⇄</button></div>`};
+ return `<div class="dghead"><div><small>ВСЕ ПРОВОДНИКИ НА ОДНОЙ ОСИ</small><h2>Шкала нагрузки</h2></div><a href="#compare">Сравнение · ${cmp.length}</a></div>
+ <div class="ch16">${[["","Все"],["poly","● Полимер"],["coil","○ Спираль"]].map(([k,t])=>`<button type="button" class="chip${scaleCov16===k?" on":""}" data-s16cov="${k}" aria-pressed="${scaleCov16===k}">${t}</button>`).join("")}</div>
+ <div class="ch16">${[["","Все группы"],...Object.entries(CAT)].map(([k,t])=>`<button type="button" class="chip${scaleCat16===k?" on":""}" data-s16cat="${k}" aria-pressed="${scaleCat16===k}">${e((v=>v[0].toUpperCase()+v.slice(1))(t.replace("Коронарные ","").replace("Периферические ","Перифер. ")))}</button>`).join("")}</div>
+ <p class="note">гс, логарифмическая шкала. ● полимерная оболочка, ○ открытая спираль. ⇄ добавляет в сравнение.</p>
+ <div class="sc16w">${ax}${cats.map(c=>{const r=W.filter(x=>x.c===c&&covF(x)).sort(sortTl16);return r.length?`<h3 class="g16">${e(CAT[c])} · ${r.length}</h3>${r.map(line).join("")}`:""}).join("")}</div>`
+}
+// B: отметка отличий в сравнении
+function mark16(){
+ const t=main.querySelector("table.cmp");if(!t)return;
+ const rows=[...t.querySelectorAll("tr")].slice(1);let nd=0;
+ for(const tr of rows){const v=[...tr.querySelectorAll("td")].map(td=>td.innerText.trim());const d=v.length>1&&v.some(s=>s!==v[0]);tr.classList.toggle("d16",d);if(d)nd++;if(only16&&!d&&!/Нагрузка/.test(tr.querySelector("th")?.innerText||""))tr.hidden=true}
+ const h=main.querySelector(".head,.dghead");if(h&&!h.querySelector("[data-only16]")&&t.querySelector("tr td+td"))h.insertAdjacentHTML("beforeend",`<button type="button" class="chip${only16?" on":""}" data-only16="1" aria-pressed="${only16}">Только отличия · ${nd}</button>`);
+}
+// C: задачи
+const TASKS16=[
+ {id:"work",t:"Рабочий",s:"первый проводник",steps:[["Спираль, мягкий кончик","Тактильный кончик, рутинное проведение",x=>x.c==="work"&&!isPoly16(x)],["Рабочие с полимером","Скольжение через выраженный стеноз",x=>(x.c==="work"||x.c==="poly")&&isPoly16(x)&&(x.tl??0)<=1.5]]},
+ {id:"tort",t:"Извитость",s:"углы, сложная анатомия",steps:[["Скольжение","Полимерные с мягким кончиком",x=>(x.c==="poly"||x.tags.includes("извитость"))&&(x.tl??0)<=1.5&&!["cto","p14","p35"].includes(x.c)],["Поддержка","Когда устройство не идёт",x=>x.c==="sup"||(x.tags.includes("поддержка")&&["work","poly"].includes(x.c))]]},
+ {id:"bif",t:"Боковая ветвь",s:"бифуркации, защита",steps:[["Для боковой ветви","Заведение и защита",x=>x.tags.includes("бифуркации")]]},
+ {id:"cto",t:"ХТО антеградно",s:"лестница эскалации",steps:[["Мягкий старт","До 1,5 гс: микроканалы, скольжение",x=>x.c==="cto"&&x.tl!=null&&x.tl<=1.5],["Эскалация","Управляемые, 1,5–9 гс",x=>x.c==="cto"&&x.tl!=null&&x.tl>1.5&&x.tl<9],["Пенетрация","От 9 гс: плотная капсула",x=>x.c==="cto"&&x.tl!=null&&x.tl>=9],["Нагрузка не указана","Сверяйте по IFU",x=>x.c==="cto"&&x.tl==null]]},
+ {id:"retro",t:"Коллатерали",s:"ретроградный доступ",steps:[["Через коллатерали","Мягкие, скользящие",x=>x.tags.includes("коллатерали")||x.tags.includes("ретроградный")],["Экстернализация","Длинные проводники",x=>x.tags.includes("экстернализация")]]},
+ {id:"sup",t:"Поддержка",s:"доставка стентов",steps:[["Поддерживающие","Сортировка по нагрузке",x=>x.c==="sup"]]},
+ {id:"p14",t:"Периферия 0.014–0.018″",s:"ниже колена, бедро",steps:[["До 3 гс","Навигация",x=>x.c==="p14"&&(x.tl??0)<3],["3–9 гс","Стенозы, короткие окклюзии",x=>x.c==="p14"&&x.tl!=null&&x.tl>=3&&x.tl<9],["От 9 гс","Пенетрация",x=>x.c==="p14"&&x.tl!=null&&x.tl>=9]]},
+ {id:"p35",t:"Периферия 0.035″",s:"доступ, доставка",steps:[["0.035–0.038″","Гидрофильные и жёсткие",x=>x.c==="p35"]]}
+];
+function tasksD(){
+ const rec=recent16.map(byId).filter(Boolean).slice(0,6);
+ return `<div class="dghead"><div><small>ПОДБОР ПО ЗАДАЧЕ</small><h2>Что нужно?</h2></div></div>
+ <div class="tk16">${TASKS16.map(t=>{const n=new Set(t.steps.flatMap(s=>W.filter(s[2]).map(x=>x.id))).size;return `<a href="#task-${t.id}"><b>${e(t.t)}</b><span>${e(t.s)} · ${n}</span></a>`}).join("")}</div>
+ <a class="btn scan16" href="#scan">Сканировать упаковку</a>
+ ${rec.length?`<div class="dghead"><div><small>НЕДАВНИЕ</small></div></div><div class="ch16">${rec.map(x=>`<a class="chip" href="${hrefD(x)}">${e(x.n)}</a>`).join("")}</div>`:""}
+ <p class="note">Подборки строятся из данных справочника (группа, нагрузка, теги). Это навигация по каталогу, а не клиническая рекомендация.</p>`
+}
+function taskD(id){
+ const t=TASKS16.find(x=>x.id===id);if(!t)return tasksD();
+ return `<a class="back" href="#tasks">← Задачи</a><div class="dghead"><h2>${e(t.t)}</h2></div>
+ ${t.steps.map(([h,s,f],i)=>{const r=W.filter(f).sort(sortTl16);return r.length?`<section class="st16"><div class="sh16"><i>${i+1}</i><div><b>${e(h)}</b><small>${e(s)} · ${r.length}</small></div></div><div class="l16">${r.map(row16).join("")}</div></section>`:""}).join("")}
+ <p class="note">Пример наполнения по данным справочника. Состав и порядок ступеней можно поменять под вашу практику.</p>`
+}
+function route16(h){
+ if(!(h==="scale"||h==="tasks"||h.startsWith("task-")))return false;
+ document.body.classList.add("sub");setTabs(h);
+ main.innerHTML=h==="scale"?scaleD():h==="tasks"?tasksD():taskD(h.slice(5));bar();return true
+}
+function nav16(h){
+ const k=h===""||h==="wires"||h.startsWith("w-")?"wires":h==="home"?"home":h==="scale"?"scale":h==="tasks"||h.startsWith("task-")?"tasks":h==="compare"?"compare":"";
+ document.querySelectorAll(".tb16 a").forEach(a=>a.dataset.t===k?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ const n=document.getElementById("n16");if(n){n.hidden=!cmp.length;n.textContent=cmp.length}
+ document.body.classList.toggle("w16",h.startsWith("w-"));
+ const m=/^[wc]-(.+)/.exec(h);if(m&&byId(m[1])){recent16=[m[1],...recent16.filter(i=>i!==m[1])].slice(0,8);save("recent16",recent16)}
+}
+// тема
+const TH16=["","dark","light"],THL16={"":"Авто","dark":"Тёмная","light":"Светлая"};
+let theme16=load("theme16","");
+function applyTheme16(){if(theme16)document.documentElement.dataset.theme=theme16;else delete document.documentElement.dataset.theme;const b=document.getElementById("th16");if(b){b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+(theme16==="dark"?'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>':theme16==="light"?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>')+'</svg>';b.title="Тема: "+THL16[theme16];b.setAttribute("aria-label","Тема: "+THL16[theme16])}}
+applyTheme16();
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("button");if(!b)return;
+ if(b.id==="th16"){theme16=TH16[(TH16.indexOf(theme16)+1)%3];save("theme16",theme16);applyTheme16();toast("Тема: "+THL16[theme16]);return}
+ if(b.dataset.h16!==undefined){home16=b.dataset.h16;homeAll16=false;save("home16",home16);view();return}
+ if(b.dataset.h16all){homeAll16=true;const y=scrollY;view();scrollTo(0,y);return}
+ if(b.dataset.s16cov!==undefined){scaleCov16=b.dataset.s16cov;const y=scrollY;view();scrollTo(0,y);return}
+ if(b.dataset.s16cat!==undefined){scaleCat16=b.dataset.s16cat;const y=scrollY;view();scrollTo(0,y);return}
+ if(b.dataset.only16){only16=!only16;view();return}
+});
+
+function view(){view0();const h=current();nav16(h);if(h==="compare")mark16()}
+function view0(){
  const h=location.hash.slice(1);
  stopVideo();
  if(scanInfo&&h!=="w-"+scanInfo.id&&h!=="c-"+scanInfo.id)scanInfo=null;
@@ -2047,6 +2181,7 @@ function view(){
  }
  q.value=searchAll;q.placeholder="Все разделы · название, REF, 3,5 × 32…";
  if(searchAll){document.body.classList.add("sub");setTabs("search");main.innerHTML=queryD(searchAll);bar();return}
+ if(route16(h))return;
  if(routeD(h))return;
  if(h.startsWith("w-")){const x=W.find(y=>y.id===h.slice(2));if(x){document.body.classList.add("sub");setTabs("");drawWire(x);bar();scrollTo(0,0);return}}
  if(h==="compare"){setTabs("compare");drawCompare()}
